@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Dictionary } from "@/content/dictionaries";
 import { links, pages } from "@/content/links";
 import { media } from "@/content/media";
@@ -38,6 +39,10 @@ export function SignupPage({ t, locale }: Props) {
         <a href="#havnegade" className={buttonClass("text", "md:border md:border-current/60 md:bg-none md:px-7 md:py-4 md:hover:border-current md:hover:bg-paper/10")}>
           {s.havnegade.name}
         </a>
+        {/* Opens the booking pop-up (BookingDialog). */}
+        <Link prefetch={false} href={pages.book(locale)} className={buttonClass("text", "md:border md:border-current/60 md:bg-none md:px-7 md:py-4 md:hover:border-current md:hover:bg-paper/10")}>
+          {s.bookOpenGus}
+        </Link>
       </PageHero>
 
       {/* What membership gives, centred like Soho House's membership statement. */}
@@ -58,7 +63,7 @@ export function SignupPage({ t, locale }: Props) {
       <section aria-label={`${s.refshaleoen.name} · ${s.havnegade.name}`} className="bg-paper py-24 md:py-36">
         <div className="container-page grid gap-24 lg:grid-cols-2 lg:gap-10 xl:gap-16">
           <article id="refshaleoen" aria-labelledby="refshaleoen-title" className="flex scroll-mt-28 flex-col">
-            <Photo item={media.signup.refshaleoen} locale={locale} sizes="(min-width: 1024px) 45vw, 100vw" effect="reveal" className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]" />
+            <Photo item={media.signup.refshaleoen} locale={locale} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]" />
             <div className="reveal mt-10 flex flex-1 flex-col">
               <p className="eyebrow flex items-center gap-3 text-wood">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-wood" />
@@ -79,7 +84,7 @@ export function SignupPage({ t, locale }: Props) {
           </article>
 
           <article id="havnegade" aria-labelledby="havnegade-title" className="flex scroll-mt-28 flex-col">
-            <Photo item={media.signup.havnegade} locale={locale} sizes="(min-width: 1024px) 45vw, 100vw" effect="reveal" className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]" />
+            <Photo item={media.signup.havnegade} locale={locale} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]" />
             <div className="reveal mt-10 flex flex-1 flex-col">
               <p className="eyebrow flex items-center gap-3 text-harbour">
                 <span aria-hidden="true" className="size-1.5 rounded-full border border-harbour" />
@@ -92,7 +97,7 @@ export function SignupPage({ t, locale }: Props) {
               <p className="mt-3 max-w-md leading-relaxed text-stone">{s.havnegade.body}</p>
               <Points items={s.havnegade.points} tone="ink" />
               <div className="mt-auto pt-10">
-                <a href={links.signupHavnegade} className={buttonClass("outline", "border-ink/60 hover:border-ink hover:bg-ink/5 max-sm:w-full")}>
+                <a href={links.signupHavnegade} className={buttonClass("dark", "max-sm:w-full")}>
                   {s.havnegade.cta}
                 </a>
               </div>
@@ -107,6 +112,7 @@ export function SignupPage({ t, locale }: Props) {
           <div className="lg:col-span-5">
             <SectionIntro eyebrow={s.prices.eyebrow} heading={s.prices.heading} headingId="prices-title" className="text-wood [&_h2]:text-ink" />
             <p className="reveal mt-6 max-w-sm text-lg leading-relaxed text-stone">{s.prices.includes}</p>
+            <p className="eyebrow reveal mt-6 text-wood">{s.prices.validFrom}</p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <dl className="reveal border-t border-ink/20">

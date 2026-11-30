@@ -371,6 +371,7 @@ export const da = {
     eyebrow: "Bliv en del af Glaecier",
     title: "Vælg dit sted. Find din ro.", // VERIFIED (glaecier.com/signup)
     intro: "Sauna, havnebad og fællesskab i København. Vælg din lokation, og tilmeld dig.", // VERIFIED
+    bookOpenGus: "Book Open Gus",
     perks: {
       heading: "Glaecier membership",
       body: "As a member you have access to events and experiences you won’t find anywhere else – Members Gus every Friday and Sunday evening, member events and exclusive discounts at local shops. Up to 10 visits a month on the water in Copenhagen.",
@@ -406,10 +407,13 @@ export const da = {
       eyebrow: "Medlemskab på Refshaleøen",
       heading: "Pris efter alder",
       // VERIFIED (signup-refshaleoen, 2026-11-02)
+      // New prices from 1 January 2027 (client, 2026-11-30).
+      validFrom: "Priser fra 1. januar 2027",
       tiers: [
         { who: "18–24 år & studerende", price: "299" },
-        { who: "25–29 år & 65+ år", price: "349" },
-        { who: "30–65 år", price: "449" },
+        { who: "25–29 år", price: "399" },
+        { who: "30–65 år", price: "499" },
+        { who: "65+ år", price: "399" },
       ],
       unit: "kr./md.",
       includes: "Op til 10 besøg om måneden, inklusive gus og medlemsevents.",

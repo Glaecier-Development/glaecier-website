@@ -315,6 +315,7 @@ export const en: Dictionary = {
     eyebrow: "Become part of Glaecier",
     title: "Choose your place. Find your calm.",
     intro: "Sauna, harbour bathing and community in Copenhagen. Choose your location and sign up.",
+    bookOpenGus: "Book Open Gus",
     perks: {
       heading: "Glaecier membership",
       body: "As a member you have access to events and experiences you won’t find anywhere else – Members Gus every Friday and Sunday evening, member events and exclusive discounts at local shops. Up to 10 visits a month on the water in Copenhagen.",
@@ -348,10 +349,14 @@ export const en: Dictionary = {
     prices: {
       eyebrow: "Membership at Refshaleøen",
       heading: "Priced by age",
+      // New prices from 1 January 2027 (client, 2026-11-30, from the booking app sign-up). glaecier.com still showed
+      // 299 / 349 / 449 that day.
+      validFrom: "Prices from 1 January 2027",
       tiers: [
         { who: "18–24 years & students", price: "299" },
-        { who: "25–29 years & 65+ years", price: "349" },
-        { who: "30–65 years", price: "449" },
+        { who: "25–29 years", price: "399" },
+        { who: "30–65 years", price: "499" },
+        { who: "65+ years", price: "399" },
       ],
       unit: "DKK / month",
       includes: "Up to 10 visits a month, including gus and member events.",
