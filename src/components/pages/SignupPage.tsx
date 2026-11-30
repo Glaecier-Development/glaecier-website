@@ -32,7 +32,8 @@ export function SignupPage({ t, locale }: Props) {
   const s = t.signup;
   return (
     <>
-      <PageHero item={media.signup.hero} locale={locale} eyebrow={s.eyebrow} title={s.title} intro={s.intro}>
+      {/* The Glaecier film plays behind the hero, as on the homepage (client, 2026-11-30). */}
+      <PageHero item={media.signup.hero} locale={locale} eyebrow={s.eyebrow} title={s.title} intro={s.intro} film>
         <a href="#refshaleoen" className={buttonClass("solid", "max-sm:w-full")}>
           {s.refshaleoen.name}
         </a>

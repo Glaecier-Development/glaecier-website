@@ -2,16 +2,34 @@ import type { CSSProperties, ReactNode } from "react";
 import type { MediaItem } from "@/content/media";
 import type { Locale } from "@/i18n/config";
 import { Photo } from "@/components/ui/Photo";
+import { HeroFilm } from "@/components/sections/HeroFilm";
 
 /**
  * Full-screen photo hero for the site's inner pages – the same grammar as the homepage film hero (copy lower left over
  * a bottom-weighted gradient, transparent header via data-hero), so moving between pages feels like one place.
  */
-export function PageHero({ item, locale, eyebrow, title, intro, children }: { item: MediaItem; locale: Locale; eyebrow: string; title: string; intro: string; children: ReactNode }) {
+/** `film`: play the Glaecier film (as on the homepage) behind the copy instead of the photo. */
+export function PageHero({
+  item,
+  locale,
+  eyebrow,
+  title,
+  intro,
+  children,
+  film = false,
+}: {
+  item: MediaItem;
+  locale: Locale;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  children: ReactNode;
+  film?: boolean;
+}) {
   const reveal = (step: number) => ({ "--d": `${0.25 + step * 0.12}s` }) as CSSProperties;
   return (
     <section data-hero aria-labelledby="page-title" className="hero-film relative isolate flex min-h-[34rem] items-end overflow-hidden bg-ink text-paper">
-      <Photo item={item} locale={locale} sizes="100vw" priority className="absolute! inset-0 -z-20" imgClassName="hero-image" />
+      {film ? <HeroFilm /> : <Photo item={item} locale={locale} sizes="100vw" priority className="absolute! inset-0 -z-20" imgClassName="hero-image" />}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-ink/55 via-ink/20 to-transparent" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(28_27_25/0.85)_0%,rgb(28_27_25/0.5)_26%,rgb(28_27_25/0.12)_50%,transparent_64%)]" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/50 via-ink/10 via-40% to-transparent to-65% md:block" />
