@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { Dictionary } from "@/content/dictionaries";
 import { site } from "@/content/site";
 import { publishedLocales, type Locale } from "@/i18n/config";
@@ -111,6 +111,14 @@ export function SiteHeader({ t, locale, page = "home" }: { t: HeaderText; locale
   }, [page]);
 
   const close = () => dialog.current?.close();
+  // Logo and menu "Home" while already home: Next won't navigate to the same URL, so go back up to the hero ourselves
+  // (and drop any #section from the address). From other pages the link navigates and the new page opens at the top.
+  const toHero = (e: MouseEvent) => {
+    if (page !== "home") return;
+    e.preventDefault();
+    history.replaceState(history.state, "", location.pathname);
+    scrollTo({ top: 0 });
+  };
   const home = page === "home" ? "" : pages.home(locale);
   const showLogo = page !== "home" || solid;
 
@@ -144,13 +152,7 @@ export function SiteHeader({ t, locale, page = "home" }: { t: HeaderText; locale
 
         <Link prefetch={false}
           href={`/${locale}`}
-          // Already home: Next won't navigate to the same URL, so go back up to the hero ourselves.
-          onClick={(e) => {
-            if (page !== "home") return;
-            e.preventDefault();
-            history.replaceState(history.state, "", location.pathname);
-            scrollTo({ top: 0 });
-          }}
+          onClick={toHero}
           aria-label={t.nav.home}
           className={`absolute left-1/2 -translate-x-1/2 transition-opacity duration-500 ease-calm ${showLogo ? "opacity-100" : "pointer-events-none opacity-0"}`}
           tabIndex={showLogo ? undefined : -1}
@@ -184,7 +186,14 @@ export function SiteHeader({ t, locale, page = "home" }: { t: HeaderText; locale
             <nav aria-label={t.nav.label} className="mt-6 md:mt-10">
               <ul className="border-t border-ink/15">
                 <li className="menu-item border-b border-ink/15">
-                  <Link prefetch={false} href={`/${locale}`} onClick={close} className="block py-4 text-lg tracking-[0.06em] uppercase transition-colors hover:text-wood md:py-5 md:text-xl">
+                  <Link
+                    prefetch={false}
+                    href={`/${locale}`}
+                    onClick={(e) => {
+                      close();
+                      toHero(e);
+                    }}
+                    className="block py-4 text-lg tracking-[0.06em] uppercase transition-colors hover:text-wood md:py-5 md:text-xl">
                     {t.nav.homeLabel}
                   </Link>
                 </li>
