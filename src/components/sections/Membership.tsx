@@ -1,7 +1,8 @@
 import type { Dictionary } from "@/content/dictionaries";
 import { media } from "@/content/media";
 import type { Locale } from "@/i18n/config";
-import { links } from "@/content/links";
+import Link from "next/link";
+import { links, pages } from "@/content/links";
 import { buttonClass } from "@/components/ui/buttons";
 import { Photo } from "@/components/ui/Photo";
 import { SectionIntro } from "@/components/ui/SectionIntro";
@@ -41,6 +42,9 @@ export function Membership({ t, locale }: { t: Dictionary; locale: Locale }) {
           <a href={links.signupHavnegade} className="link-underline reveal mt-6 self-start py-1 text-sm text-stone">
             {m.havnegadeLink}
           </a>
+          <Link prefetch={false} href={pages.bringAFriend(locale)} className="link-underline reveal mt-3 self-start py-1 text-sm text-stone">
+            {m.bafLink}
+          </Link>
         </div>
       </div>
     </section>

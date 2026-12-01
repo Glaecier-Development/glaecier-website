@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Large screens that are also tall enough for roomier type and spacing (used by the Bring a Friend hero). */
+@custom-variant roomy (@media (min-width: 80rem) and (min-height: 56rem));
+
 @theme {
   /* Glaecier Brand Book 2026 (colour, p. 8–9). Use only these – and tints of them – everywhere.
      Primary: Harbour Night (main dark background and text) and Steam (warm white: text on photos, light pages).

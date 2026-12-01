@@ -75,6 +75,12 @@ behind the current design, and where the work stands.
   topics, actions into the shared pop-up. Content rules: no fixed Open Gus times (the live calendar shows them),
   opening hours only from the API, membership prices with their effective dates. What is still unconfirmed is listed
   per answer in `faqReview` (never rendered) – check it before changing prices, fees or policies.
+- **Bring a Friend (`/bring-a-friend/`, client, 2026-12-02)**: facts from glaecier.com/baf (page dated 2025-08-07):
+  249 / 349 DKK per guest, up to two hours, up to two friends; the ticket is bought in the Glaecier app, nothing is sold
+  on the site. The hero film is the client's own clip, re-encoded to loop seamlessly (`baf-film*.mp4`, 9:16, shown
+  whole, never cropped; a sharper file from 1024 px). From 1024 px the film stays in view while the hero copy (facts,
+  steps in brief, Bring a Friend vs Open Gus) scrolls; the `roomy` variant in `globals.css` enlarges type only on
+  screens tall enough for it. Open items are in the gitignored `docs/baf-content-audit.md`.
 - Havnegade is a future location (opening announced for 2027, details unconfirmed): never show Refshaleøen photos
   as Havnegade. The harbour photo `havnegade-havnebus` is the client's city view, not the facility.
 

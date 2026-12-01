@@ -53,6 +53,7 @@ export const da = {
         children: [
           { id: "refshaleoen", label: "Refshaleøen – join the lobby" },
           { id: "havnegade", label: "Havnegade – pre-register" },
+          { id: "bring-a-friend", label: "Bring a Friend" },
         ],
       },
       { id: "book", label: "Book Sauna Gus", children: [] },
@@ -200,6 +201,7 @@ export const da = {
     priceLine: "Priced by age – from 299 DKK a month · Start-up fee 399 DKK · 3-month binding period",
     cta: "Sign up for membership at Refshaleøen",
     havnegadeLink: "Havnegade opens early 2027 – pre-register",
+    bafLink: "Bring a Friend – how members bring a guest",
     paths: [
       // VERIFIED (signup-refshaleoen + FAQ): random invitations, explicitly not a waiting list.
       {
@@ -493,7 +495,7 @@ export const da = {
       },
       {
         heading: "Links to other websites",
-        body: "Directions, Instagram and a few member pages (Bring a Friend, the membership terms) open on other websites (Google Maps, Instagram and glaecier.com). Their own cookie rules apply there.",
+        body: "Directions, Instagram and the membership terms open on other websites (Google Maps, Instagram and glaecier.com). Their own cookie rules apply there.",
       },
       {
         heading: "Questions",
@@ -562,6 +564,110 @@ export const da = {
       cta: "Kontakt community",
     },
   },
+  // Bring a Friend-siden (/bring-a-friend/). VERIFIED mod glaecier.com/baf (sidst ændret 2025-08-07, læst 2026-12-02).
+  baf: {
+    meta: {
+      title: "Bring a Friend – Glaecier",
+      description: "Del Glaecier med en ven: sådan tager medlemmer en gæst med, priser i og uden for spidsbelastning og det vigtigste at vide.",
+    },
+    eyebrow: "For medlemmer",
+    title: "Bring a Friend.",
+    subheading: "Nogle øjeblikke er bedre, når de deles.",
+    intro: "Inviter en ven med ind i dit fristed på vandet.",
+    heroCta: "Sådan virker det",
+    hero: {
+      facts: [
+        { label: "Gæstepris", value: "Fra 249 kr." },
+        { label: "Pr. besøg", value: "Op til 2 timer" },
+        { label: "Ad gangen", value: "Maks. 2 venner" },
+      ],
+      factsNote: "I medlemmernes åbningstid · 349 kr. i spidsbelastning",
+      stepsLabel: "I tre trin",
+      steps: ["Kom til Glaecier sammen", "Køb gæstebilletten i Glaecier-appen", "Nyd op til to timer sammen"],
+    },
+    steps: {
+      eyebrow: "Sådan virker det",
+      heading: "Tre enkle trin",
+      items: [
+        { title: "Kom sammen", body: "Kom til Glaecier sammen med din ven. Du skal selv være til stede og følge din ven ind, før du køber billetten." },
+        {
+          title: "Køb gæstebilletten og print armbåndet",
+          body: "Åbn Glaecier-appen og følg skiltet ved scanneren over for kaffemaskinen. Scan QR-koden: billetten trækkes på din Glaecier-konto, og din vens armbånd bliver printet.",
+        },
+        { title: "Nyd Glaecier sammen i op til to timer", body: "Din ven bærer det printede armbånd under hele besøget. I kan være her sammen i op til to timer." },
+      ],
+    },
+    prices: {
+      eyebrow: "Priser",
+      heading: "Ét besøg, én ven",
+      body: "Prisen afhænger af, hvornår I kommer. Den trækkes på din Glaecier-konto – der betales intet på denne hjemmeside.",
+      unit: "kr.",
+      per: "pr. ven, pr. besøg",
+      offPeak: { label: "Uden for spidsbelastning", price: "249", note: "Alle andre timer i medlemmernes åbningstid" },
+      peak: { label: "Spidsbelastning", price: "349", note: "På dagens travleste tidspunkter" },
+      scheduleLabel: "Spidsbelastning",
+      schedule: [
+        { days: "Mandag – fredag", times: "07–09 · 17–20" },
+        { days: "Lørdag – søndag", times: "09–11 · 18–20" },
+      ],
+    },
+    rules: {
+      eyebrow: "Godt at vide",
+      heading: "Det vigtigste",
+      items: [
+        "Din ven må kun komme ind og opholde sig i Glaecier sammen med dig.",
+        "Du har ansvaret for, at din ven følger husets regler – herunder hilsepligten og en respektfuld adfærd.",
+        "Gæster på Bring a Friend kan ikke deltage i Members Gus.",
+      ],
+    },
+    compare: {
+      eyebrow: "Bring a Friend eller Open Gus?",
+      heading: "To måder at dele Glaecier på",
+      baf: {
+        title: "Bring a Friend",
+        body: "Et besøg sammen i medlemmernes almindelige åbningstid. Du køber din vens billet i Glaecier-appen, når I ankommer.",
+        meta: "249 / 349 kr. · op til to timer",
+      },
+      gus: {
+        title: "Open Gus",
+        body: "En særskilt booket, guidet saunagus. Din ven booker en plads på vores hjemmeside (399 kr.), og du booker din egen plads i Glaecier-appen (99 kr.). Sørg for, at der er plads til jer begge, før I booker.",
+        cta: "Book Open Gus",
+      },
+    },
+    faq: {
+      eyebrow: "Spørgsmål",
+      heading: "Bring a Friend – spørgsmål og svar",
+      more: "Flere spørgsmål i FAQ’en",
+      buy: {
+        q: "Hvordan køber jeg en Bring a Friend-billet?",
+        a: [
+          "Når I ankommer sammen, åbner du Glaecier-appen og følger vejledningen på skiltet ved scanneren over for kaffemaskinen.",
+          "Når du har scannet QR-koden, trækkes billetten på din Glaecier-konto, og armbåndet bliver printet. Du skal selv være til stede og følge din ven ind, før du køber billetten.",
+        ],
+      },
+      two: { q: "Må jeg tage to venner med?", a: ["Ja – du må tage op til to venner med ad gangen."] },
+      gus: {
+        q: "Kan min ven deltage i Members Gus?",
+        a: [
+          "Nej – gæster kan ikke deltage i Members Gus.",
+          "Vil I nyde en saunagus sammen, booker din ven en plads på Open Gus på vores hjemmeside (399 kr.), og du booker din egen plads i Glaecier-appen (99 kr.). Sørg for, at der er plads til jer begge, før I booker.",
+        ],
+      },
+      printer: {
+        q: "Hvad gør jeg, hvis armbåndsprinteren ikke virker?",
+        a: ["I må stadig gå ind sammen, men du skal straks skrive til community@glaecier.com med:"],
+        list: ["Dit fulde navn", "Dato og tidspunkt for besøget", "Om du havde én eller to venner med"],
+        warning: "Hvis det ikke bliver meldt, kan du miste dit medlemskab.",
+        cta: "Skriv til community-teamet",
+        mailSubject: "Bring a Friend – armbåndsprinteren virker ikke",
+        mailBody: "Fulde navn:\nDato og tidspunkt for besøget:\nAntal venner (én eller to):",
+      },
+      stay: {
+        q: "Skal jeg blive sammen med min gæst?",
+        a: ["Ja. Din ven må kun komme ind og opholde sig i Glaecier sammen med dig, og du har ansvaret for, at din ven følger alle Glaeciers regler."],
+      },
+    },
+  },
   footer: {
     tagline: "Sauna and community – in the heart of Copenhagen",
     visit: "Visit",
@@ -581,6 +687,7 @@ export const da = {
     about: "About",
     cookies: "Cookie policy",
     faq: "FAQ",
+    baf: "Bring a Friend",
     language: "Language",
     disclaimer: "Prototype of a new website – not the official glaecier.com.",
   },

@@ -64,10 +64,10 @@ function Inline({ text, locale, newTab, marks }: { text: string; locale: Locale;
     else {
       const [label, href] = [m[3], m[4]];
       const cls = "text-ink underline underline-offset-4 hover:text-wood";
-      // page:book opens the shared booking pop-up (BookingDialog catches every link to /book/).
+      // page:book opens the shared booking pop-up (BookingDialog catches every link to /book/); page:baf and page:signup are pages.
       if (href.startsWith("page:"))
         out.push(
-          <Link key={key} prefetch={false} href={href === "page:book" ? pages.book(locale) : pages.signup(locale)} className={cls}>
+          <Link key={key} prefetch={false} href={href === "page:book" ? pages.book(locale) : href === "page:baf" ? pages.bringAFriend(locale) : pages.signup(locale)} className={cls}>
             {marked(label, marks)}
           </Link>,
         );

@@ -42,6 +42,7 @@ export const en: Dictionary = {
         children: [
           { id: "refshaleoen", label: "Refshaleøen – join the lobby" },
           { id: "havnegade", label: "Havnegade – pre-register" },
+          { id: "bring-a-friend", label: "Bring a Friend" },
         ],
       },
       { id: "book", label: "Book Sauna Gus", children: [] },
@@ -168,6 +169,7 @@ export const en: Dictionary = {
     priceLine: "Priced by age – from 299 DKK a month · Start-up fee 399 DKK · 3-month binding period",
     cta: "Sign up for membership at Refshaleøen",
     havnegadeLink: "Havnegade opens early 2027 – pre-register",
+    bafLink: "Bring a Friend – how members bring a guest",
     paths: [
       {
         label: "Refshaleøen",
@@ -435,7 +437,7 @@ export const en: Dictionary = {
       },
       {
         heading: "Links to other websites",
-        body: "Directions, Instagram and a few member pages (Bring a Friend, the membership terms) open on other websites (Google Maps, Instagram and glaecier.com). Their own cookie rules apply there.",
+        body: "Directions, Instagram and the membership terms open on other websites (Google Maps, Instagram and glaecier.com). Their own cookie rules apply there.",
       },
       {
         heading: "Questions",
@@ -505,6 +507,114 @@ export const en: Dictionary = {
       cta: "Contact Community",
     },
   },
+  // Bring a Friend page (/bring-a-friend/). VERIFIED against glaecier.com/baf (page last changed 2025-08-07, read
+  // 2026-12-02): the steps, the sign by the scanner, billing to the member's account, two guests, two hours, the
+  // wristband, the house rules incl. hilsepligt, no guests at Members Gus, 249 / 349 DKK and the peak hours, Open Gus
+  // booking for members (app, 99 DKK) and friends (website, 399 DKK), and the wristband-printer instructions.
+  baf: {
+    meta: {
+      title: "Bring a Friend – Glaecier",
+      description: "Share Glaecier with a friend: how members bring a guest, the prices for peak and off-peak hours, and the essentials.",
+    },
+    eyebrow: "For members",
+    title: "Bring a Friend.",
+    subheading: "Some moments are better shared.", // client copy, 2026-12-02
+    intro: "Invite someone into your sanctuary on the water.", // client copy, 2026-12-02
+    heroCta: "How it works",
+    // Hero summary. VERIFIED against glaecier.com/baf (page dated 2025-08-07): 249 / 349 DKK, up to two hours, up to two friends.
+    hero: {
+      facts: [
+        { label: "Guest price", value: "From 249 DKK" },
+        { label: "Per visit", value: "Up to 2 hours" },
+        { label: "At a time", value: "Max. 2 friends" },
+      ],
+      factsNote: "During regular member hours · 349 DKK at peak times",
+      stepsLabel: "In three steps",
+      steps: ["Arrive at Glaecier together", "Buy the guest ticket in the Glaecier app", "Enjoy up to two hours together"],
+    },
+    steps: {
+      eyebrow: "How it works",
+      heading: "Three simple steps",
+      items: [
+        { title: "Arrive together", body: "Come to Glaecier with your friend. You need to be there yourself and escort your friend in before you buy the ticket." },
+        {
+          title: "Purchase your guest ticket and print the wristband",
+          body: "Open the Glaecier app and follow the sign next to the scanner, across from the coffee machine. Scan the QR code: the ticket is billed to your Glaecier account and your friend’s wristband is printed.",
+        },
+        { title: "Enjoy Glaecier together for up to two hours", body: "Your friend wears the printed wristband for the whole visit. You can stay together for up to two hours." },
+      ],
+    },
+    prices: {
+      eyebrow: "Prices",
+      heading: "One visit, one friend",
+      body: "The price depends on when you visit. It is billed to your Glaecier account – nothing is paid on this website.",
+      unit: "DKK",
+      per: "per friend, per visit",
+      offPeak: { label: "Off-peak", price: "249", note: "All other member hours" },
+      peak: { label: "Peak hours", price: "349", note: "At the busiest times of day" },
+      scheduleLabel: "Peak hours",
+      schedule: [
+        { days: "Monday – Friday", times: "07–09 · 17–20" },
+        { days: "Saturday – Sunday", times: "09–11 · 18–20" },
+      ],
+    },
+    rules: {
+      eyebrow: "Good to know",
+      heading: "The essentials",
+      items: [
+        "Your friend may only enter and stay at Glaecier together with you.",
+        "You are responsible for your friend following the house rules – including the hilsepligt (our greeting ritual) and respectful behaviour.",
+        "Bring a Friend guests can’t join Members Gus.",
+      ],
+    },
+    compare: {
+      eyebrow: "Bring a Friend or Open Gus?",
+      heading: "Two ways to share Glaecier",
+      baf: {
+        title: "Bring a Friend",
+        body: "A visit together during regular member hours. You buy your friend’s ticket in the Glaecier app when you arrive.",
+        meta: "249 / 349 DKK · up to two hours",
+      },
+      gus: {
+        title: "Open Gus",
+        body: "A separately booked, guided sauna gus. Your friend books a seat on our website (399 DKK), and you book your own spot in the Glaecier app (99 DKK). Make sure there are spots for you both before you book.",
+        cta: "Book Open Gus",
+      },
+    },
+    faq: {
+      eyebrow: "Questions",
+      heading: "Bring a Friend, answered",
+      more: "More questions in the FAQ",
+      buy: {
+        q: "How do I purchase a Bring a Friend ticket?",
+        a: [
+          "When you arrive together, open the Glaecier app and follow the instructions on the sign next to the scanner, across from the coffee machine.",
+          "Once you’ve scanned the QR code, the ticket is billed to your Glaecier account and the wristband is printed. You must be there yourself and escort your friend in before buying the ticket.",
+        ],
+      },
+      two: { q: "Can I bring two friends?", a: ["Yes – you may bring up to two friends at a time."] },
+      gus: {
+        q: "Can my friend attend Members Gus?",
+        a: [
+          "No – guests can’t join Members Gus.",
+          "To enjoy a saunagus together, your friend books a seat at Open Gus on our website (399 DKK), and you book your own spot in the Glaecier app (99 DKK). Make sure there are spots for you both before you book.",
+        ],
+      },
+      printer: {
+        q: "What if the wristband printer isn’t working?",
+        a: ["You may still enter with your friend, but you must email us at community@glaecier.com straight away. Include:"],
+        list: ["Your full name", "The date and time of your visit", "Whether you brought one or two friends"],
+        warning: "Not reporting it may result in the loss of your membership.",
+        cta: "Email the community team",
+        mailSubject: "Bring a Friend – wristband printer not working",
+        mailBody: "Full name:\nDate and time of visit:\nNumber of friends (one or two):",
+      },
+      stay: {
+        q: "Do I have to stay with my guest?",
+        a: ["Yes. Your friend may only enter and stay at Glaecier when accompanied by you, and you are responsible for your friend following all Glaecier rules."],
+      },
+    },
+  },
   footer: {
     tagline: "Sauna and community – in the heart of Copenhagen",
     visit: "Visit",
@@ -524,6 +634,7 @@ export const en: Dictionary = {
     about: "About",
     cookies: "Cookie policy",
     faq: "FAQ",
+    baf: "Bring a Friend",
     language: "Language",
     disclaimer: "Prototype of a new website – not the official glaecier.com.",
   },
