@@ -197,3 +197,24 @@
     transform: translateY(1rem);
   }
 }
+
+/* FAQ answers open and close with a quiet slide where the browser can animate <details> (::details-content with
+   interpolate-size); elsewhere they simply open. Reduced motion: no slide. */
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 0.5s var(--ease-calm),
+    content-visibility 0.5s var(--ease-calm) allow-discrete;
+}
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content {
+    transition: none;
+  }
+}

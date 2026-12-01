@@ -69,6 +69,12 @@ behind the current design, and where the work stands.
   at build time and again in the browser on every page load (`src/lib/open-hours.ts`, `OpeningHours.tsx`). An invalid
   or failed response keeps the last good hours; `site.hours` is only the fallback if the API was down at build time.
   `npm test` checks the parser.
+- **FAQ (`/faq/`, client, 2026-12-02)**: the 36 official answers from glaecier.com/en/faq-en/ plus one Havnegade
+  question, generated into `src/content/faq.ts` (ids are stable deep links – never rename one). Client-side fuzzy
+  search (`src/lib/faq-search.ts`, checked by `npm test`), native `<details>` answers, hand-picked shortcuts, sticky
+  topics, actions into the shared pop-up. Content rules: no fixed Open Gus times (the live calendar shows them),
+  opening hours only from the API, membership prices with their effective dates. What is still unconfirmed is listed
+  per answer in `faqReview` (never rendered) – check it before changing prices, fees or policies.
 - Havnegade is a future location (opening announced for 2027, details unconfirmed): never show Refshaleøen photos
   as Havnegade. The harbour photo `havnegade-havnebus` is the client's city view, not the facility.
 

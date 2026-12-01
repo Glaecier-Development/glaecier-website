@@ -5,7 +5,7 @@ import path from "node:path";
 
 const out = path.resolve("out");
 const base = process.env.PAGES_BASE_PATH ?? "";
-const pages = ["index.html", "da/index.html", ...["en"].flatMap((l) => ["", "book/", "signup/", "gift-card/", "about/", "cookie-policy/"].map((p) => `${l}/${p}index.html`))];
+const pages = ["index.html", "da/index.html", ...["en"].flatMap((l) => ["", "book/", "signup/", "gift-card/", "about/", "cookie-policy/", "faq/"].map((p) => `${l}/${p}index.html`))];
 // Links to the site's own pages must resolve to an exported index.html.
 const pageLink = new RegExp(`href="${base}/((?:da|en)/[^"#?]*)`, "g");
 const ref = new RegExp(`${base}/((?:media|brand|_next)/[^"'\\s,)?\\\\]+)`, "g");
@@ -20,9 +20,12 @@ for (const page of pages) {
       count++;
       if (!fs.existsSync(path.join(out, rel))) missing.add(rel);
     }
-  if (fs.existsSync(file))
-    for (const [, rel] of fs.readFileSync(file, "utf8").matchAll(pageLink))
-      if (!fs.existsSync(path.join(out, rel, "index.html"))) missing.add(`${rel} (page link)`);
+  if (fs.existsSync(file)) {
+    const html = fs.readFileSync(file, "utf8");
+    for (const [, rel] of html.matchAll(pageLink)) if (!fs.existsSync(path.join(out, rel, "index.html"))) missing.add(`${rel} (page link)`);
+    // A plain <a href="/en/…"> skips Next's base path and 404s on GitHub Pages: site links must go through Link.
+    if (base) for (const [href] of html.matchAll(/href="\/(?:da|en)\/[^"]*"/g)) missing.add(`${href} in ${page} (link without the base path)`);
+  }
 }
 
 if (missing.size || count === 0) {

@@ -114,9 +114,9 @@ export function BookPage({ t, locale }: Props) {
               <ExternalAction href={links.directions} newTab={t.nav.newTab} variant="dark">
                 {b.practical.directions}
               </ExternalAction>
-              <ExternalAction href={links.faq[locale]} newTab={t.nav.newTab} variant="text">
+              <InternalAction href={pages.faq(locale)} variant="text">
                 {b.practical.faq}
-              </ExternalAction>
+              </InternalAction>
             </div>
             <p className="reveal mt-8 text-sm text-stone">
               {b.practical.contact}{" "}

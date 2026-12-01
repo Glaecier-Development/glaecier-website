@@ -30,5 +30,6 @@ export const pages = {
   giftCard: (l: Locale) => `/${l}/gift-card/`,
   about: (l: Locale) => `/${l}/about/`,
   cookies: (l: Locale) => `/${l}/cookie-policy/`,
+  faq: (l: Locale) => `/${l}/faq/`,
 };
-export type Page = "home" | "book" | "signup" | "giftCard" | "about" | "cookies";
+export type Page = keyof typeof pages;

@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check:export": "node scripts/check-export.mjs",
-    "test": "node scripts/check-open-hours.mjs"
+    "test": "node scripts/check-open-hours.mjs && node scripts/check-faq-search.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",

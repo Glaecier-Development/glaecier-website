@@ -435,7 +435,7 @@ export const en: Dictionary = {
       },
       {
         heading: "Links to other websites",
-        body: "The FAQ, directions and Instagram open on other websites (glaecier.com, Google Maps and Instagram). Their own cookie rules apply there.",
+        body: "Directions, Instagram and a few member pages (Bring a Friend, the membership terms) open on other websites (Google Maps, Instagram and glaecier.com). Their own cookie rules apply there.",
       },
       {
         heading: "Questions",
@@ -471,6 +471,40 @@ export const en: Dictionary = {
     emailNote: "Opens an email to community@glaecier.com",
   },
   // Footer, Villa Copenhagen-style without partner logos (client, 2026-11-20). English on both languages.
+  // FAQ page (/faq/). The questions and answers themselves are in src/content/faq.ts (from the official FAQ).
+  faq: {
+    meta: {
+      title: "FAQ – Glaecier",
+      description: "Answers about membership, Open Gus, wristbands, Bring a Friend and visiting Glaecier on Refshaleøen.",
+    },
+    eyebrow: "Questions and answers",
+    title: "Frequently asked questions",
+    intro: "Membership, Open Gus, wristbands and time on the water — answered in one place.",
+    search: {
+      label: "Search the FAQ",
+      placeholder: "Search, e.g. wristband",
+      clear: "Clear search",
+      results: "{n} answers",
+      one: "1 answer",
+      try: "Try",
+      suggestions: ["Opening hours", "Membership price", "Open Gus", "Cancellation", "Wristband", "Bring a Friend"],
+      emptyTitle: "No answers for “{q}”",
+      emptyBody: "Try another word or one of the suggestions above – or ask our community team, who are happy to help.",
+    },
+    popular: "Popular questions",
+    topics: "Topics",
+    related: "Related questions",
+    copy: "Copy link",
+    copied: "Link copied",
+    copyFailed: "The link is now in the address bar",
+    actions: { book: "Book Open Gus", lobby: "Join the lobby", havnegade: "Pre-register", contact: "Contact Community" },
+    // Closing section (client copy, 2026-12-01).
+    help: {
+      heading: "Still have questions? We’re here to help.",
+      body: "Can’t find what you’re looking for? Our community team is here to help.",
+      cta: "Contact Community",
+    },
+  },
   footer: {
     tagline: "Sauna and community – in the heart of Copenhagen",
     visit: "Visit",
