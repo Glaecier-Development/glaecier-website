@@ -191,6 +191,16 @@ export const media = {
     rest: m("dsc08000", "Palmer i loungen med udsigt til poolen", "Palms in the lounge with a view of the pool", "45% 50%"),
     arrive: m("dsc07719", "Trappen ned til dækket med havnen og Holmen bagved", "The stairs down to the deck with the harbour and Holmen beyond", "40% 60%"),
   },
+  // FAQ page (/faq/): the outdoor pool with Dannebrog and the naval ship F35 at Holmen, framed by palms (client, 2026-12-01;
+  // original DSC08007.jpg, 6702 px). Focus low so the short, wide hero crop shows the pool and the harbour water (client, 2026-12-01).
+  faq: {
+    hero: m(
+      "dsc08007",
+      "Udendørspoolen og liggestolene på dækket, med Dannebrog og orlogsskibet ved Holmen på den anden side af havnen",
+      "The outdoor pool and loungers on the deck, with the Danish flag and the naval ship at Holmen across the harbour",
+      "35% 85%",
+    ),
+  },
   // Membership / sign-up page (/signup/).
   signup: {
     // Same harbour photo as the homepage; the portrait frame needs the focus further right to keep the harbour bus.

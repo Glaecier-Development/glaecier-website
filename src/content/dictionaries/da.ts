@@ -493,7 +493,7 @@ export const da = {
       },
       {
         heading: "Links to other websites",
-        body: "The FAQ, directions and Instagram open on other websites (glaecier.com, Google Maps and Instagram). Their own cookie rules apply there.",
+        body: "Directions, Instagram and a few member pages (Bring a Friend, the membership terms) open on other websites (Google Maps, Instagram and glaecier.com). Their own cookie rules apply there.",
       },
       {
         heading: "Questions",
@@ -529,6 +529,39 @@ export const da = {
     emailNote: "Opens an email to community@glaecier.com",
   },
   // Footer, Villa Copenhagen-style without partner logos (client, 2026-11-20). English on both languages.
+  // FAQ page (/faq/). The questions and answers themselves are in src/content/faq.ts (English, from the official FAQ).
+  faq: {
+    meta: {
+      title: "Ofte stillede spørgsmål – Glaecier",
+      description: "Svar om medlemskab, Open Gus, armbånd, Bring a Friend og besøg hos Glaecier på Refshaleøen.",
+    },
+    eyebrow: "Spørgsmål og svar",
+    title: "Ofte stillede spørgsmål",
+    intro: "Medlemskab, Open Gus, armbånd og tiden på vandet — besvaret ét sted.",
+    search: {
+      label: "Søg i spørgsmålene",
+      placeholder: "Søg, fx armbånd",
+      clear: "Ryd søgningen",
+      results: "{n} svar",
+      one: "1 svar",
+      try: "Prøv",
+      suggestions: ["Opening hours", "Membership price", "Open Gus", "Cancellation", "Wristband", "Bring a Friend"],
+      emptyTitle: "Ingen svar på “{q}”",
+      emptyBody: "Prøv et andet ord eller et af forslagene ovenfor – eller spørg vores community-team, der gerne hjælper.",
+    },
+    popular: "Populære spørgsmål",
+    topics: "Emner",
+    related: "Relaterede spørgsmål",
+    copy: "Kopiér link",
+    copied: "Linket er kopieret",
+    copyFailed: "Linket står nu i adresselinjen",
+    actions: { book: "Book Open Gus", lobby: "Tilmeld dig lobbyen", havnegade: "Forhåndstilmeld dig", contact: "Kontakt community" },
+    help: {
+      heading: "Har du stadig spørgsmål? Vi hjælper gerne.",
+      body: "Kan du ikke finde det, du leder efter? Vores community-team hjælper gerne.",
+      cta: "Kontakt community",
+    },
+  },
   footer: {
     tagline: "Sauna and community – in the heart of Copenhagen",
     visit: "Visit",

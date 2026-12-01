@@ -98,10 +98,9 @@ export async function SiteFooter({ t, locale, page = "home" }: { t: Dictionary; 
                   </Link>
                 </li>
                 <li>
-                  <a href={links.faq[locale]} target="_blank" rel="noopener noreferrer" className={link}>
+                  <Link prefetch={false} href={pages.faq(locale)} className={link}>
                     {f.faq}
-                    <span className="sr-only"> {t.nav.newTab}</span>
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
