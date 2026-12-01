@@ -6,7 +6,7 @@
 // No path aliases, so scripts/check-faq-search.mjs can import this file with Node.
 //
 // Answer markup: a string is a paragraph (newlines are line breaks) with **bold**, *italic* and [text](href) links;
-// href "page:book" / "page:signup" point at this site's pages. { list }, { heading } and { hours } are the other blocks.
+// href "page:book" / "page:signup" / "page:baf" point at this site's pages. { list }, { heading } and { hours } are the other blocks.
 
 export type FaqBlock = string | { list: string[] } | { heading: string } | { hours: true };
 /** book → Book Open Gus (booking pop-up), lobby → Join the lobby and havnegade → Pre-register (sign-up pop-up),
@@ -318,7 +318,7 @@ export const faq: FaqCategory[] = [
         id: "what-is-bring-a-friend",
         q: 'What is "Bring a Friend"?',
         a: [
-          "Our “Bring a Friend”-concept gives you the opportunity to share the Glaecier experience with your friends. You can introduce your friends to Glaecier, and share the amazing experience together.\n[Read more about Bring a Friend](https://glaecier.com/baf)",
+          "Our “Bring a Friend”-concept gives you the opportunity to share the Glaecier experience with your friends. You can introduce your friends to Glaecier, and share the amazing experience together.\n[Read more about Bring a Friend](page:baf)",
         ],
         keywords: ["guest", "baf", "friend"],
         related: ["how-bring-a-friend-works", "bring-a-friend-price"],

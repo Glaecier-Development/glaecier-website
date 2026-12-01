@@ -83,6 +83,11 @@ export async function SiteFooter({ t, locale, page = "home" }: { t: Dictionary; 
                   </Link>
                 </li>
                 <li>
+                  <Link prefetch={false} href={pages.bringAFriend(locale)} className={link}>
+                    {f.baf}
+                  </Link>
+                </li>
+                <li>
                   <Link prefetch={false} href={`${home}#private-corporate`} className={link}>
                     {f.hire}
                   </Link>

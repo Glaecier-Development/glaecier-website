@@ -201,6 +201,12 @@ export const media = {
       "35% 85%",
     ),
   },
+  // Bring a Friend page (/bring-a-friend/). The hero is the client's film (baf-film.mp4, client 2026-12-02) with a small
+  // inset photo: only a 295 px original exists, so it is never shown larger than about 200 px. Beside the essentials:
+  // guests resting together between rounds.
+  baf: {
+    together: m("event-gaester-i-haandklaeder", "Gæster i stribede håndklæder hviler sammen på trædækket mellem saunarunderne", "Guests in striped towels resting together on the deck between sauna rounds", "50% 50%"),
+  },
   // Membership / sign-up page (/signup/).
   signup: {
     // Same harbour photo as the homepage; the portrait frame needs the focus further right to keep the harbour bus.

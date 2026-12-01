@@ -13,8 +13,6 @@ export const links = {
   signupRefshaleoen: "https://book.glaecier.com/signup/refshaleoen",
   /** Havnegade pre-registration in the booking app, opened in the booking pop-up. */
   signupHavnegade: "https://book.glaecier.com/signup/havnegade",
-  /** Bring a Friend: how members bring guests (prices, peak hours, rules). */
-  bringAFriend: "https://glaecier.com/baf",
   /** Membership and subscription terms (linked from the official sign-up form). */
   membershipTerms: "https://glaecier.com/glaeciers-membership-and-subscription-terms/",
   faq: { da: "https://glaecier.com/faq/", en: "https://glaecier.com/en/faq-en/" } satisfies Record<Locale, string>,
@@ -31,5 +29,6 @@ export const pages = {
   about: (l: Locale) => `/${l}/about/`,
   cookies: (l: Locale) => `/${l}/cookie-policy/`,
   faq: (l: Locale) => `/${l}/faq/`,
+  bringAFriend: (l: Locale) => `/${l}/bring-a-friend/`,
 };
 export type Page = keyof typeof pages;

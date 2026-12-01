@@ -47,7 +47,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const menuPhoto = `${base}/media/sauna-ovne-mod-havnen-1080.webp`;
 
 /** One row in the menu: an uppercase link with a hairline below; items with children get a +/- toggle. */
-function MenuRow({ item, href, base: home, close }: { item: NavItem; href: string; base: string; close: () => void }) {
+function MenuRow({ item, href, base: home, locale, close }: { item: NavItem; href: string; base: string; locale: Locale; close: () => void }) {
   const [open, setOpen] = useState(false);
   return (
     <li className="menu-item border-b border-ink/15">
@@ -79,7 +79,13 @@ function MenuRow({ item, href, base: home, close }: { item: NavItem; href: strin
                   {child.label}
                 </a>
               ) : (
-                <Link prefetch={false} href={`${home}#${child.id}`} onClick={close} className="block py-2 pl-4 text-base text-stone transition-colors hover:text-ink">
+                // Bring a Friend has its own page; the other sub-items are sections of the homepage.
+                <Link
+                  prefetch={false}
+                  href={child.id === "bring-a-friend" ? pages.bringAFriend(locale) : `${home}#${child.id}`}
+                  onClick={close}
+                  className="block py-2 pl-4 text-base text-stone transition-colors hover:text-ink"
+                >
                   {child.label}
                 </Link>
               )}
@@ -198,7 +204,7 @@ export function SiteHeader({ t, locale, page = "home" }: { t: HeaderText; locale
                   </Link>
                 </li>
                 {t.nav.items.map((item) => (
-                  <MenuRow key={item.id} item={item} href={itemHref(item.id, locale, page)} base={home} close={close} />
+                  <MenuRow key={item.id} item={item} href={itemHref(item.id, locale, page)} base={home} locale={locale} close={close} />
                 ))}
               </ul>
             </nav>
