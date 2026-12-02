@@ -167,8 +167,8 @@ export const media = {
     ),
   },
   hire: {
-    // The pool at night with the harbour lights beyond (client, 2026-12-02). Only a 1152×1536 copy exists, so it is soft on wide screens.
-    main: m("pool-om-aftenen", "Poolen om aftenen, oplyst i blåt, med havnens lys i mørket bagved", "The pool at night, lit blue, with the harbour lights in the dark beyond", "50% 62%"),
+    // The panorama sauna, a guest by the open side and the harbour beyond (client, 2026-12-02; full-size original).
+    main: m("dsc07850", "Panorama-saunaen med træbænke, sten og vinduer mod havnen", "The panorama sauna with timber benches, stones and windows to the harbour", "60% 55%"),
     // A brand morning on the deck: guests between rounds, then the event's welcome sign.
     guests: m("event-gaester-i-haandklaeder", "Gæster i stribede håndklæder hviler på trædækket mellem saunarunderne", "Guests in striped towels resting on the deck between sauna rounds"),
     event: m("event-velkomst-paa-daekket", "Velkomstskilt til et brand-arrangement på dækket, med produkter og håndklæder på podier", "Welcome sign for a brand event on the deck, with products and towels on plinths"),

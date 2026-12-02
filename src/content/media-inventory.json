@@ -1106,18 +1106,5 @@
     "bytes": 385899,
     "hasExif": false,
     "hash": "0001111100111011011001110100100101001000110101000000011100000011"
-  },
-  "pool-om-aftenen": {
-    "file": "Pool om aftenen.webp",
-    "slug": "pool-om-aftenen",
-    "src": "/media/pool-om-aftenen.jpg",
-    "width": 1152,
-    "height": 1536,
-    "originalWidth": 1152,
-    "originalHeight": 1536,
-    "orientation": "portrait",
-    "bytes": 111934,
-    "hasExif": false,
-    "hash": "0000100000000000100000101001110000001111001000110111110010110000"
   }
 }
