@@ -109,7 +109,7 @@ export function SignupPage({ t, locale }: Props) {
 
       {/* Prices (Refshaleøen). */}
       <section aria-labelledby="prices-title" className="bg-sand/60 py-24 text-ink md:py-36">
-        <div className="container-page grid gap-y-14 lg:grid-cols-12 lg:gap-x-10">
+        <div className="container-page grid grid-cols-1 gap-y-14 lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-5">
             <SectionIntro eyebrow={s.prices.eyebrow} heading={s.prices.heading} headingId="prices-title" className="text-wood [&_h2]:text-ink" />
             <p className="reveal mt-6 max-w-sm text-lg leading-relaxed text-stone">{s.prices.includes}</p>
@@ -118,10 +118,10 @@ export function SignupPage({ t, locale }: Props) {
           <div className="lg:col-span-6 lg:col-start-7">
             <dl className="reveal border-t border-ink/20">
               {s.prices.tiers.map((tier) => (
-                <div key={tier.who} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-ink/20 py-6 md:py-7">
+                <div key={tier.who} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 max-[22.5rem]:gap-x-4 border-b border-ink/20 py-6 md:py-7">
                   <dt className="text-ink">{tier.who}</dt>
-                  <dd className="font-serif font-light">
-                    <span className="text-5xl tabular-nums md:text-6xl">{tier.price}</span> <span className="text-lg text-stone">{s.prices.unit}</span>
+                  <dd className="ml-auto font-serif font-light">
+                    <span className="text-5xl tabular-nums max-[22.5rem]:text-4xl md:text-6xl">{tier.price}</span> <span className="text-lg text-stone">{s.prices.unit}</span>
                   </dd>
                 </div>
               ))}

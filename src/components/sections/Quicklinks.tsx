@@ -28,7 +28,7 @@ export function Quicklinks({ t, locale }: { t: Dictionary; locale: Locale }) {
 
   // Big photo tiles with the name centred on the photo, like the Locations tiles (client, 2026-11-26).
   const cardClass =
-    "group relative isolate flex aspect-[4/5] items-center justify-center overflow-hidden text-center text-paper focus-visible:outline-offset-4 focus-visible:outline-ink";
+    "group @container relative isolate flex aspect-[4/5] items-center justify-center overflow-hidden text-center text-paper focus-visible:outline-offset-4 focus-visible:outline-ink";
   const zoom = "transition-[scale] duration-[1.2s] ease-calm group-hover:scale-[1.03] motion-reduce:group-hover:scale-100";
   const content = ({ key, photos, external }: Card) => {
     const c = q.cards[key];
@@ -43,7 +43,7 @@ export function Quicklinks({ t, locale }: { t: Dictionary; locale: Locale }) {
         </span>
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/30 transition-colors duration-500 group-hover:bg-ink/20" />
         <span className="px-6">
-          <span className="block font-serif text-4xl leading-none font-light uppercase [text-shadow:0_1px_24px_rgb(0_0_0/0.3)] md:text-6xl">{c.title}</span>
+          <span className="block font-serif text-[length:min(2.25rem,calc((100cqw-3rem)/7))] leading-none font-light uppercase [text-shadow:0_1px_24px_rgb(0_0_0/0.3)] md:text-6xl">{c.title}</span>
           <span className="eyebrow mt-5 block text-paper/90">{c.tag}</span>
           {external && <span className="sr-only"> {t.nav.newTab}</span>}
         </span>

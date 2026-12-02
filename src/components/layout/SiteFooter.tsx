@@ -65,7 +65,7 @@ export async function SiteFooter({ t, locale, page = "home" }: { t: Dictionary; 
             <div id="opening-hours">
               <h2 className={heading}>{f.hours}</h2>
               <OpeningHours initial={hours} days={f.days} closed={f.closed} className="mx-auto mt-5 max-w-60" />
-              <p className="mx-auto mt-3 max-w-60 text-xs text-paper/60">{f.hoursNote}</p>
+              <p className="mx-auto mt-3 max-w-60 text-xs text-paper/60 max-md:text-balance">{f.hoursNote}</p>
             </div>
 
             <div>
