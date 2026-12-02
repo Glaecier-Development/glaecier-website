@@ -11,7 +11,7 @@ export function Membership({ t, locale }: { t: Dictionary; locale: Locale }) {
   const m = t.membership;
   return (
     <section id="membership" aria-labelledby="membership-title" className="bg-sand/60 text-ink">
-      <div className="grid lg:min-h-svh lg:grid-cols-2">
+      <div className="grid grid-cols-1 lg:min-h-svh lg:grid-cols-2">
         {/* On large screens the photo is a sticky, screen-height panel rather than stretching to the full height of the
             text column – that keeps a sensible crop (the guest and the harbour) instead of a face-only close-up. */}
         <div className="lg:relative">

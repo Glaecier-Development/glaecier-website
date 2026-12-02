@@ -14,7 +14,7 @@ export function GiftBanner({ t, locale }: { t: Dictionary; locale: Locale }) {
   const b = t.giftCard.banner;
   return (
     <aside aria-labelledby="gift-banner-title" className="bg-paper py-24 md:py-36">
-      <div className="mx-auto grid w-[84%] max-w-[90rem] md:min-h-[34rem] md:grid-cols-2">
+      <div className="mx-auto grid w-[calc(100%-2.5rem)] max-w-[90rem] md:w-[84%] md:min-h-[34rem] md:grid-cols-2">
         <div className="flex flex-col justify-center bg-teak px-6 py-12 text-paper md:px-12 lg:px-16">
           <h2 id="gift-banner-title" className="font-serif text-5xl leading-[1] font-light tracking-[-0.01em] uppercase md:text-7xl">
             {b.heading}
