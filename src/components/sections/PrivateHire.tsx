@@ -11,7 +11,9 @@ import { Photo } from "@/components/ui/Photo";
  */
 export function PrivateHire({ t, locale }: { t: Dictionary; locale: Locale }) {
   return (
-    <section aria-labelledby="hire-title" className="bg-paper pb-28 md:pb-44">
+    // #private-corporate (card row, menu, footer) lands on the top of the section: the full-screen photo with "Gather your
+    // people" at its foot. -scroll-mt-24 cancels the global 6rem header offset so that heading is in view.
+    <section id="private-corporate" aria-labelledby="hire-title" className="-scroll-mt-24 bg-paper pb-28 md:pb-44">
       <div className="relative isolate flex h-svh min-h-[34rem] items-end text-paper">
         <Photo item={media.hire.main} locale={locale} sizes="100vw" effect="parallax" className="absolute! inset-0 -z-10" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/70 via-ink/10 via-50% to-transparent" />
@@ -30,9 +32,7 @@ export function PrivateHire({ t, locale }: { t: Dictionary; locale: Locale }) {
           <Photo item={media.hire.event} locale={locale} sizes="(min-width: 1024px) 26vw, 60vw" effect="reveal" className="aspect-[2/3] w-3/5 self-end lg:w-2/3" />
         </div>
 
-        {/* #private-corporate (card row, menu, footer) lands here: on the text and the enquiry button, not on the full-screen
-            photo above. On large screens the extra margin also shows the photos beside it from their top edge. */}
-        <div id="private-corporate" className="lg:col-span-6 lg:col-start-7 lg:scroll-mt-8 lg:pt-6">
+        <div className="lg:col-span-6 lg:col-start-7 lg:pt-6">
           <p className="reveal max-w-xl font-serif text-2xl leading-snug font-light text-ink md:text-3xl">{t.hire.lead}</p>
 
           <ol className="mt-14 border-t border-ink/15">
