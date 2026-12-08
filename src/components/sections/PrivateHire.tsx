@@ -11,9 +11,7 @@ import { Photo } from "@/components/ui/Photo";
  */
 export function PrivateHire({ t, locale }: { t: Dictionary; locale: Locale }) {
   return (
-    // #private-corporate (card row, menu, footer) lands on the top of the section: the full-screen photo with "Gather your
-    // people" at its foot. -scroll-mt-24 cancels the global 6rem header offset so that heading is in view.
-    <section id="private-corporate" aria-labelledby="hire-title" className="-scroll-mt-24 bg-paper pb-28 md:pb-44">
+    <section aria-labelledby="hire-title" className="bg-paper pb-28 md:pb-44">
       <div className="relative isolate flex h-svh min-h-[34rem] items-end text-paper">
         <Photo item={media.hire.main} locale={locale} sizes="100vw" effect="parallax" className="absolute! inset-0 -z-10" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/70 via-ink/10 via-50% to-transparent" />
@@ -48,8 +46,9 @@ export function PrivateHire({ t, locale }: { t: Dictionary; locale: Locale }) {
             ))}
           </ol>
 
-          {/* Real, working contact route (as on the live site); no form is submitted. */}
-          <div className="reveal mt-12 flex flex-wrap items-center gap-x-6 gap-y-3">
+          {/* Real, working contact route (as on the live site); no form is submitted. #private-corporate (card row, menu,
+              footer) lands here: the button sits near the foot of the screen, with the three offerings above it. */}
+          <div id="private-corporate" className="reveal mt-12 flex scroll-mt-[calc(100svh-13.5rem)] flex-wrap items-center gap-x-6 gap-y-3">
             <a href={`mailto:${site.email}`} className={buttonClass("dark")}>
               {t.hire.cta}
             </a>
