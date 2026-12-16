@@ -9,7 +9,7 @@ import { Photo } from "@/components/ui/Photo";
  * Sets of photos that take turns in one frame, cross-fading every few seconds; each set is shown side by side.
  * Stays on the first set for reduced motion, and pauses while the frame is off screen or the tab is hidden.
  */
-export function PhotoCycle({ sets, locale, sizes, imgClassName = "", interval = 4500 }: { sets: readonly (readonly MediaItem[])[]; locale: Locale; sizes: string; imgClassName?: string; interval?: number }) {
+export function PhotoCycle({ sets, locale, sizes, imgClassName = "", interval = 4500, decorative = false }: { sets: readonly (readonly MediaItem[])[]; locale: Locale; sizes: string; imgClassName?: string; interval?: number; decorative?: boolean }) {
   const [index, setIndex] = useState(0);
   const [frame, setFrame] = useState<HTMLDivElement | null>(null);
 
@@ -34,7 +34,7 @@ export function PhotoCycle({ sets, locale, sizes, imgClassName = "", interval = 
           className={`absolute inset-0 grid auto-cols-fr grid-flow-col gap-0.5 transition-opacity duration-1000 ease-calm ${i === index ? "opacity-100" : "opacity-0"}`}
         >
           {set.map((photo) => (
-            <Photo key={photo.slug} item={photo} locale={locale} sizes={sizes} className="h-full" imgClassName={imgClassName} />
+            <Photo key={photo.slug} item={photo} locale={locale} sizes={sizes} className="h-full" imgClassName={imgClassName} decorative={decorative} />
           ))}
         </div>
       ))}

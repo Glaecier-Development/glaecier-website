@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Dictionary } from "@/content/dictionaries";
-import { links, pages } from "@/content/links";
+import { pages } from "@/content/links";
 import { media, type MediaItem } from "@/content/media";
 import type { Locale } from "@/i18n/config";
 import { InternalAction } from "@/components/ui/buttons";
@@ -13,15 +13,16 @@ import { Wordmark } from "@/components/ui/Wordmark";
 type Card = { key: keyof Dictionary["quicklinks"]["cards"]; href: string; photos: MediaItem | readonly (readonly MediaItem[])[]; external: boolean };
 
 /**
- * Welcome text, then a sideways-scrolling row of cards, each one a way in: the two sign-up forms and booking (all open
- * the booking pop-up, see BookingDialog), Bring a Friend (its own page) and private hire (further down).
+ * Welcome text, then a sideways-scrolling row of cards, each one a way in, most open first: a single session (no
+ * membership needed), membership at Refshaleøen and the Havnegade waitlist (both on /signup/, prices and process
+ * before the form), Bring a Friend (its own page) and private hire (further down).
  */
 export function Quicklinks({ t, locale }: { t: Dictionary; locale: Locale }) {
   const q = t.quicklinks;
   const cards: Card[] = [
-    { key: "refshaleoen", href: links.signupRefshaleoen, photos: media.quicklinks.refshaleoen, external: false },
-    { key: "havnegade", href: links.signupHavnegade, photos: media.quicklinks.havnegade, external: false },
-    { key: "book", href: pages.book(locale), photos: media.quicklinks.book, external: false },
+    { key: "book", href: pages.bookSessions(locale), photos: media.quicklinks.book, external: false },
+    { key: "refshaleoen", href: `${pages.signup(locale)}#refshaleoen`, photos: media.quicklinks.refshaleoen, external: false },
+    { key: "havnegade", href: `${pages.signup(locale)}#havnegade`, photos: media.quicklinks.havnegade, external: false },
     { key: "baf", href: pages.bringAFriend(locale), photos: media.quicklinks.baf, external: false },
     { key: "hire", href: "#private-corporate", photos: media.quicklinks.hire, external: false },
   ];
@@ -36,9 +37,9 @@ export function Quicklinks({ t, locale }: { t: Dictionary; locale: Locale }) {
       <>
         <span className="absolute inset-0 -z-20">
           {Array.isArray(photos) ? (
-            <PhotoCycle sets={photos} locale={locale} sizes="(min-width: 1024px) 23vw, (min-width: 640px) 30vw, 43vw" imgClassName={zoom} />
+            <PhotoCycle sets={photos} locale={locale} sizes="(min-width: 1024px) 23vw, (min-width: 640px) 30vw, 43vw" imgClassName={zoom} decorative />
           ) : (
-            <Photo item={photos as MediaItem} locale={locale} sizes="(min-width: 1024px) 46vw, (min-width: 640px) 60vw, 85vw" className="h-full" imgClassName={zoom} />
+            <Photo item={photos as MediaItem} locale={locale} sizes="(min-width: 1024px) 46vw, (min-width: 640px) 60vw, 85vw" className="h-full" imgClassName={zoom} decorative />
           )}
         </span>
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/30 transition-colors duration-500 group-hover:bg-ink/20" />
@@ -62,7 +63,7 @@ export function Quicklinks({ t, locale }: { t: Dictionary; locale: Locale }) {
         </h2>
         <p className="reveal mt-8 font-serif text-3xl leading-tight font-light md:mt-10 md:text-4xl">{q.subtitle}</p>
         <p className="reveal mt-5 max-w-2xl text-lg leading-relaxed text-stone">{q.body}</p>
-        <InternalAction href={pages.book(locale)} variant="outline" className="reveal mt-9">
+        <InternalAction href={pages.bookSessions(locale)} variant="outline" className="reveal mt-9">
           {q.cta}
         </InternalAction>
       </div>

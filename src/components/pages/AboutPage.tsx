@@ -33,7 +33,7 @@ export function AboutPage({ t, locale }: Props) {
               {a.intro.heading}
             </h2>
             <p className="reveal mt-8 text-lg leading-relaxed text-stone md:text-xl">{a.intro.body}</p>
-            <Link prefetch={false} href={pages.book(locale)} className={`reveal mt-8 inline-block ${textLink}`}>
+            <Link prefetch={false} href={pages.bookSessions(locale)} className={`reveal mt-8 inline-block ${textLink}`}>
               {a.intro.cta}
             </Link>
           </div>
@@ -83,7 +83,7 @@ export function AboutPage({ t, locale }: Props) {
               {a.experience.heading}
             </h2>
             <p className="reveal mt-8 text-lg leading-relaxed text-stone md:text-xl">{a.experience.body}</p>
-            <Link prefetch={false} href={pages.book(locale)} className={`reveal mt-8 inline-block ${textLink}`}>
+            <Link prefetch={false} href={pages.bookSessions(locale)} className={`reveal mt-8 inline-block ${textLink}`}>
               {a.experience.cta}
             </Link>
           </div>

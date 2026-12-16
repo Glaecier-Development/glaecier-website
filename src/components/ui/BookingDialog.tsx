@@ -11,24 +11,23 @@ type Text = Dictionary["nav"]["bookingDialog"] & { frame: FrameText; signupTitle
 const app = new URL(links.bookingApp).origin;
 
 /**
- * What a link opens in the pop-up, or null: /da/book/ or /en/book/ (with or without the Pages base path, not an anchor
- * on it) opens the booking calendar; a book.glaecier.com/signup/<location> link opens that sign-up form.
+ * What a link opens in the pop-up, or null: a book.glaecier.com/signup/<location> link opens that sign-up form. "Book"
+ * links go to the booking page instead, so guests see price, place and length before the calendar (customer journey).
  */
 const target = (a: HTMLAnchorElement) => {
-  if (a.origin === location.origin && /\/(da|en)\/book\/?$/.test(a.pathname) && !a.hash) return { src: links.bookingApp, signup: null };
   const signup = a.origin === app ? /^\/signup\/([a-z]+)\/?$/.exec(a.pathname)?.[1] : undefined;
   return signup ? { src: a.href, signup } : null;
 };
 
 /**
- * Every "Book" and sign-up button on the site opens Glaecier's live booking app in a pop-up instead of leaving the page.
- * The buttons stay ordinary links (to /book/ or into the app), so a new-tab click, a visitor without JavaScript or a
+ * Every sign-up button on the site opens Glaecier's live booking app in a pop-up instead of leaving the page.
+ * The buttons stay ordinary links into the app, so a new-tab click, a visitor without JavaScript or a
  * failed script still gets there. A frame is only loaded on first open and kept while the same link is reopened, so
  * closing and reopening doesn't lose a booking or sign-up in progress; opening a different one loads it fresh.
  */
 export function BookingDialog({ text }: { text: Text }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [opened, setOpened] = useState<{ src: string; signup: string | null } | null>(null);
+  const [opened, setOpened] = useState<{ src: string; signup: string } | null>(null);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {

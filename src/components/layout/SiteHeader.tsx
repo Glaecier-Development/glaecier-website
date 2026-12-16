@@ -13,12 +13,14 @@ type NavItem = Dictionary["nav"]["items"][number];
 // Only what the header needs, so the full dictionary isn't serialised into the client bundle.
 export type HeaderText = Pick<Dictionary, "nav" | "prototype">;
 
-/** Where a nav item points: Membership has its own page, Book opens the booking pop-up; the rest are homepage sections. */
-const itemHref = (id: string, locale: Locale, page: Page) =>
-  id === "membership" ? pages.signup(locale) : id === "book" ? pages.book(locale) : id === "about" ? pages.about(locale) : page === "home" ? `#${id}` : `${pages.home(locale)}#${id}`;
+/** Menu items with a page of their own; the rest (Visit & Directions, Private & Corporate Hire) are homepage sections. */
+const itemPage: Record<string, (l: Locale) => string> = { book: pages.bookSessions, membership: pages.signup, "gift-card": pages.giftCard, faq: pages.faq };
+const itemHref = (id: string, locale: Locale, page: Page) => itemPage[id]?.(locale) ?? (page === "home" ? `#${id}` : `${pages.home(locale)}#${id}`);
 
-/** Sub-items that point into the booking app: the sign-up forms (opened in the booking pop-up). */
-const externalChild: Record<string, string> = { refshaleoen: links.signupRefshaleoen, havnegade: links.signupHavnegade };
+/** Where a sub-item points: Refshaleøen to its place on /signup/ (prices first, then the lobby form), the Havnegade
+ *  waitlist straight to its form (in the booking pop-up), Bring a Friend to its page, the hire offers to homepage sections. */
+const childHref = (parent: string, id: string, locale: Locale, home: string) =>
+  id === "havnegade" ? links.signupHavnegade : id === "bring-a-friend" ? pages.bringAFriend(locale) : parent === "membership" ? `${pages.signup(locale)}#${id}` : `${home}#${id}`;
 
 function LanguageSwitch({ t, locale, page, className = "" }: { t: HeaderText; locale: Locale; page: Page; className?: string }) {
   return (
@@ -73,22 +75,9 @@ function MenuRow({ item, href, base: home, locale, close }: { item: NavItem; hre
         <ul id={`menu-${item.id}`} hidden={!open} className="pb-4">
           {item.children.map((child) => (
             <li key={child.id}>
-              {externalChild[child.id] ? (
-                // Opens in the booking pop-up (BookingDialog), which also closes this menu.
-                <a href={externalChild[child.id]} className="block py-2 pl-4 text-base text-stone transition-colors hover:text-ink">
-                  {child.label}
-                </a>
-              ) : (
-                // Bring a Friend has its own page; the other sub-items are sections of the homepage.
-                <Link
-                  prefetch={false}
-                  href={child.id === "bring-a-friend" ? pages.bringAFriend(locale) : `${home}#${child.id}`}
-                  onClick={close}
-                  className="block py-2 pl-4 text-base text-stone transition-colors hover:text-ink"
-                >
-                  {child.label}
-                </Link>
-              )}
+              <Link prefetch={false} href={childHref(item.id, child.id, locale, home)} onClick={close} className="block py-2 pl-4 text-base text-stone transition-colors hover:text-ink">
+                {child.label}
+              </Link>
             </li>
           ))}
         </ul>
@@ -166,9 +155,16 @@ export function SiteHeader({ t, locale, page = "home" }: { t: HeaderText; locale
           <Wordmark className="h-5 sm:h-6" />
         </Link>
 
-        <InternalAction href={pages.book(locale)} current={page === "book"} variant={solid ? "pillDark" : "pillLight"}>
-          {t.nav.book}
-        </InternalAction>
+        {/* FAQ as a quiet text link beside the Book pill, so the pill stays the one primary action. Under 360 px it would
+            run into the centred logo, so there it lives only in the menu. py-3 on phones gives the short word a 44 px tap target. */}
+        <div className="flex items-center gap-4 sm:gap-6">
+          <InternalAction href={pages.faq(locale)} current={page === "faq"} variant="text" className="max-[359px]:hidden max-sm:py-3">
+            {t.nav.items.find((i) => i.id === "faq")?.label}
+          </InternalAction>
+          <InternalAction href={pages.bookSessions(locale)} current={page === "book"} variant={solid ? "pillDark" : "pillLight"}>
+            {t.nav.book}
+          </InternalAction>
+        </div>
       </div>
 
       <dialog
@@ -211,8 +207,8 @@ export function SiteHeader({ t, locale, page = "home" }: { t: HeaderText; locale
 
             <div className="mt-auto space-y-6 pt-10">
               <div className="flex flex-wrap gap-3">
-                <InternalAction href={pages.book(locale)} variant="dark">
-                  {t.nav.book}
+                <InternalAction href={pages.bookSessions(locale)} variant="dark">
+                  {t.nav.items[0].label}
                 </InternalAction>
               </div>
               {/* Contact, Villa-style: label left, value right. */}

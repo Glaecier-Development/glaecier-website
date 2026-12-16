@@ -21,7 +21,7 @@ Screenshot views: desktop 1440×900 and mobile 375×812. The inline desktop nav 
 
 ## Preview deployment (GitHub Pages)
 
-Preview URL: https://sebastianbf1.github.io/glaecier-website/ (noindex; separate from glaecier.com).
+Preview URL: https://glaecier-development.github.io/glaecier-website/ (noindex; separate from glaecier.com).
 
 - The site is a static export (`output: "export"` → `out/`). `PAGES_BASE_PATH=/glaecier-website` prefixes every route and asset; `NEXT_PUBLIC_SITE_URL` sets canonical/hreflang/Open Graph URLs. Both are set by the workflow; local dev uses neither.
 - Images: no runtime optimizer on a static host, so `npm run media` pre-generates WebP sizes (320/640/1080/1600 px) next to each 2560 px JPEG, and `src/lib/image-loader.ts` picks the right one.
@@ -35,7 +35,7 @@ Preview URL: https://sebastianbf1.github.io/glaecier-website/ (noindex; separate
 Test the export locally under the same base path:
 
 ```bash
-PAGES_BASE_PATH=/glaecier-website NEXT_PUBLIC_SITE_URL=https://sebastianbf1.github.io/glaecier-website/ npm run build
+PAGES_BASE_PATH=/glaecier-website NEXT_PUBLIC_SITE_URL=https://glaecier-development.github.io/glaecier-website/ npm run build
 ```
 
 then serve `out/` at `/glaecier-website/` with any static server.

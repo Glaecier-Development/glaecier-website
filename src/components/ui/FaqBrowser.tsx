@@ -64,10 +64,10 @@ function Inline({ text, locale, newTab, marks }: { text: string; locale: Locale;
     else {
       const [label, href] = [m[3], m[4]];
       const cls = "text-ink underline underline-offset-4 hover:text-wood";
-      // page:book opens the shared booking pop-up (BookingDialog catches every link to /book/); page:baf and page:signup are pages.
+      // page:book, page:baf and page:signup are pages of this site.
       if (href.startsWith("page:"))
         out.push(
-          <Link key={key} prefetch={false} href={href === "page:book" ? pages.book(locale) : href === "page:baf" ? pages.bringAFriend(locale) : pages.signup(locale)} className={cls}>
+          <Link key={key} prefetch={false} href={href === "page:book" ? pages.bookSessions(locale) : href === "page:baf" ? pages.bringAFriend(locale) : pages.signup(locale)} className={cls}>
             {marked(label, marks)}
           </Link>,
         );
@@ -179,13 +179,13 @@ export function FaqBrowser({ t, locale, hours, days, closed, newTab }: { t: Text
     setTimeout(() => setCopied((c) => (c?.id === id ? null : c)), 2500);
   };
 
-  // Book, Join the lobby and Pre-register open in the shared pop-up (BookingDialog); Contact opens the visitor's mail
+  // Join the lobby and Join the Havnegade waitlist open in the shared pop-up (BookingDialog); Contact opens the visitor's mail
   // app. Book is a site page, so it goes through Link, which adds the Pages base path (a plain <a> would 404 there in
   // a new tab or without JavaScript).
   const actionHref = { lobby: links.signupRefshaleoen, havnegade: links.signupHavnegade, contact: `mailto:${site.email}` };
   const action = (a: NonNullable<FaqItem["action"]>) =>
     a === "book" ? (
-      <Link prefetch={false} href={pages.book(locale)} className={buttonClass("dark", "max-sm:w-full")}>
+      <Link prefetch={false} href={pages.bookSessions(locale)} className={buttonClass("dark", "max-sm:w-full")}>
         {t.actions.book}
       </Link>
     ) : (

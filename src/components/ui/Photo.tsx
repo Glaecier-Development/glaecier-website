@@ -15,6 +15,7 @@ export function Photo({
   imgClassName = "",
   effect,
   priority = false,
+  decorative = false,
 }: {
   item: MediaItem;
   locale: Locale;
@@ -24,12 +25,14 @@ export function Photo({
   effect?: "reveal" | "parallax";
   /** Above-the-fold (page hero): load eagerly with high fetch priority. */
   priority?: boolean;
+  /** Inside a link that already names its destination: the photo adds nothing for screen readers. */
+  decorative?: boolean;
 }) {
   return (
     <div className={`relative overflow-hidden bg-sand ${effect === "reveal" ? "img-reveal" : effect === "parallax" ? "img-parallax" : ""} ${className}`}>
       <Image
         src={getMedia(item).src}
-        alt={item.alt[locale]}
+        alt={decorative ? "" : item.alt[locale]}
         fill
         sizes={sizes}
         {...(priority && { loading: "eager" as const, fetchPriority: "high" as const })}

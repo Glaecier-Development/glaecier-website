@@ -46,7 +46,7 @@ export default async function RootLayout({ children, params }: Props) {
           text={{
             ...t.nav.bookingDialog,
             frame: { ...t.book.sessions.booking, newTab: t.nav.newTab },
-            signupTitles: { refshaleoen: t.quicklinks.cards.refshaleoen.title, havnegade: t.quicklinks.cards.havnegade.title },
+            signupTitles: { refshaleoen: t.signup.refshaleoen.cta, havnegade: t.signup.havnegade.cta },
           }}
         />
       </body>
