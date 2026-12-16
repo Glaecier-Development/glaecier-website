@@ -27,7 +27,7 @@ export function Philosophy({ t, locale }: { t: Dictionary; locale: Locale }) {
         <p className="reveal mt-10 max-w-xl text-lg leading-relaxed text-paper/85">{t.philosophy.body}</p>
         {/* A quiet invitation to close the story: the two ways in. */}
         <div className="reveal mt-14 flex flex-col items-center gap-5 sm:flex-row sm:gap-8">
-          <InternalAction href={pages.book(locale)} variant="solid">
+          <InternalAction href={pages.bookSessions(locale)} variant="solid">
             {t.hero.secondary}
           </InternalAction>
           <a href="#membership" className={buttonClass("text")}>

@@ -5,7 +5,7 @@ export const en: Dictionary = {
   meta: {
     title: "Glaecier – Sauna and community on the water in Copenhagen",
     description:
-      "Glaecier is a floating sauna community in Copenhagen with a panorama sauna and a floating pool of filtered harbour water. Members’ club at Refshaleøen – Havnegade coming soon.",
+      "Glaecier is a floating sauna community in Copenhagen with a panorama sauna and a floating pool of filtered water. Members’ club at Refshaleøen – Havnegade coming soon.",
   },
   prototype: {
     banner: "Preview of the new website – booking and login take place on glaecier.com.",
@@ -36,26 +36,28 @@ export const en: Dictionary = {
     },
     language: { label: "Language", current: "EN", switchTo: "Dansk" },
     items: [
+      { id: "book", label: "Book a Sauna Session", children: [] },
       {
         id: "membership",
-        label: "Sign up for membership",
+        label: "Membership",
         children: [
-          { id: "refshaleoen", label: "Refshaleøen – join the lobby" },
-          { id: "havnegade", label: "Havnegade – pre-register" },
+          { id: "refshaleoen", label: "Refshaleøen – membership lobby" },
+          { id: "havnegade", label: "Join the Havnegade waitlist" },
           { id: "bring-a-friend", label: "Bring a Friend" },
         ],
       },
-      { id: "book", label: "Book Sauna Gus", children: [] },
+      { id: "visit", label: "Visit & Directions", children: [] },
       {
         id: "private-corporate",
-        label: "Rent Glaecier",
+        label: "Private & Corporate Hire",
         children: [
           { id: "private-hire", label: "Private Hire" },
           { id: "corporate-events", label: "Corporate Events" },
           { id: "brand-activations", label: "Brand Activations" },
         ],
       },
-      { id: "about", label: "About", children: [] },
+      { id: "gift-card", label: "Gift Cards", children: [] },
+      { id: "faq", label: "FAQ", children: [] },
     ],
     contact: { address: "Address", city: "1432 Copenhagen", email: "Email", instagram: "Instagram" },
   },
@@ -63,22 +65,30 @@ export const en: Dictionary = {
     line: "Sauna and bathing on the water in Copenhagen",
     tagline: "Calm sauna experiences on the water in Copenhagen – with a focus on wellbeing, health and community.",
     primary: "Membership",
-    secondary: "Book Open Gus",
-    video: { place: "Copenhagen", title: "A sanctuary on the water.", sub: "Sauna, bathing and community in Copenhagen.", membership: "Explore membership" },
+    secondary: "Book a sauna session",
+    video: {
+      place: "Copenhagen",
+      // Client copy, 2026-12-11.
+      positioning: "Floating sauna and pool on Copenhagen’s harbour.",
+      book: "Book a guided sauna session",
+      noMembership: "No membership needed",
+      membership: "Explore membership",
+      pool: "Cool off in our floating pool, filled with filtered water.",
+    },
     switcher: { label: "Hero variant (development only)", a: "A · Golden hour", b: "B · Nordic architecture", video: "Video" },
   },
   quicklinks: {
     label: "Shortcuts",
     title: "Glaecier",
     subtitle: "Sauna and community – in the heart of Copenhagen",
-    body: "Glaecier is a floating sauna community in Copenhagen, where calm, health and community meet all year round. A place on the water where you can step away from the pace of the city and find presence in the middle of it all. The facility is designed as a modern houseboat with a panorama sauna, changing rooms and quiet lounges, plus a floating pool of clean, filtered harbour water. Here you move between heat and cold in a simple, sensory experience.",
-    cta: "Book",
+    body: "Glaecier is a floating sauna community in Copenhagen, where calm, health and community meet all year round. A place on the water where you can step away from the pace of the city and find presence in the middle of it all. The facility is designed as a modern houseboat with a panorama sauna, changing rooms and quiet lounges, plus a floating pool of clean, filtered water. Here you move between heat and cold in a simple, sensory experience.",
+    cta: "Book a sauna session",
     previous: "Previous",
     next: "Next",
     cards: {
-      refshaleoen: { tag: "Membership", title: "Sign-up Refshaleøen", body: "Join the membership lobby at Refshaleøen. It's free and without obligation.", cta: "Join the lobby" },
-      havnegade: { tag: "Opens 2027", title: "Sign-up Havnegade", body: "Pre-register without obligation and be the first to hear when membership at Havnegade opens.", cta: "Pre-register" },
-      book: { tag: "Open Gus", title: "Book Sauna Gus", body: "Open Gus is for everyone – no membership needed. A guided sauna gus with three rounds for 399 DKK.", cta: "Book" },
+      refshaleoen: { tag: "Membership · Refshaleøen", title: "Membership", body: "Join the membership lobby at Refshaleøen. It's free and without obligation.", cta: "Join the lobby" },
+      havnegade: { tag: "Opening 2027 · Waitlist", title: "Havnegade", body: "Join the Havnegade waitlist without obligation and be among the first to hear when membership opens.", cta: "Join the Havnegade waitlist" },
+      book: { tag: "Open Gus · 399 DKK", title: "Book a sauna session", body: "Open Gus is for everyone – no membership needed. A guided sauna gus with three rounds for 399 DKK.", cta: "Book" },
       baf: { tag: "For members", title: "Bring a Friend", body: "As a member you can bring up to two friends – from 249 DKK per guest, bought in the app.", cta: "Read more" },
       hire: { tag: "Private & Corporate", title: "Private Hire", body: "Host your event at Glaecier. Thursday evenings are the ideal time.", cta: "Read more" },
     },
@@ -102,10 +112,10 @@ export const en: Dictionary = {
   intro: {
     eyebrow: "Glaecier · Refshaleøen",
     statement: "Heat, cold and the harbour – in the middle of Copenhagen.",
-    body: "A floating sauna community with a panorama sauna and a pool of filtered harbour water – a calm place to step away from the pace of the city.",
+    body: "A floating sauna community with a panorama sauna and a floating pool of filtered water – a calm place to step away from the pace of the city.",
     details: [
       "Glaecier is a floating sauna community in Copenhagen, where calm, health and community meet all year round. A place on the water to step away from the pace of the city and be present in the middle of it all.",
-      "The panorama sauna opens onto the harbour, and outside lies a floating pool of clean, filtered harbour water. Here you move between heat and cold in a simple, sensory experience.",
+      "The panorama sauna opens onto the harbour, and outside lies a floating pool of clean, filtered water. Here you move between heat and cold in a simple, sensory experience.",
     ],
   },
   facilities: {
@@ -113,12 +123,12 @@ export const en: Dictionary = {
     heading: "A modern houseboat in the harbour",
     items: [
       { title: "The panorama sauna", body: "Heat with a view across the water." },
-      { title: "The floating pool", body: "Clean, filtered harbour water – a natural transition from heat to cold." },
+      { title: "The floating pool", body: "Clean, filtered water – a natural transition from heat to cold." },
       { title: "Deck and lounge", body: "Pool deck, lounge and a cup of coffee." },
     ],
     details: {
       sauna: "The sauna opens onto the harbour, so the view across the water comes with you into the heat.",
-      pool: "Clean, filtered harbour water makes a safe and natural transition from heat to cold.",
+      pool: "Clean, filtered water makes a safe and natural transition from heat to cold.",
       lounge: "Unwind on the pool deck or in the lounge with a cup of coffee. Changing rooms and quiet spaces are part of it.",
     },
   },
@@ -127,23 +137,23 @@ export const en: Dictionary = {
     heading: "Heat, scent and steam",
     lead: "Water and essential oils over hot stones, three rounds in the sauna and a dip in the pool in between.",
     featured: [
-      { title: "Open Gus", access: "Bookable by everyone", meta: "Tuesday evenings · three rounds with a gusmaster", action: "Book Open Gus" },
+      { title: "Open Gus", access: "Bookable by everyone", meta: "Tuesdays and Saturdays · three rounds with a gusmaster", action: "Book Open Gus" },
       { title: "Member Gus", access: "Members only", meta: "By members, for members · booked in the app", action: "About membership" },
       { title: "Special experiences", access: "Upcoming", meta: "Member events and courses – details to follow", action: "" },
     ],
-    cta: "Book Open Gus",
+    cta: "Book a sauna session",
     details: {
       intro:
         "A gus is a sauna ritual in which water infused with essential oils is poured over the hot stones. Steam fills the room, and a gusmaster guides you through three rounds, cooling off in the pool in between.",
       items: [
         {
           title: "Open Gus",
-          meta: "For non-members · Tuesdays 18:30–20:00 and 20:30–22:00",
+          meta: "For non-members · Tuesdays and Saturdays – see the calendar for times",
           body: "Experience Glaecier without a membership: three sauna rounds of around 12 minutes, dips in the pool and light refreshments.",
         },
         {
           title: "Member Gus",
-          meta: "For members · weekly, booked in the app",
+          meta: "For members · Monday, Wednesday, Thursday, Friday and Sunday · booked in the app",
           body: "Created by members, for members. Our gusmasters are volunteers from the community, and every session has its own energy.",
         },
         {
@@ -159,16 +169,17 @@ export const en: Dictionary = {
     eyebrow: "Membership",
     heading: "A community on the water",
     // Told as a story of what membership gives (client, 2026-11-26). VERIFIED on glaecier.com: 10 visits a month,
-    // Members Gus Fri & Sun evening, member events, Open Gus at 99 DKK for members, up to two friends (BAF), discounts at
+    // Members Gus Mon, Wed, Thu, Fri & Sun (client, 2026-12-11), member events, Open Gus at 99 DKK for members, up to two friends (BAF), discounts at
     // local shops, community across age, background and life situation; prices from 299 DKK, start-up 399, 3 months.
     story: [
       "Membership of Glaecier is a place of your own on the water. Come whenever it suits you – up to 10 visits a month – and move between the heat of the panorama sauna and the floating pool at your own pace.",
-      "As a member you have access to events and experiences you won’t find anywhere else: Members Gus every Friday and Sunday evening, member events, Open Gus at the member price of 99 DKK, and the chance to bring up to two friends.",
+      "As a member you have access to events and experiences you won’t find anywhere else: Members Gus every Monday, Wednesday, Thursday, Friday and Sunday, member events, Open Gus at the member price of 99 DKK, and the chance to bring up to two friends.",
       "And you become part of a community where people meet across age, background and life situation – with exclusive discounts at local shops along the way.",
     ],
     priceLine: "Priced by age – from 299 DKK a month · Start-up fee 399 DKK · 3-month binding period",
-    cta: "Sign up for membership at Refshaleøen",
-    havnegadeLink: "Havnegade opens early 2027 – pre-register",
+    cta: "Join the membership lobby",
+    ctaNote: "Free to register. Membership is by invitation.",
+    havnegadeLink: "Join the Havnegade waitlist",
     bafLink: "Bring a Friend – how members bring a guest",
     paths: [
       {
@@ -179,9 +190,9 @@ export const en: Dictionary = {
       },
       {
         label: "Havnegade · opening 2027",
-        title: "Pre-registration",
-        body: "No waiting list. Register without obligation and be among the first to hear when membership opens.",
-        cta: "Pre-register",
+        title: "The waitlist",
+        body: "Join the waitlist without obligation and be among the first to hear when membership opens.",
+        cta: "Join the Havnegade waitlist",
       },
     ],
     price: "Priced by age, from 299 DKK/month",
@@ -191,7 +202,7 @@ export const en: Dictionary = {
       lobby:
         "Joining the lobby is free and non-binding. Invitations are sent out at random to keep the community diverse – it is not a waiting list, and when you signed up makes no difference. Invited members attend a mandatory introduction before their membership starts.",
       havnegade:
-        "At Havnegade, anyone can join without a waiting list. Register without obligation and be among the first to hear when membership opens.",
+        "Join the Havnegade waitlist without obligation and be among the first to hear when membership opens.",
       facts: ["Up to 10 visits a month", "Priced by age – from 299 DKK/month", "Start-up fee 399 DKK · 3-month binding period"],
     },
   },
@@ -209,7 +220,18 @@ export const en: Dictionary = {
       body: "Directly on the water in the heart of Copenhagen. Address and opening date to be confirmed.",
     },
     // Short lines under the photo tiles (client, 2026-11-24). VERIFIED: address and "i starten af 2027" on glaecier.com.
-    tiles: { refshaleoen: "Refshalevej 143", havnegade: "Opening early 2027" },
+    tiles: { refshaleoen: "Open · Refshalevej 143", havnegade: "Opening early 2027" },
+    actions: { membership: "Membership at Refshaleøen", preregister: "Join the Havnegade waitlist" },
+    // Visit & Directions (#visit). VERIFIED (glaecier.com): Refshalevej 143, at the end of the pier opposite La Banchina.
+    visit: {
+      eyebrow: "Visit & Directions",
+      heading: "At the end of the pier",
+      name: "Glaecier Refshaleøen",
+      landmark: "At the end of the pier opposite La Banchina – surrounded by water, with a view across the city.",
+      directions: "Get directions",
+      sessions: "See Open Gus times",
+      hours: "Members’ opening hours",
+    },
     hoursLink: "Opening hours",
     hoursLabel: "Members’ opening hours",
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -229,7 +251,7 @@ export const en: Dictionary = {
       { id: "corporate-events", audience: "For companies", title: "Corporate Events", body: "Heat, cold and time together by the harbour – a calm alternative to the meeting room." },
       { id: "brand-activations", audience: "For brands", title: "Brand Activations", body: "Partnerships with brands that share our values of calm, health and community." },
     ],
-    cta: "Send an enquiry",
+    cta: "Enquire about private hire",
     details: {
       intro:
         "Events are not an everyday occurrence at Glaecier, but we welcome enquiries. Thursday evenings after 17:00 are the ideal time, and larger events can arrange exclusive use of the club.",
@@ -248,45 +270,41 @@ export const en: Dictionary = {
   },
   book: {
     meta: {
-      title: "Book Open Gus – Glaecier",
+      title: "Book a guided sauna session – Glaecier",
       description: "Open Gus is open to everyone – no membership needed. A guided saunagus with three rounds, dips in the pool and light refreshments at Refshaleøen.",
     },
     eyebrow: "Open Gus · Refshaleøen",
-    title: "Your next pause begins here.",
-    intro: "Open Gus is open to everyone – no membership needed. A one-hour guided saunagus with three sauna rounds, cooling dips in the pool and light refreshments.",
-    primary: "See times and book",
+    title: "Book a guided sauna session",
+    intro: "Open Gus is a guided sauna session with cooling dips in our floating pool. Open to everyone – no membership needed.",
+    primary: "See available sessions",
     secondary: "What to expect",
     sessions: {
-      eyebrow: "Choose your gus",
-      heading: "Two sessions every Tuesday evening",
-      body: "Pick a date and time in Glaecier's booking calendar, where you can see the gusmaster and the seats available for each evening.",
+      heading: "Available sessions",
+      // VERIFIED in the live calendar (book.glaecier.com, viewed 2026-12-11): 399 DKK on every session sampled (Tuesday,
+      // Saturday and holiday sessions); sessions last 60 or 90 minutes; Tuesday evenings plus Saturdays and extra dates.
+      // VERIFIED in the live calendar (book.glaecier.com, viewed 2026-12-11): 399 DKK on every session sampled.
+      // The booking app sends no "ready" signal (checked 2026-12-11), so the frame can only say this up front.
+      loadingHint: "The times can take a moment to load.",
+      keyFacts: ["No membership needed", "399 DKK per session", "Refshaleøen · Refshalevej 143"],
       booking: {
-        heading: "Find your moment.",
-        body: "Choose your session and reserve your place by the water.",
         frameTitle: "Glaecier booking calendar",
         loading: "Loading the calendar…",
-        slow: "The calendar is taking longer than usual. You can also open the booking in a new window below.",
+        slow: "The calendar is taking longer than usual. You can also open the official Glaecier booking calendar in a new window.",
         failedTitle: "The calendar can't be reached right now",
-        failedBody: "Check your connection and try again, or open the booking in a new window.",
+        failedBody: "Check your connection and try again, or open the official Glaecier booking calendar in a new window.",
         retry: "Try again",
         note: "Booking and payment run on Glaecier's official booking system.",
         // Shown once the app has moved the frame on to checkout. Progress can't be carried into a new window.
         checkoutNote: "Payment opens here. If it doesn't appear, open the booking in a new window and choose your session again.",
-        open: "Open the booking in a new window",
+        open: "Open the official Glaecier booking calendar",
       },
-      stepsHeading: "How to book",
-      steps: [
-        { title: "Choose a date and time", body: "The calendar shows the coming Tuesdays with the gusmaster and seats available." },
-        { title: "Choose your spots", body: "Enter your name, email and phone number – or log in if you have a profile." },
-        { title: "Pay and arrive", body: "Complete the payment online and join us at Refshalevej 143." },
-      ],
     },
     expect: {
       eyebrow: "What to expect",
       heading: "Heat, cold and calm",
       items: [
         { title: "The heat", body: "The gusmaster pours water infused with essential oils over the hot stones and guides you through three rounds of about 12 minutes in the panorama sauna." },
-        { title: "The cold", body: "Between rounds you dip into the floating pool of clean, filtered harbour water." },
+        { title: "The cold", body: "Between rounds you dip into the floating pool of clean, filtered water." },
         { title: "The calm", body: "Afterwards there are light refreshments and time to land by the water." },
       ],
     },
@@ -295,33 +313,44 @@ export const en: Dictionary = {
       heading: "Before you come",
       items: [
         { label: "Where", value: "Refshalevej 143, 1432 Copenhagen", note: "At the end of the pier, opposite La Banchina." },
-        { label: "When", value: "Tuesdays 18:30–20:00 and 20:30–22:00" },
+        { label: "When", value: "Open Gus runs on Tuesdays and Saturdays.", note: "See the calendar for session times and additional dates." },
         { label: "Who", value: "Everyone – no membership needed" },
-        { label: "Payment", value: "Online, when you book" },
+        { label: "Price", value: "399 DKK per session, paid online when you book" },
+        // VERIFIED in the live calendar, 2026-12-11: sessions last 60 or 90 minutes and show "Fully booked" when full.
+        { label: "Length", value: "Check the start and end times for your chosen session" },
+        { label: "Booking", value: "Pick a session to see the gusmaster and free spots, then reserve and pay in Glaecier’s booking system.", note: "“Fully booked” means no spots are left." },
+        // Client, 2026-12-11: swimwear bottoms are required in the sauna.
+        { label: "Good to know", value: "In the sauna, you must wear swimwear bottoms and sit on a towel." },
+      ],
+      faqLinks: [
+        { id: "swimwear", label: "Swimwear and towels" },
+        { id: "open-gus-cancellation", label: "Cancelling a booking" },
+        { id: "lost-and-found", label: "Lost and found" },
       ],
       directions: "Get directions",
-      faq: "FAQ",
+      faq: "All questions",
       contact: "Questions? Write to",
     },
     member: {
       heading: "Want to come more often?",
       body: "As a member you come whenever it suits you – up to 10 visits a month, including gus and member events.",
-      cta: "About membership",
+      cta: "Explore membership",
     },
   },
   signup: {
     meta: {
       title: "Become a member – Glaecier",
-      description: "Join the membership lobby at Refshaleøen or pre-register for Havnegade. Free and non-binding.",
+      description: "Join the membership lobby at Refshaleøen or the Havnegade waitlist. Free and non-binding.",
     },
     eyebrow: "Become part of Glaecier",
     title: "Choose your place. Find your calm.",
-    intro: "Sauna, harbour bathing and community in Copenhagen. Choose your location and sign up.",
-    bookOpenGus: "Book Open Gus",
+    intro: "Free to register. Membership is by invitation: you join the lobby, invitations are drawn at random, and invited members attend an introduction before they start.",
+    bookOpenGus: "Book a single session",
     perks: {
       heading: "Glaecier membership",
-      body: "As a member you have access to events and experiences you won’t find anywhere else – Members Gus every Friday and Sunday evening, member events and exclusive discounts at local shops. Up to 10 visits a month on the water in Copenhagen.",
-      cta: "Join the lobby",
+      body: "As a member you have access to events and experiences you won’t find anywhere else – Members Gus every Monday, Wednesday, Thursday, Friday and Sunday, member events and exclusive discounts at local shops. Up to 10 visits a month on the water in Copenhagen.",
+      cta: "How to join",
+      baf: "Members can bring up to two friends – Bring a Friend",
     },
     refshaleoen: {
       status: "Open · Membership lobby",
@@ -334,19 +363,21 @@ export const en: Dictionary = {
         "It's not a waiting list – everyone has an equal chance, whenever they signed up.",
         "Invited members attend a mandatory introduction before their membership starts.",
       ],
-      cta: "Join the lobby",
+      priceLine: "From 299 DKK a month by age · Start-up fee 399 DKK · 3-month binding period · Prices from 1 January 2027",
+      cta: "Join the membership lobby",
+      ctaNote: "Free to register. Membership is by invitation.",
     },
     havnegade: {
-      status: "Opening 2027 · Pre-registration",
+      status: "Opening 2027 · Waitlist",
       name: "Havnegade",
       title: "Be there from the beginning",
       body: "A new free space on the water in the heart of the city – sauna, bathing and calm.",
       points: [
         "Havnegade is an upcoming location. The opening date and details will be confirmed later.",
-        "Pre-registration is non-binding and simply registers your interest.",
+        "Joining the waitlist is non-binding and simply registers your interest.",
         "You'll be among the first to hear when membership opens.",
       ],
-      cta: "Pre-register",
+      cta: "Join the Havnegade waitlist",
     },
     prices: {
       eyebrow: "Membership at Refshaleøen",
@@ -376,7 +407,7 @@ export const en: Dictionary = {
       ],
     },
     privacy: "You sign up in Glaecier's official booking system (book.glaecier.com), which opens in a window on this page. This page stores no information.",
-    gus: { heading: "Want to experience Glaecier without being a member?", cta: "Book Open Gus" },
+    gus: { heading: "Want to experience Glaecier without being a member?", cta: "Book a single session" },
   },
   // About page (/about/), built like Villa Copenhagen's About page with Glaecier's own facts (client, 2026-11-24). English on
   // both languages. VERIFIED against glaecier.com on 2026-11-24 (homepage: concept, "ro, sundhed og fællesskab",
@@ -390,8 +421,8 @@ export const en: Dictionary = {
     title: "A floating sauna community",
     intro: {
       heading: "A place on the water",
-      body: "Glaecier is a floating sauna community in Copenhagen, where calm, health and community meet all year round. It is designed as a modern houseboat with a panorama sauna, changing rooms and quiet lounges, plus a floating pool of clean, filtered harbour water. Glaecier started on Refshaleøen, at the end of the pier on Refshalevej 143 – and opens in Havnegade, in the heart of Copenhagen, in early 2027.",
-      cta: "Book Open Gus",
+      body: "Glaecier is a floating sauna community in Copenhagen, where calm, health and community meet all year round. It is designed as a modern houseboat with a panorama sauna, changing rooms and quiet lounges, plus a floating pool of clean, filtered water. Glaecier started on Refshaleøen, at the end of the pier on Refshalevej 143 – and opens in Havnegade, in the heart of Copenhagen, in early 2027.",
+      cta: "Book a sauna session",
     },
     values: {
       heading: "Our values",
@@ -409,14 +440,14 @@ export const en: Dictionary = {
     experience: {
       heading: "Heat, cold and the harbour",
       body: "The panorama sauna opens onto the harbour, and outside lies the floating pool. In a guided gus, aromatic steam with essential oils fills the sauna over three rounds, each followed by a dip in the pool. Open Gus is for everyone – no membership needed.",
-      cta: "Book Open Gus",
+      cta: "Book a sauna session",
     },
     community: {
       heading: "Community & inclusion",
       body: "Glaecier is a community where people meet across age, background and life situation. We work actively to make the experience accessible to more people through collaborations with NGOs and minority groups. And we are good neighbours: Glaecier is a quiet place, developed in dialogue with the people around us – there are no parties or noisy events.",
       quote: "You meet people in a different way here – the sauna creates a quiet, shared experience that makes it easy just to be.",
       quoteBy: "Sofie, member",
-      cta: "Sign up for membership",
+      cta: "Explore membership",
     },
   },
   // Cookie policy (/cookie-policy/), client request 2026-11-24. Describes what this website actually does (checked in the
@@ -499,7 +530,7 @@ export const en: Dictionary = {
     copy: "Copy link",
     copied: "Link copied",
     copyFailed: "The link is now in the address bar",
-    actions: { book: "Book Open Gus", lobby: "Join the lobby", havnegade: "Pre-register", contact: "Contact Community" },
+    actions: { book: "Book a sauna session", lobby: "Join the lobby", havnegade: "Join the Havnegade waitlist", contact: "Contact Community" },
     // Closing section (client copy, 2026-12-01).
     help: {
       heading: "Still have questions? We’re here to help.",
@@ -578,7 +609,7 @@ export const en: Dictionary = {
       gus: {
         title: "Open Gus",
         body: "A separately booked, guided sauna gus. Your friend books a seat on our website (399 DKK), and you book your own spot in the Glaecier app (99 DKK). Make sure there are spots for you both before you book.",
-        cta: "Book Open Gus",
+        cta: "Book a sauna session",
       },
     },
     faq: {
@@ -627,9 +658,9 @@ export const en: Dictionary = {
     closed: "Closed",
     hoursNote: "Tuesday evenings are reserved for Open Gus.",
     explore: "Explore",
-    signup: "Sign up for membership",
-    book: "Book Sauna Gus",
-    hire: "Rent Glaecier",
+    signup: "Membership",
+    book: "Book a sauna session",
+    hire: "Private & Corporate Hire",
     giftCards: "Gift cards",
     about: "About",
     cookies: "Cookie policy",

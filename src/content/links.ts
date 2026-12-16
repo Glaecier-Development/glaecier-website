@@ -11,7 +11,7 @@ export const links = {
   memberLogin: "https://profile.flexybox.com/glaecier/sign-in",
   /** Refshaleøen membership lobby sign-up in the booking app, opened in the booking pop-up (client, 2026-11-25). */
   signupRefshaleoen: "https://book.glaecier.com/signup/refshaleoen",
-  /** Havnegade pre-registration in the booking app, opened in the booking pop-up. */
+  /** Havnegade waitlist ("Join waiting list for Havnegade") in the booking app, opened in the booking pop-up. */
   signupHavnegade: "https://book.glaecier.com/signup/havnegade",
   /** Membership and subscription terms (linked from the official sign-up form). */
   membershipTerms: "https://glaecier.com/glaeciers-membership-and-subscription-terms/",
@@ -24,6 +24,8 @@ export const links = {
 export const pages = {
   home: (l: Locale) => `/${l}/`,
   book: (l: Locale) => `/${l}/book/`,
+  /** The facts and the live calendar on the booking page: where every "Book" action in the header, menu and hero lands. */
+  bookSessions: (l: Locale) => `/${l}/book/#sessions`,
   signup: (l: Locale) => `/${l}/signup/`,
   giftCard: (l: Locale) => `/${l}/gift-card/`,
   about: (l: Locale) => `/${l}/about/`,

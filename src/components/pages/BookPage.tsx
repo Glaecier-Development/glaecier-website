@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Dictionary } from "@/content/dictionaries";
 import { links, pages } from "@/content/links";
 import { media } from "@/content/media";
@@ -15,7 +16,7 @@ type Props = { t: Dictionary; locale: Locale };
 const frames = ["aspect-[4/5]", "aspect-[4/5] md:mt-24", "aspect-[4/5] md:mt-12"];
 
 /**
- * Book Open Gus. The page never shows dates, gusmasters or seats itself: it embeds Glaecier's live booking app
+ * Book a guided sauna session (Open Gus). The page never shows dates, gusmasters or seats itself: it embeds Glaecier's live booking app
  * (book.glaecier.com), where the calendar, booking and Flexybox payment happen, with a link to open it on its own.
  */
 export function BookPage({ t, locale }: Props) {
@@ -24,7 +25,7 @@ export function BookPage({ t, locale }: Props) {
   return (
     <>
       <PageHero item={media.book.hero} locale={locale} eyebrow={b.eyebrow} title={b.title} intro={b.intro}>
-        <a href="#booking" className={buttonClass("solid", "max-sm:w-full")}>
+        <a href="#sessions" className={buttonClass("solid", "max-sm:w-full")}>
           {b.primary}
         </a>
         <a href="#expect" className={buttonClass("text", "md:border md:border-current/60 md:bg-none md:px-7 md:py-4 md:hover:border-current md:hover:bg-paper/10")}>
@@ -32,47 +33,49 @@ export function BookPage({ t, locale }: Props) {
         </a>
       </PageHero>
 
-      {/* Choose your session: how booking works, then the live booking app itself. */}
-      <section id="sessions" aria-labelledby="sessions-title" className="bg-paper py-24 md:py-40">
-        <div className="container-page grid gap-y-14 lg:grid-cols-12 lg:gap-x-10">
-          <div className="lg:col-span-5 lg:pt-4">
-            <SectionIntro eyebrow={b.sessions.eyebrow} heading={b.sessions.heading} headingId="sessions-title" className="text-wood [&_h2]:text-ink" />
-            <p className="reveal mt-6 max-w-md text-lg leading-relaxed text-stone">{b.sessions.body}</p>
+      {/* Available sessions: a heading, the three things a guest needs first (no membership, the price, the place) and
+          the live booking app straight away, so the first dates show on landing (desktop) or after this short block
+          (phones). Every "Book" action in the header, menu, homepage and this page's hero lands on #sessions; the global
+          scroll padding keeps the heading below the fixed header. The other details are in "Before you come". */}
+      <section id="sessions" aria-labelledby="sessions-title" className="bg-paper pt-3 pb-24 max-sm:-scroll-mt-[0.4375rem] sm:pt-8 md:pt-10 md:pb-32">
+        <div className="container-page flex flex-col gap-2 sm:gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <div>
+            {/* The hero above already says "Open Gus · Refshaleøen"; phones skip it here to bring the times up. */}
+            <p className="eyebrow text-wood max-sm:hidden">{b.eyebrow}</p>
+            <h2 id="sessions-title" className="font-serif text-[2rem] leading-none font-light sm:mt-2 sm:text-4xl md:text-5xl">
+              {b.sessions.heading}
+            </h2>
           </div>
-
-          <div className="lg:col-span-6 lg:col-start-7 lg:pt-4">
-            <h3 className="eyebrow reveal text-wood">{b.sessions.stepsHeading}</h3>
-            <ol className="mt-6 border-t border-ink/15">
-              {b.sessions.steps.map((step, i) => (
-                <li key={step.title} className="reveal grid grid-cols-[2.75rem_1fr] border-b border-ink/15 py-6">
-                  <span className="eyebrow pt-1 text-wood">0{i + 1}</span>
-                  <div>
-                    <p className="font-serif text-2xl font-light">{step.title}</p>
-                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-stone">{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm sm:gap-x-5 sm:text-[0.9375rem] lg:pb-1">
+            {b.sessions.keyFacts.map((fact, i) => (
+              <li key={fact} className={`flex items-center gap-2 ${i === 1 ? "font-bold" : ""}`}>
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-wood" />
+                {fact}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* The live booking app in a charcoal frame. On phones it is one screen tall under the header (the hero's
-            "book" button lands here) with a thin dark edge left to scroll the page by; the app scrolls inside itself
-            because a cross-origin frame can't report its height. The frame never exceeds the screen in landscape. */}
-        <div className="container-page mt-16 md:mt-24">
-          {/* No entrance animation: its offset would throw off the jump to #booking. */}
-          <article aria-labelledby="booking-title" className="-mx-5 bg-ink px-5 pt-12 pb-8 text-paper sm:mx-0 sm:p-10 xl:p-14">
-            <h3 id="booking-title" className="font-serif text-4xl leading-[1.05] font-light md:text-6xl">
-              {booking.heading}
-            </h3>
-            <p className="mt-4 max-w-lg text-lg leading-relaxed text-paper/75">{booking.body}</p>
+        {/* The live booking app in a charcoal frame, with the only link to the official calendar right above it (it stays
+            when the frame can't load). The app scrolls inside itself because a cross-origin frame can't report its height.
+            No entrance animation: its offset would throw off the jump to #sessions. */}
+        <div className="container-page mt-3 md:mt-6">
+          <div className="-mx-5 bg-ink px-5 pt-1.5 pb-6 text-paper sm:mx-0 sm:px-6 sm:pt-4 sm:pb-6">
+            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-6 sm:mb-3">
+              <ExternalAction href={links.bookingApp} newTab={t.nav.newTab} variant="text" className="text-paper max-sm:tracking-[0.04em] max-sm:normal-case">
+                {booking.open}
+                <span aria-hidden="true">↗</span>
+              </ExternalAction>
+              <p className="text-[0.8125rem] text-paper/70 sm:text-sm">{b.sessions.loadingHint}</p>
+            </div>
             <BookingFrame
-              id="booking"
               src={links.bookingApp}
               text={{ ...booking, newTab: t.nav.newTab }}
-              className="-mx-2 mt-10 h-[calc(100svh-7rem)] lg:scroll-mt-3 min-h-[15rem] sm:mx-0 md:h-[min(85svh,56rem,calc(100svh-7rem))]"
+              openLink={false}
+              holdAnchor="sessions"
+              className="-mx-2 h-[calc(100svh-12rem)] min-h-[15rem] sm:mx-0 md:h-[min(85svh,56rem,calc(100svh-10rem))]"
             />
-          </article>
+          </div>
         </div>
       </section>
 
@@ -110,6 +113,16 @@ export function BookPage({ t, locale }: Props) {
                 </div>
               ))}
             </dl>
+            {/* Exact answers in the FAQ (each link opens its question). */}
+            <ul className="reveal mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {b.practical.faqLinks.map((q) => (
+                <li key={q.id}>
+                  <Link prefetch={false} href={`${pages.faq(locale)}#${q.id}`} className="link-underline py-1 text-ink">
+                    {q.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <div className="reveal mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <ExternalAction href={links.directions} newTab={t.nav.newTab} variant="dark">
                 {b.practical.directions}
@@ -128,18 +141,18 @@ export function BookPage({ t, locale }: Props) {
         </div>
       </section>
 
-      {/* Bridge to membership. */}
-      <section aria-labelledby="member-title" className="bg-harbour py-20 text-paper md:py-28">
-        <div className="container-page flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div className="reveal max-w-xl">
-            <h2 id="member-title" className="font-serif text-4xl leading-[1.05] font-light md:text-5xl">
-              {b.member.heading}
-            </h2>
-            <p className="mt-5 leading-relaxed text-paper/80">{b.member.body}</p>
+      {/* Bridge to membership, in the page's own grid and type: heading left, text with its button right under it. */}
+      <section aria-labelledby="member-title" className="bg-sand/60 py-16 md:py-20">
+        <div className="reveal container-page grid grid-cols-1 gap-y-5 lg:grid-cols-12 lg:items-start lg:gap-x-10">
+          <h2 id="member-title" className="font-serif text-4xl leading-[1.05] font-light lg:col-span-5 md:text-5xl">
+            {b.member.heading}
+          </h2>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="max-w-md text-lg leading-relaxed text-stone">{b.member.body}</p>
+            <InternalAction href={pages.signup(locale)} variant="dark" className="mt-6 max-sm:w-full">
+              {b.member.cta}
+            </InternalAction>
           </div>
-          <InternalAction href={pages.signup(locale)} variant="outline" className="reveal max-sm:w-full">
-            {b.member.cta}
-          </InternalAction>
         </div>
       </section>
     </>

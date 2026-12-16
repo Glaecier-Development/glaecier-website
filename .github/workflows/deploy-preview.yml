@@ -1,5 +1,5 @@
 # Builds the static site and publishes it to GitHub Pages:
-#   https://sebastianbf1.github.io/glaecier-website/
+#   https://glaecier-development.github.io/glaecier-website/
 # Runs only for the `preview` branch (approved updates) or a manual run. It never touches glaecier.com.
 name: Deploy preview to GitHub Pages
 
@@ -37,7 +37,7 @@ jobs:
         run: npm run build
         env:
           PAGES_BASE_PATH: /glaecier-website
-          NEXT_PUBLIC_SITE_URL: https://sebastianbf1.github.io/glaecier-website/
+          NEXT_PUBLIC_SITE_URL: https://glaecier-development.github.io/glaecier-website/
           NEXT_TELEMETRY_DISABLED: 1
 
       - name: Check every referenced asset is in the export

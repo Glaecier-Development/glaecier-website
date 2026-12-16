@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { buttonClass, ExternalAction } from "@/components/ui/buttons";
 import { Wordmark } from "@/components/ui/Wordmark";
 
@@ -25,12 +25,55 @@ type Text = {
  * be reached at all; and any load after the first means the app has navigated the frame away, which it only does to
  * hand over to Flexybox checkout. The app itself is never touched.
  */
-export function BookingFrame({ src, text, id, className = "" }: { src: string; text: Text; id?: string; className?: string }) {
+/**
+ * `openLink`: false when the page already shows the link to the official app right above the frame.
+ * `holdAnchor`: an id the visitor may have landed on (#sessions). Phones – iOS Safari above all, which has no scroll
+ * anchoring – can move the page while the app loads; until the visitor scrolls or taps, the landing is restored then.
+ */
+export function BookingFrame({
+  src,
+  text,
+  id,
+  className = "",
+  openLink = true,
+  holdAnchor,
+}: {
+  src: string;
+  text: Text;
+  id?: string;
+  className?: string;
+  openLink?: boolean;
+  holdAnchor?: string;
+}) {
   // The frame is only rendered after hydration, so its load event can't fire before React is listening.
   const mounted = useSyncExternalStore(subscribe, () => true, () => false);
   const [attempt, setAttempt] = useState(0);
   const [status, setStatus] = useState<"loading" | "loaded" | "slow" | "failed">("loading");
   const [loads, setLoads] = useState(0);
+  const settle = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    if (!holdAnchor) return;
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    const release = () => {
+      settle.current = null;
+      events.forEach((e) => window.removeEventListener(e, release));
+    };
+    settle.current = () => {
+      const target = location.hash === `#${holdAnchor}` ? document.getElementById(holdAnchor) : null;
+      // Only if the page has drifted: a no-op scroll would still cancel a scroll the visitor just started.
+      if (target && Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) > 24)
+        target.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+    events.forEach((e) => window.addEventListener(e, release, { passive: true }));
+    // shortcut: 30 s covers the app's cold start (12–20 s measured 2026-12-11); later moves are the visitor's own.
+    const stop = setTimeout(release, 30000);
+    document.fonts?.ready.then(() => settle.current?.());
+    return () => {
+      clearTimeout(stop);
+      release();
+    };
+  }, [holdAnchor]);
 
   useEffect(() => {
     if (!mounted) return;
@@ -84,6 +127,8 @@ export function BookingFrame({ src, text, id, className = "" }: { src: string; t
                 title={text.frameTitle}
                 allow="payment"
                 onLoad={() => {
+                  // The app paints its calendar a moment after its page loads; re-check then too.
+                  if (loads === 0) [0, 1500, 4000].forEach((ms) => setTimeout(() => settle.current?.(), ms));
                   setLoads((n) => n + 1);
                   setStatus("loaded");
                 }}
@@ -97,10 +142,12 @@ export function BookingFrame({ src, text, id, className = "" }: { src: string; t
         <p aria-live="polite" className="max-w-xl leading-relaxed">
           {status === "loaded" && loads > 1 ? text.checkoutNote : text.note}
         </p>
-        <ExternalAction href={src} newTab={text.newTab} variant="text" className="shrink-0 self-start text-paper sm:self-auto">
-          {text.open}
-          <span aria-hidden="true">↗</span>
-        </ExternalAction>
+        {openLink && (
+          <ExternalAction href={src} newTab={text.newTab} variant="text" className="shrink-0 self-start text-paper sm:self-auto">
+            {text.open}
+            <span aria-hidden="true">↗</span>
+          </ExternalAction>
+        )}
       </div>
     </>
   );

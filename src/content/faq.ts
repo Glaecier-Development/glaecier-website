@@ -9,7 +9,7 @@
 // href "page:book" / "page:signup" / "page:baf" point at this site's pages. { list }, { heading } and { hours } are the other blocks.
 
 export type FaqBlock = string | { list: string[] } | { heading: string } | { hours: true };
-/** book → Book Open Gus (booking pop-up), lobby → Join the lobby and havnegade → Pre-register (sign-up pop-up),
+/** book → the booking page, lobby → Join the lobby and havnegade → Join the Havnegade waitlist (sign-up pop-up),
  *  contact → email the community team. */
 export type FaqAction = "book" | "lobby" | "havnegade" | "contact";
 export type FaqItem = { id: string; q: string; a: FaqBlock[]; keywords: string[]; related: string[]; action?: FaqAction };
@@ -110,13 +110,13 @@ export const faq: FaqCategory[] = [
       },
       {
         id: "havnegade",
-        q: "When does Havnegade open, and how can I pre-register?",
+        q: "When does Havnegade open, and how do I join the waitlist?",
         a: [
           "Havnegade is our upcoming location – directly on the water in the heart of Copenhagen. Opening is expected in early 2027; the address and opening date will be confirmed later.",
-          "Pre-registration is free and non-binding and simply registers your interest. You’ll be among the first to hear when membership opens.",
+          "Joining the Havnegade waitlist is free and non-binding and simply registers your interest. You’ll be among the first to hear when membership opens.",
           "Prices for Havnegade have not been published yet.",
         ],
-        keywords: ["havnegade", "new location", "second location", "2027", "opening", "pre-register", "preregister", "pre-registration", "city"],
+        keywords: ["havnegade", "new location", "second location", "2027", "opening", "waitlist", "waiting list", "pre-register", "preregister", "pre-registration", "city"],
         related: ["apply-for-membership", "membership-price"],
         action: "havnegade",
       },
@@ -131,12 +131,12 @@ export const faq: FaqCategory[] = [
         q: "What is Open Gus?",
         a: [
           "**Open Gus is your chance to experience the Glaecier facilities without a membership — for just 399 DKK.**",
-          "Sessions take place on selected days and times. The live booking calendar always shows the current schedule and the seats still available.",
+          "Open Gus runs on Tuesdays and Saturdays. See the calendar for session times and additional dates – it always shows the seats still available.",
           "A Gus session is a traditional sauna ritual where water infused with essential oils is poured onto hot stones, releasing steam and creating an intense, immersive heat. Each session includes three sauna rounds of approximately 12 minutes, guided by a skilled Gus master. Between rounds, you’ll have time to cool off in the outdoor pool and recharge with light refreshments.",
           "This practice is known to promote relaxation, detoxification, and improved circulation.",
           "**[See available times and book your seat](page:book).**",
         ],
-        keywords: ["tuesday", "ticket", "book", "booking", "non-member", "ritual", "sauna"],
+        keywords: ["tuesday", "saturday", "ticket", "book", "booking", "non-member", "ritual", "sauna"],
         related: ["open-gus-cancellation", "open-gus-for-members", "try-without-membership"],
         action: "book",
       },
@@ -414,9 +414,11 @@ export const faq: FaqCategory[] = [
         id: "swimwear",
         q: "Can I use Glaecier without wearing swimwear?",
         a: [
-          "You may swim with or without swimwear – it’s up to you. Just be considerate and cover up when you move around the club or walk between the sauna and the pool. In the sauna, you must sit on a towel and have your private parts covered.",
+          // Client, 2026-12-11: swimwear bottoms are required in the sauna (stricter than the official FAQ's wording).
+          "**In the sauna, you must wear swimwear bottoms and sit on a towel.**",
+          "In the pool, you may swim with or without swimwear – it’s up to you. Just be considerate and cover up when you move around the club or walk between the sauna and the pool.",
         ],
-        keywords: ["naked", "nude", "towel", "clothes", "swimsuit"],
+        keywords: ["naked", "nude", "towel", "clothes", "swimsuit", "bottoms", "swim shorts", "bikini"],
         related: ["sauna-rules", "photos"],
       },
       {
@@ -529,5 +531,5 @@ export const faqReview: Record<string, string[]> = {
   "meet-staff": ["Reception hours 'Tuesday 3–5 PM' conflict with 'Tuesdays 15:00–19:00' in lost-and-found."],
   "lost-wristband": ["Replacement fee 300 DKK: unconfirmed. Reception 'Tuesdays 3–5 PM' conflicts with lost-and-found."],
   "member-terms": ["The terms page (§12) refers to a privacy policy that doesn't exist; §9 names DIBS for card payments."],
-  havnegade: ["Not on the official FAQ: written from this site's approved copy. Confirm 'early 2027' and the pre-registration route."],
+  havnegade: ["Not on the official FAQ: written from this site's approved copy. Confirm 'early 2027'. The official form calls it a waiting list (2026-12-11)."],
 };

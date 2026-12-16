@@ -40,8 +40,11 @@ export function SignupPage({ t, locale }: Props) {
         <a href="#havnegade" className={buttonClass("text", "md:border md:border-current/60 md:bg-none md:px-7 md:py-4 md:hover:border-current md:hover:bg-paper/10")}>
           {s.havnegade.name}
         </a>
-        {/* Opens the booking pop-up (BookingDialog). */}
-        <Link prefetch={false} href={pages.book(locale)} className={buttonClass("text", "md:border md:border-current/60 md:bg-none md:px-7 md:py-4 md:hover:border-current md:hover:bg-paper/10")}>
+        <Link
+          prefetch={false}
+          href={pages.bookSessions(locale)}
+          className={buttonClass("text", "md:border md:border-current/60 md:bg-none md:px-7 md:py-4 md:hover:border-current md:hover:bg-paper/10")}
+        >
           {s.bookOpenGus}
         </Link>
       </PageHero>
@@ -53,57 +56,29 @@ export function SignupPage({ t, locale }: Props) {
             {s.perks.heading}
           </h2>
           <p className="reveal mt-8 max-w-2xl text-lg leading-relaxed text-ink md:text-xl">{s.perks.body}</p>
-          <a href={links.signupRefshaleoen} className={buttonClass("dark", "reveal mt-10 max-sm:w-full")}>
+          <Link prefetch={false} href={pages.bringAFriend(locale)} className="link-underline reveal mt-6 py-1 text-stone">
+            {s.perks.baf}
+          </Link>
+          <a href="#how-to-join" className={buttonClass("dark", "reveal mt-10 max-sm:w-full")}>
             {s.perks.cta}
           </a>
         </div>
       </section>
 
-      {/* The two locations side by side, the same size and on the same line (client, 2026-11-27); the buttons line up at
-          the bottom: an open club (primary action) and an upcoming one (secondary action). */}
-      <section aria-label={`${s.refshaleoen.name} · ${s.havnegade.name}`} className="bg-paper py-24 md:py-36">
-        <div className="container-page grid gap-24 lg:grid-cols-2 lg:gap-10 xl:gap-16">
-          <article id="refshaleoen" aria-labelledby="refshaleoen-title" className="flex scroll-mt-28 flex-col">
-            <Photo item={media.signup.refshaleoen} locale={locale} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]" />
-            <div className="reveal mt-10 flex flex-1 flex-col">
-              <p className="eyebrow flex items-center gap-3 text-wood">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-wood" />
-                {s.refshaleoen.status}
-              </p>
-              <h2 id="refshaleoen-title" className="mt-4 font-serif text-5xl leading-none font-light md:text-6xl">
-                {s.refshaleoen.name}
-              </h2>
-              <p className="mt-6 font-serif text-2xl leading-snug font-light">{s.refshaleoen.title}</p>
-              <p className="mt-3 max-w-md leading-relaxed text-stone">{s.refshaleoen.body}</p>
-              <Points items={s.refshaleoen.points} tone="ink" />
-              <div className="mt-auto pt-10">
-                <a href={links.signupRefshaleoen} className={buttonClass("dark", "max-sm:w-full")}>
-                  {s.refshaleoen.cta}
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article id="havnegade" aria-labelledby="havnegade-title" className="flex scroll-mt-28 flex-col">
-            <Photo item={media.signup.havnegade} locale={locale} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]" />
-            <div className="reveal mt-10 flex flex-1 flex-col">
-              <p className="eyebrow flex items-center gap-3 text-harbour">
-                <span aria-hidden="true" className="size-1.5 rounded-full border border-harbour" />
-                {s.havnegade.status}
-              </p>
-              <h2 id="havnegade-title" className="mt-4 font-serif text-5xl leading-none font-light md:text-6xl">
-                {s.havnegade.name}
-              </h2>
-              <p className="mt-6 font-serif text-2xl leading-snug font-light">{s.havnegade.title}</p>
-              <p className="mt-3 max-w-md leading-relaxed text-stone">{s.havnegade.body}</p>
-              <Points items={s.havnegade.points} tone="ink" />
-              <div className="mt-auto pt-10">
-                <a href={links.signupHavnegade} className={buttonClass("dark", "max-sm:w-full")}>
-                  {s.havnegade.cta}
-                </a>
-              </div>
-            </div>
-          </article>
+      {/* How it works. */}
+      <section id="how-to-join" aria-labelledby="steps-title" className="scroll-mt-8 bg-paper py-24 md:py-36">
+        <div className="container-page">
+          <SectionIntro eyebrow={s.steps.eyebrow} heading={s.steps.heading} headingId="steps-title" className="max-w-3xl text-wood [&_h2]:text-ink" />
+          <ol className="mt-14 grid gap-px bg-ink/15 md:mt-20 md:grid-cols-3">
+            {s.steps.items.map((step, i) => (
+              <li key={step.title} className="reveal bg-paper py-8 md:px-8 md:py-10 md:first:pl-0">
+                <span className="font-serif text-5xl font-light text-wood/70 tabular-nums">0{i + 1}</span>
+                <h3 className="mt-6 font-serif text-2xl font-light">{step.title}</h3>
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-stone">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="reveal mt-14 max-w-xl text-sm leading-relaxed text-stone">{s.privacy}</p>
         </div>
       </section>
 
@@ -141,35 +116,63 @@ export function SignupPage({ t, locale }: Props) {
         </div>
       </section>
 
-      {/* How it works. */}
-      <section aria-labelledby="steps-title" className="bg-paper py-24 md:py-36">
-        <div className="container-page">
-          <SectionIntro eyebrow={s.steps.eyebrow} heading={s.steps.heading} headingId="steps-title" className="max-w-3xl text-wood [&_h2]:text-ink" />
-          <ol className="mt-14 grid gap-px bg-ink/15 md:mt-20 md:grid-cols-3">
-            {s.steps.items.map((step, i) => (
-              <li key={step.title} className="reveal bg-paper py-8 md:px-8 md:py-10 md:first:pl-0">
-                <span className="font-serif text-5xl font-light text-wood/70 tabular-nums">0{i + 1}</span>
-                <h3 className="mt-6 font-serif text-2xl font-light">{step.title}</h3>
-                <p className="mt-3 max-w-xs text-sm leading-relaxed text-stone">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="reveal mt-14 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <p className="max-w-xl text-sm leading-relaxed text-stone">{s.privacy}</p>
-            <a href={links.signupRefshaleoen} className={buttonClass("dark", "shrink-0 max-sm:w-full")}>
-              {s.refshaleoen.cta}
-            </a>
-          </div>
+      {/* The two locations side by side, the same size and on the same line (client, 2026-11-27); the buttons line up at
+          the bottom: an open club (primary action) and an upcoming one (secondary action). */}
+      <section aria-label={`${s.refshaleoen.name} · ${s.havnegade.name}`} className="bg-paper py-24 md:py-36">
+        <div className="container-page grid gap-24 lg:grid-cols-2 lg:gap-10 xl:gap-16">
+          <article id="refshaleoen" aria-labelledby="refshaleoen-title" className="flex scroll-mt-28 flex-col">
+            <Photo item={media.signup.refshaleoen} locale={locale} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]" />
+            <div className="reveal mt-10 flex flex-1 flex-col">
+              <p className="eyebrow flex items-center gap-3 text-wood">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-wood" />
+                {s.refshaleoen.status}
+              </p>
+              <h2 id="refshaleoen-title" className="mt-4 font-serif text-5xl leading-none font-light md:text-6xl">
+                {s.refshaleoen.name}
+              </h2>
+              <p className="mt-6 font-serif text-2xl leading-snug font-light">{s.refshaleoen.title}</p>
+              <p className="mt-3 max-w-md leading-relaxed text-stone">{s.refshaleoen.body}</p>
+              <Points items={s.refshaleoen.points} tone="ink" />
+              <div className="mt-auto pt-10">
+                <p className="mb-5 text-sm text-stone">{s.refshaleoen.priceLine}</p>
+                <a href={links.signupRefshaleoen} className={buttonClass("dark", "max-sm:w-full")}>
+                  {s.refshaleoen.cta}
+                </a>
+                <p className="mt-3 text-sm text-stone">{s.refshaleoen.ctaNote}</p>
+              </div>
+            </div>
+          </article>
+
+          <article id="havnegade" aria-labelledby="havnegade-title" className="flex scroll-mt-28 flex-col">
+            <Photo item={media.signup.havnegade} locale={locale} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]" />
+            <div className="reveal mt-10 flex flex-1 flex-col">
+              <p className="eyebrow flex items-center gap-3 text-harbour">
+                <span aria-hidden="true" className="size-1.5 rounded-full border border-harbour" />
+                {s.havnegade.status}
+              </p>
+              <h2 id="havnegade-title" className="mt-4 font-serif text-5xl leading-none font-light md:text-6xl">
+                {s.havnegade.name}
+              </h2>
+              <p className="mt-6 font-serif text-2xl leading-snug font-light">{s.havnegade.title}</p>
+              <p className="mt-3 max-w-md leading-relaxed text-stone">{s.havnegade.body}</p>
+              <Points items={s.havnegade.points} tone="ink" />
+              <div className="mt-auto pt-10">
+                <a href={links.signupHavnegade} className={buttonClass("dark", "max-sm:w-full")}>
+                  {s.havnegade.cta}
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
-      {/* Bridge to Open Gus. */}
+      {/* Bridge to a single session. */}
       <section aria-labelledby="gus-title" className="bg-sand/60 py-20 md:py-28">
         <div className="container-page flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <h2 id="gus-title" className="reveal max-w-2xl font-serif text-4xl leading-[1.05] font-light md:text-5xl">
             {s.gus.heading}
           </h2>
-          <InternalAction href={pages.book(locale)} variant="dark" className="reveal max-sm:w-full">
+          <InternalAction href={pages.bookSessions(locale)} variant="dark" className="reveal max-sm:w-full">
             {s.gus.cta}
           </InternalAction>
         </div>

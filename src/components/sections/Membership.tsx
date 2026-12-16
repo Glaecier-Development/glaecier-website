@@ -35,10 +35,11 @@ export function Membership({ t, locale }: { t: Dictionary; locale: Locale }) {
             ))}
           </div>
           <p className="reveal mt-8 max-w-xl border-t border-ink/15 pt-4 text-sm text-stone">{m.priceLine}</p>
-          {/* Opens the Refshaleøen sign-up in the booking pop-up (see BookingDialog). */}
+          {/* Starts the Refshaleøen lobby sign-up in the booking pop-up (see BookingDialog); the prices are just above. */}
           <a href={links.signupRefshaleoen} className={buttonClass("dark", "reveal mt-10 self-start max-sm:w-full")}>
             {m.cta}
           </a>
+          <p className="reveal mt-3 text-sm text-stone">{m.ctaNote}</p>
           <a href={links.signupHavnegade} className="link-underline reveal mt-6 self-start py-1 text-sm text-stone">
             {m.havnegadeLink}
           </a>

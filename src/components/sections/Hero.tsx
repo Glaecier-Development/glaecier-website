@@ -63,7 +63,7 @@ function HeroGolden({ t, locale }: Props) {
           <InternalAction href={pages.signup(locale)} variant="text">
             {t.hero.primary}
           </InternalAction>
-          <InternalAction href={pages.book(locale)} variant="text">
+          <InternalAction href={pages.bookSessions(locale)} variant="text">
             {t.hero.secondary}
           </InternalAction>
         </div>
@@ -87,7 +87,7 @@ function HeroNordic({ t, locale }: Props) {
             <InternalAction href={pages.signup(locale)} variant="solid">
               {t.hero.primary}
             </InternalAction>
-            <InternalAction href={pages.book(locale)} variant="outline">
+            <InternalAction href={pages.bookSessions(locale)} variant="outline">
               {t.hero.secondary}
             </InternalAction>
           </div>
@@ -103,25 +103,42 @@ function HeroNordic({ t, locale }: Props) {
  * the footage stays the main attraction. Source: "Glacier intro Final 1", 62.0–66.0 s + 67.48–89.8 s (26.3 s; the
  * pool-signage shot is cut) with the burned-in subtitle band cropped off; see docs/refinement-05.md.
  */
-function HeroVideo({ t }: Props) {
+function HeroVideo({ t, locale }: Props) {
   const v = t.hero.video;
   const reveal = (step: number) => ({ "--d": `${0.3 + step * 0.12}s` }) as CSSProperties;
+  // A soft shadow keeps white type legible on the film's brightest, overcast frames.
+  const shadow = "[text-shadow:0_1px_12px_rgb(0_0_0/0.55)]";
   return (
     <section data-hero aria-labelledby="hero-title" className="hero-film relative isolate flex min-h-[34rem] items-center justify-center overflow-hidden bg-ink text-paper">
       <HeroFilm />
-      {/* Villa Copenhagen-style: an even, gentle darkening so the centred logo reads on every frame of the film. */}
+      {/* Villa Copenhagen-style: an even, gentle darkening so the centred logo reads on every frame of the film, a
+          deeper band behind the copy and actions, and the header band at the top. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/30" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_45%_at_50%_58%,rgb(28_27_25/0.5),transparent)]" />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/50 to-transparent" />
 
-      <div className="flex flex-col items-center px-6 text-center">
-        {/* A soft shadow keeps white type legible on the film's brightest, overcast frames. */}
-        <div className="hero-reveal w-[min(64vw,20rem)] drop-shadow-[0_2px_24px_rgb(0_0_0/0.35)] md:w-[min(30vw,24rem)]" style={reveal(0)}>
+      {/* Who we are, the guest's way in (no membership needed) and the member's way in – all in the first screen. */}
+      <div className="flex flex-col items-center px-6 pt-20 text-center">
+        <div className="hero-reveal w-[min(56vw,18rem)] drop-shadow-[0_2px_24px_rgb(0_0_0/0.35)] md:w-[min(28vw,22rem)]" style={reveal(0)}>
           <Title />
         </div>
-        <p className="eyebrow hero-reveal mt-5 text-paper/90 [text-shadow:0_1px_12px_rgb(0_0_0/0.4)] md:mt-6" style={reveal(1)}>
-          {v.place}
+        <p className={`hero-reveal mt-5 max-w-md font-serif text-2xl leading-snug font-light text-balance md:mt-6 md:text-3xl ${shadow}`} style={reveal(1)}>
+          {v.positioning}
         </p>
-        <p className="sr-only">{v.title} {v.sub}</p>
+        <div className="hero-reveal mt-8 flex w-full max-w-xs flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-start" style={reveal(2)}>
+          <div className="flex flex-col items-center gap-2">
+            <InternalAction href={pages.bookSessions(locale)} variant="solid" className="w-full">
+              {v.book}
+            </InternalAction>
+            <p className={`text-sm text-paper ${shadow}`}>{v.noMembership}</p>
+          </div>
+          <InternalAction href={pages.signup(locale)} variant="outline" className="bg-ink/20 backdrop-blur-sm">
+            {v.membership}
+          </InternalAction>
+        </div>
+        <p className={`hero-reveal mt-5 max-w-sm text-sm leading-relaxed text-paper/90 ${shadow}`} style={reveal(3)}>
+          {v.pool}
+        </p>
       </div>
     </section>
   );

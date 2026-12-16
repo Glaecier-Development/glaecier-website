@@ -11,7 +11,7 @@ export const da = {
     title: "Glaecier – Sauna og fællesskab på vandet i København",
     // VERIFIED (condensed)
     description:
-      "Glaecier er et flydende saunafællesskab i København med panorama-sauna og flydende pool med filtreret havnevand. Medlemsklub på Refshaleøen – snart også i Havnegade.",
+      "Glaecier er et flydende saunafællesskab i København med panorama-sauna og flydende pool med filtreret vand. Medlemsklub på Refshaleøen – snart også i Havnegade.",
   },
   prototype: {
     banner: "Forhåndsvisning af ny hjemmeside – booking og login foregår på glaecier.com.",
@@ -44,29 +44,31 @@ export const da = {
       },
     },
     language: { label: "Sprog", current: "DA", switchTo: "English" },
-    // Ids pick the target (see SiteHeader): membership → /signup/, its children → the official forms, book → booking
-    // pop-up, the rest → sections of the homepage.
+    // Ids pick the target (see SiteHeader): book → /book/#sessions, membership → /signup/ (children → its location
+    // sections, where prices come before the sign-up form), gift-card and faq → their pages, the rest → homepage sections.
     items: [
+      { id: "book", label: "Book a Sauna Session", children: [] },
       {
         id: "membership",
-        label: "Sign up for membership",
+        label: "Membership",
         children: [
-          { id: "refshaleoen", label: "Refshaleøen – join the lobby" },
-          { id: "havnegade", label: "Havnegade – pre-register" },
+          { id: "refshaleoen", label: "Refshaleøen – membership lobby" },
+          { id: "havnegade", label: "Join the Havnegade waitlist" },
           { id: "bring-a-friend", label: "Bring a Friend" },
         ],
       },
-      { id: "book", label: "Book Sauna Gus", children: [] },
+      { id: "visit", label: "Visit & Directions", children: [] },
       {
         id: "private-corporate",
-        label: "Rent Glaecier",
+        label: "Private & Corporate Hire",
         children: [
           { id: "private-hire", label: "Private Hire" },
           { id: "corporate-events", label: "Corporate Events" },
           { id: "brand-activations", label: "Brand Activations" },
         ],
       },
-      { id: "about", label: "About", children: [] },
+      { id: "gift-card", label: "Gift Cards", children: [] },
+      { id: "faq", label: "FAQ", children: [] },
     ],
     // No phone number is published on glaecier.com (checked 2026-11-20), so the menu shows address, email and Instagram.
     contact: { address: "Address", city: "1432 Copenhagen", email: "Email", instagram: "Instagram" },
@@ -76,10 +78,18 @@ export const da = {
     // VERIFIED – site tagline. Kept for metadata/future pages.
     tagline: "Rolige saunaoplevelser på vandet i København – med fokus på velvære, sundhed og fællesskab.",
     primary: "Medlemskab",
-    secondary: "Book Open Gus",
+    secondary: "Book a sauna session",
     // DRAFT – client-proposed direction (2026-10-30)
     // The place line under the hero wordmark stays English on both languages (client, 2026-11-19).
-    video: { place: "Copenhagen", title: "Et frirum på vandet.", sub: "Sauna, bad og fællesskab i København.", membership: "Udforsk medlemskab" },
+    video: {
+      place: "Copenhagen",
+      // Client copy, 2026-12-11.
+      positioning: "Flydende sauna og pool på Københavns havn.",
+      book: "Book en guidet saunagus",
+      noMembership: "Intet medlemskab nødvendigt",
+      membership: "Udforsk medlemskab",
+      pool: "Køl af i vores flydende pool med filtreret vand.",
+    },
     switcher: { label: "Hero-variant (kun udvikling)", a: "A · Gylden time", b: "B · Nordisk arkitektur", video: "Video" },
   },
   // Welcome text and side-scrolling cards: English on both languages (client, 2026-11-20: "everything in English").
@@ -90,14 +100,14 @@ export const da = {
     label: "Shortcuts",
     title: "Glaecier",
     subtitle: "Sauna and community – in the heart of Copenhagen",
-    body: "Glaecier is a floating sauna community in Copenhagen, where calm, health and community meet all year round. A place on the water where you can step away from the pace of the city and find presence in the middle of it all. The facility is designed as a modern houseboat with a panorama sauna, changing rooms and quiet lounges, plus a floating pool of clean, filtered harbour water. Here you move between heat and cold in a simple, sensory experience.",
-    cta: "Book",
+    body: "Glaecier is a floating sauna community in Copenhagen, where calm, health and community meet all year round. A place on the water where you can step away from the pace of the city and find presence in the middle of it all. The facility is designed as a modern houseboat with a panorama sauna, changing rooms and quiet lounges, plus a floating pool of clean, filtered water. Here you move between heat and cold in a simple, sensory experience.",
+    cta: "Book a sauna session",
     previous: "Previous",
     next: "Next",
     cards: {
-      refshaleoen: { tag: "Membership", title: "Sign-up Refshaleøen", body: "Join the membership lobby at Refshaleøen. It's free and without obligation.", cta: "Join the lobby" },
-      havnegade: { tag: "Opens 2027", title: "Sign-up Havnegade", body: "Pre-register without obligation and be the first to hear when membership at Havnegade opens.", cta: "Pre-register" },
-      book: { tag: "Open Gus", title: "Book Sauna Gus", body: "Open Gus is for everyone – no membership needed. A guided sauna gus with three rounds for 399 DKK.", cta: "Book" },
+      refshaleoen: { tag: "Membership · Refshaleøen", title: "Membership", body: "Join the membership lobby at Refshaleøen. It's free and without obligation.", cta: "Join the lobby" },
+      havnegade: { tag: "Opening 2027 · Waitlist", title: "Havnegade", body: "Join the Havnegade waitlist without obligation and be among the first to hear when membership opens.", cta: "Join the Havnegade waitlist" },
+      book: { tag: "Open Gus · 399 DKK", title: "Book a sauna session", body: "Open Gus is for everyone – no membership needed. A guided sauna gus with three rounds for 399 DKK.", cta: "Book" },
       baf: { tag: "For members", title: "Bring a Friend", body: "As a member you can bring up to two friends – from 249 DKK per guest, bought in the app.", cta: "Read more" },
       hire: { tag: "Private & Corporate", title: "Private Hire", body: "Host your event at Glaecier. Thursday evenings are the ideal time.", cta: "Read more" },
     },
@@ -122,11 +132,11 @@ export const da = {
     eyebrow: "Glaecier · Refshaleøen",
     statement: "Varme, kulde og havnen – midt i København.", // DRAFT
     // VERIFIED (condensed)
-    body: "Et flydende saunafællesskab med panorama-sauna og en pool med filtreret havnevand – et roligt sted at trække sig tilbage fra byens tempo.",
+    body: "Et flydende saunafællesskab med panorama-sauna og en flydende pool med filtreret vand – et roligt sted at trække sig tilbage fra byens tempo.",
     details: [
       // VERIFIED
       "Glaecier er et flydende saunafællesskab i København, hvor ro, sundhed og fællesskab mødes året rundt. Et sted på vandet, hvor man kan trække sig tilbage fra byens tempo og finde nærvær midt i det hele.",
-      "Panorama-saunaen åbner sig mod havnen, og udenfor ligger en flydende pool med rent, filtreret havnevand. Her bevæger man sig mellem varme og kulde i en enkel og sanselig oplevelse.",
+      "Panorama-saunaen åbner sig mod havnen, og udenfor ligger en flydende pool med rent, filtreret vand. Her bevæger man sig mellem varme og kulde i en enkel og sanselig oplevelse.",
     ],
   },
   facilities: {
@@ -135,13 +145,13 @@ export const da = {
     items: [
       // VERIFIED (no capacity, temperatures or dimensions are claimed)
       { title: "Panorama-saunaen", body: "Varmen med udsigt over vandet." },
-      { title: "Den flydende pool", body: "Rent, filtreret havnevand – en naturlig overgang fra varme til kulde." },
+      { title: "Den flydende pool", body: "Rent, filtreret vand – en naturlig overgang fra varme til kulde." },
       { title: "Dæk og lounge", body: "Pooldæk, lounge og en kop kaffe." },
     ],
     details: {
       // VERIFIED
       sauna: "Saunaen åbner sig mod havnen, så udsigten over vandet følger med ind i varmen.",
-      pool: "Rent, filtreret havnevand giver en tryg og naturlig overgang fra varme til kulde.",
+      pool: "Rent, filtreret vand giver en tryg og naturlig overgang fra varme til kulde.",
       lounge: "Slap af på pooldækket eller i loungen med en kop kaffe. Omklædning og rolige opholdsrum hører med.",
     },
   },
@@ -152,13 +162,13 @@ export const da = {
     lead: "Vand med æteriske olier over de varme sten, tre runder i saunaen og et dyp i poolen imellem.",
     featured: [
       // VERIFIED
-      { title: "Open Gus", access: "Kan bookes af alle", meta: "Tirsdag aften · tre runder med en gusmester", action: "Book Open Gus" },
+      { title: "Open Gus", access: "Kan bookes af alle", meta: "Tirsdage og lørdage · tre runder med en gusmester", action: "Book Open Gus" },
       // VERIFIED
       { title: "Member Gus", access: "Kun for medlemmer", meta: "Af medlemmer, for medlemmer · bookes i appen", action: "Om medlemskab" },
       // VERIFIED (member events) + UNVERIFIED (courses: only source is the Gusmaster-course poster)
       { title: "Særlige oplevelser", access: "Kommende", meta: "Medlemsevents og kurser – detaljer følger", action: "" },
     ],
-    cta: "Book Open Gus",
+    cta: "Book a sauna session",
     details: {
       // VERIFIED (FAQ)
       intro:
@@ -167,13 +177,13 @@ export const da = {
         // VERIFIED (FAQ + /gus). Price deliberately omitted.
         {
           title: "Open Gus",
-          meta: "For ikke-medlemmer · tirsdage 18:30–20:00 og 20:30–22:00",
+          meta: "For ikke-medlemmer · tirsdage og lørdage – se tiderne i kalenderen",
           body: "Oplev Glaecier uden medlemskab: tre saunarunder på omkring 12 minutter, dyp i poolen og en let forfriskning.",
         },
-        // VERIFIED (FAQ). Weekly schedule/days not stated on the site.
+        // Days: client, 2026-12-11.
         {
           title: "Member Gus",
-          meta: "For medlemmer · ugentligt, bookes i appen",
+          meta: "For medlemmer · mandag, onsdag, torsdag, fredag og søndag · bookes i appen",
           body: "Skabt af medlemmer for medlemmer. Gusmestrene er frivillige fra fællesskabet, og hver session har sin egen energi.",
         },
         // UNVERIFIED – from the "Become a facilitator" brand asset only; dates, price and format unknown.
@@ -191,16 +201,17 @@ export const da = {
     eyebrow: "Medlemskab",
     heading: "Et fællesskab på vandet", // DRAFT
     // Told as a story of what membership gives (client, 2026-11-26). VERIFIED on glaecier.com: 10 visits a month,
-    // Members Gus Fri & Sun evening, member events, Open Gus at 99 DKK for members, up to two friends (BAF), discounts at
+    // Members Gus Mon, Wed, Thu, Fri & Sun (client, 2026-12-11), member events, Open Gus at 99 DKK for members, up to two friends (BAF), discounts at
     // local shops, community across age, background and life situation; prices from 299 DKK, start-up 399, 3 months.
     story: [
       "Membership of Glaecier is a place of your own on the water. Come whenever it suits you – up to 10 visits a month – and move between the heat of the panorama sauna and the floating pool at your own pace.",
-      "As a member you have access to events and experiences you won’t find anywhere else: Members Gus every Friday and Sunday evening, member events, Open Gus at the member price of 99 DKK, and the chance to bring up to two friends.",
+      "As a member you have access to events and experiences you won’t find anywhere else: Members Gus every Monday, Wednesday, Thursday, Friday and Sunday, member events, Open Gus at the member price of 99 DKK, and the chance to bring up to two friends.",
       "And you become part of a community where people meet across age, background and life situation – with exclusive discounts at local shops along the way.",
     ],
     priceLine: "Priced by age – from 299 DKK a month · Start-up fee 399 DKK · 3-month binding period",
-    cta: "Sign up for membership at Refshaleøen",
-    havnegadeLink: "Havnegade opens early 2027 – pre-register",
+    cta: "Join the membership lobby",
+    ctaNote: "Free to register. Membership is by invitation.",
+    havnegadeLink: "Join the Havnegade waitlist",
     bafLink: "Bring a Friend – how members bring a guest",
     paths: [
       // VERIFIED (signup-refshaleoen + FAQ): random invitations, explicitly not a waiting list.
@@ -210,12 +221,12 @@ export const da = {
         body: "Gratis og uforpligtende. Invitationer trækkes tilfældigt – det er ikke en venteliste.",
         cta: "Tilmeld dig lobbyen",
       },
-      // VERIFIED: "uden venteliste", non-binding pre-registration. UNVERIFIED: how places are allocated at opening.
+      // The official form (book.glaecier.com/signup/havnegade, 2026-12-11): "Join waiting list for Havnegade".
       {
         label: "Havnegade · åbner 2027",
-        title: "Forhåndstilmelding",
-        body: "Ingen venteliste. Tilmeld dig uforpligtende, og hør først, når medlemskabet åbner.",
-        cta: "Forhåndstilmeld dig",
+        title: "Ventelisten",
+        body: "Skriv dig uforpligtende på ventelisten, og hør blandt de første, når medlemskabet åbner.",
+        cta: "Skriv dig på Havnegade-ventelisten",
       },
     ],
     // VERIFIED (glaecier.com, 2026-10-30)
@@ -227,7 +238,7 @@ export const da = {
       lobby:
         "Tilmelding til lobbyen er gratis og uforpligtende. Invitationer sendes tilfældigt ud for at sikre et mangfoldigt fællesskab – det er ikke en venteliste, og hvornår du tilmeldte dig, har ingen betydning. Inviterede deltager i en obligatorisk introduktion, før medlemskabet starter.",
       havnegade:
-        "I Havnegade kan alle melde sig ind uden venteliste. Tilmeld dig uforpligtende og få besked blandt de første, når medlemskabet åbner.",
+        "Skriv dig uforpligtende på Havnegade-ventelisten, og få besked blandt de første, når medlemskabet åbner.",
       facts: ["Op til 10 besøg om måneden", "Pris efter alder – fra 299 kr./md.", "Opstartsgebyr 399 kr. · 3 måneders binding"],
     },
   },
@@ -247,7 +258,18 @@ export const da = {
       body: "Direkte på vandet i hjertet af København. Adresse og åbningsdato bekræftes senere.",
     },
     // Short lines under the photo tiles (client, 2026-11-24). VERIFIED: address and "i starten af 2027" on glaecier.com.
-    tiles: { refshaleoen: "Refshalevej 143", havnegade: "Opening early 2027" },
+    tiles: { refshaleoen: "Open · Refshalevej 143", havnegade: "Opening early 2027" },
+    actions: { membership: "Medlemskab på Refshaleøen", preregister: "Skriv dig på Havnegade-ventelisten" },
+    // Besøg og find vej (#visit). VERIFIED (glaecier.com): Refshalevej 143, for enden af molen over for La Banchina.
+    visit: {
+      eyebrow: "Besøg og find vej",
+      heading: "For enden af molen",
+      name: "Glaecier Refshaleøen",
+      landmark: "For enden af molen over for La Banchina – omgivet af vand, med udsigt over byen.",
+      directions: "Find vej",
+      sessions: "Se tider for Open Gus",
+      hours: "Åbningstider for medlemmer",
+    },
     hoursLink: "Åbningstider",
     hoursLabel: "Åbningstider for medlemmer",
     days: ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag"],
@@ -271,7 +293,7 @@ export const da = {
       // DRAFT / UNVERIFIED – brand activations are not mentioned on the live site
       { id: "brand-activations", audience: "For brands", title: "Brand-aktiveringer", body: "Samarbejder med brands, der deler vores værdier om ro, sundhed og fællesskab." },
     ],
-    cta: "Send en forespørgsel",
+    cta: "Forespørg om privat leje",
     details: {
       // VERIFIED (FAQ: events)
       intro:
@@ -295,41 +317,35 @@ export const da = {
   // Book Open Gus page (/book/). Live dates, gusmasters and seats stay in the official calendar (no public API).
   book: {
     meta: {
-      title: "Book Open Gus – Glaecier",
+      title: "Book en guidet saunagus – Glaecier",
       description: "Open Gus er for alle – også uden medlemskab. En guidet saunagus med tre runder, dyp i poolen og en let forfriskning på Refshaleøen.",
     },
     eyebrow: "Open Gus · Refshaleøen",
-    title: "Din næste pause begynder her.", // client-provided
-    // VERIFIED (/gus, condensed)
-    intro: "Open Gus er for alle – også uden medlemskab. En times guidet saunagus med tre runder, dyp i poolen og en let forfriskning.",
-    primary: "Se tider og book",
+    title: "Book en guidet saunagus",
+    intro: "Open Gus er en guidet saunagus med afkølende dyp i vores flydende pool. Åben for alle – du behøver ikke være medlem.",
+    primary: "Se ledige hold",
     secondary: "Hvad kan jeg forvente?",
     sessions: {
-      eyebrow: "Vælg din gus",
-      heading: "To hold hver tirsdag aften", // VERIFIED (schedule on /gus)
-      body: "Vælg dato og tid i Glaeciers bookingkalender. Her ser du gusmester og ledige pladser for hver aften.",
-      // The live booking system (book.glaecier.com) is embedded below this heading.
+      heading: "Ledige hold",
+      // VERIFIED in the live calendar (book.glaecier.com, viewed 2026-12-11): 399 kr. on every session sampled (tirsdag,
+      // lørdag and holiday sessions); sessions last 60 or 90 minutes; Tuesday evenings plus Saturdays and extra dates.
+      // VERIFIED in the live calendar (book.glaecier.com, viewed 2026-12-11): 399 kr. on every session sampled.
+      // The booking app sends no "ready" signal (checked 2026-12-11), so the frame can only say this up front.
+      loadingHint: "Tiderne kan være et øjeblik om at blive vist.",
+      keyFacts: ["Intet medlemskab nødvendigt", "399 kr. pr. hold", "Refshaleøen · Refshalevej 143"],
+      // The live booking system (book.glaecier.com) is embedded below.
       booking: {
-        heading: "Find dit øjeblik.",
-        body: "Vælg dit hold, og reservér din plads ved vandet.",
         frameTitle: "Glaeciers bookingkalender",
         loading: "Henter kalenderen…",
-        slow: "Kalenderen er længere tid om at hente end normalt. Du kan også åbne bookingen i et nyt vindue nedenfor.",
+        slow: "Kalenderen er længere tid om at hente end normalt. Du kan også åbne Glaeciers officielle bookingkalender i et nyt vindue.",
         failedTitle: "Kalenderen kan ikke hentes lige nu",
-        failedBody: "Tjek din forbindelse og prøv igen, eller åbn bookingen i et nyt vindue.",
+        failedBody: "Tjek din forbindelse og prøv igen, eller åbn Glaeciers officielle bookingkalender i et nyt vindue.",
         retry: "Prøv igen",
         // The booking app has no Danish version (checked 2026-11-09), so say so rather than surprise.
         note: "Booking og betaling foregår i Glaeciers officielle bookingsystem, som er på engelsk.",
         checkoutNote: "Betalingen åbner her. Hvis den ikke vises, så åbn bookingen i et nyt vindue og vælg dit hold igen.",
-        open: "Åbn bookingen i et nyt vindue",
+        open: "Åbn Glaeciers officielle bookingkalender",
       },
-      stepsHeading: "Sådan booker du",
-      // VERIFIED (the flow on /gus → /hold/)
-      steps: [
-        { title: "Vælg dato og tid", body: "Kalenderen viser de kommende tirsdage med gusmester og ledige pladser." },
-        { title: "Vælg antal pladser", body: "Udfyld navn, e-mail og telefonnummer – eller log ind, hvis du har en profil." },
-        { title: "Betal og mød op", body: "Gennemfør betalingen online, og mød op på Refshalevej 143." },
-      ],
     },
     expect: {
       eyebrow: "Hvad kan du forvente",
@@ -337,7 +353,7 @@ export const da = {
       items: [
         // VERIFIED (FAQ + /gus)
         { title: "Varmen", body: "Gusmesteren hælder vand med æteriske olier over de varme sten og guider dig gennem tre runder i panorama-saunaen på omkring 12 minutter." },
-        { title: "Kulden", body: "Mellem runderne dypper du dig i den flydende pool med rent, filtreret havnevand." },
+        { title: "Kulden", body: "Mellem runderne dypper du dig i den flydende pool med rent, filtreret vand." },
         // VERIFIED (light refreshments) + DRAFT phrasing
         { title: "Roen", body: "Bagefter venter en let forfriskning og tid til at lande ved vandet." },
       ],
@@ -348,36 +364,48 @@ export const da = {
       items: [
         // VERIFIED
         { label: "Hvor", value: "Refshalevej 143, 1432 København", note: "For enden af molen over for La Banchina." },
-        { label: "Hvornår", value: "Tirsdage 18:30–20:00 og 20:30–22:00" },
+        { label: "Hvornår", value: "Open Gus holdes tirsdage og lørdage.", note: "Se tider og ekstra datoer i kalenderen." },
         { label: "For hvem", value: "Alle – du behøver ikke at være medlem" },
-        // VERIFIED ("Register and Pay"); the price itself is shown in the booking, not on the public pages.
-        { label: "Betaling", value: "Online, når du booker" },
+        // VERIFIED in the live calendar, 2026-12-11.
+        { label: "Pris", value: "399 kr. pr. hold, betales online, når du booker" },
+        // VERIFIED in the live calendar, 2026-12-11: sessions last 60 or 90 minutes and show "Fully booked" when full.
+        { label: "Varighed", value: "Se start- og sluttid for det hold, du vælger" },
+        { label: "Booking", value: "Vælg et hold for at se gusmester og ledige pladser, og reservér og betal i Glaeciers bookingsystem.", note: "„Fully booked“ betyder, at der ikke er flere pladser." },
+        // Client, 2026-12-11: swimwear bottoms are required in the sauna.
+        { label: "Godt at vide", value: "I saunaen skal du have underdel af badetøj på og sidde på et håndklæde." },
+      ],
+      faqLinks: [
+        { id: "swimwear", label: "Badetøj og håndklæde" },
+        { id: "open-gus-cancellation", label: "Afbestilling" },
+        { id: "lost-and-found", label: "Glemte ting" },
       ],
       directions: "Find vej",
-      faq: "Ofte stillede spørgsmål",
+      faq: "Alle spørgsmål",
       contact: "Spørgsmål? Skriv til",
     },
     member: {
       heading: "Vil du komme oftere?",
       // VERIFIED (membership details)
       body: "Som medlem kommer du, når det passer dig – op til 10 besøg om måneden, inklusive gus og medlemsevents.",
-      cta: "Om medlemskab",
+      cta: "Udforsk medlemskab",
     },
   },
   // Membership / sign-up page (/signup/). Both forms stay on glaecier.com (reCAPTCHA, terms, no public API).
   signup: {
     meta: {
       title: "Bliv medlem – Glaecier",
-      description: "Tilmeld dig medlemslobbyen på Refshaleøen eller forhåndstilmeld dig Havnegade. Gratis og uforpligtende.",
+      description: "Tilmeld dig medlemslobbyen på Refshaleøen eller Havnegade-ventelisten. Gratis og uforpligtende.",
     },
     eyebrow: "Bliv en del af Glaecier",
     title: "Vælg dit sted. Find din ro.", // VERIFIED (glaecier.com/signup)
-    intro: "Sauna, havnebad og fællesskab i København. Vælg din lokation, og tilmeld dig.", // VERIFIED
-    bookOpenGus: "Book Open Gus",
+    // VERIFIED (lobby process, as in the points below).
+    intro: "Gratis at tilmelde sig. Medlemskab sker efter invitation: du tilmelder dig lobbyen, invitationer trækkes tilfældigt, og inviterede deltager i en introduktion, før de starter.",
+    bookOpenGus: "Book en enkelt gus",
     perks: {
       heading: "Glaecier membership",
-      body: "As a member you have access to events and experiences you won’t find anywhere else – Members Gus every Friday and Sunday evening, member events and exclusive discounts at local shops. Up to 10 visits a month on the water in Copenhagen.",
-      cta: "Join the lobby",
+      body: "As a member you have access to events and experiences you won’t find anywhere else – Members Gus every Monday, Wednesday, Thursday, Friday and Sunday, member events and exclusive discounts at local shops. Up to 10 visits a month on the water in Copenhagen.",
+      cta: "How to join",
+      baf: "Members can bring up to two friends – Bring a Friend",
     },
     refshaleoen: {
       status: "Åben · Medlemslobby",
@@ -391,19 +419,22 @@ export const da = {
         "Det er ikke en venteliste – alle har lige stor chance, uanset hvornår de tilmeldte sig.",
         "Inviterede deltager i en obligatorisk introduktion, før medlemskabet starter.",
       ],
-      cta: "Tilmeld dig lobbyen",
+      // VERIFIED: prices, fee and binding as in prices below.
+      priceLine: "Fra 299 kr./md. efter alder · Opstartsgebyr 399 kr. · 3 måneders binding · Priser fra 1. januar 2027",
+      cta: "Tilmeld dig medlemslobbyen",
+      ctaNote: "Gratis at tilmelde sig. Medlemskab sker efter invitation.",
     },
     havnegade: {
-      status: "Åbner i 2027 · Forhåndstilmelding", // VERIFIED (glaecier.com/signup)
+      status: "Åbner i 2027 · Venteliste", // the official form says "waiting list" (2026-12-11)
       name: "Havnegade",
       title: "Vær med fra begyndelsen",
       body: "Et nyt frirum på vandet midt i byen – sauna, badning og ro.", // VERIFIED (condensed)
       points: [
         "Havnegade er en kommende lokation. Åbningsdato og detaljer bekræftes senere.",
-        "Forhåndstilmeldingen er uforpligtende og viser blot din interesse.", // VERIFIED
+        "Ventelisten er uforpligtende og viser blot din interesse.",
         "Du får besked blandt de første, når vi åbner for medlemskab.", // VERIFIED
       ],
-      cta: "Forhåndstilmeld dig",
+      cta: "Skriv dig på Havnegade-ventelisten",
     },
     prices: {
       eyebrow: "Medlemskab på Refshaleøen",
@@ -434,7 +465,7 @@ export const da = {
       ],
     },
     privacy: "Tilmeldingen foregår i Glaeciers officielle bookingsystem (book.glaecier.com), som åbner i et vindue på denne side. Denne side gemmer ingen oplysninger.",
-    gus: { heading: "Vil du opleve Glaecier uden at være medlem?", cta: "Book Open Gus" }, // VERIFIED
+    gus: { heading: "Vil du opleve Glaecier uden at være medlem?", cta: "Book en enkelt gus" }, // VERIFIED
   },
   // About page (/about/), built like Villa Copenhagen's About page with Glaecier's own facts (client, 2026-11-24). English on
   // both languages. VERIFIED against glaecier.com on 2026-11-24 (homepage: concept, "ro, sundhed og fællesskab",
@@ -448,8 +479,8 @@ export const da = {
     title: "A floating sauna community",
     intro: {
       heading: "A place on the water",
-      body: "Glaecier is a floating sauna community in Copenhagen, where calm, health and community meet all year round. It is designed as a modern houseboat with a panorama sauna, changing rooms and quiet lounges, plus a floating pool of clean, filtered harbour water. Glaecier started on Refshaleøen, at the end of the pier on Refshalevej 143 – and opens in Havnegade, in the heart of Copenhagen, in early 2027.",
-      cta: "Book Open Gus",
+      body: "Glaecier is a floating sauna community in Copenhagen, where calm, health and community meet all year round. It is designed as a modern houseboat with a panorama sauna, changing rooms and quiet lounges, plus a floating pool of clean, filtered water. Glaecier started on Refshaleøen, at the end of the pier on Refshalevej 143 – and opens in Havnegade, in the heart of Copenhagen, in early 2027.",
+      cta: "Book a sauna session",
     },
     values: {
       heading: "Our values",
@@ -467,14 +498,14 @@ export const da = {
     experience: {
       heading: "Heat, cold and the harbour",
       body: "The panorama sauna opens onto the harbour, and outside lies the floating pool. In a guided gus, aromatic steam with essential oils fills the sauna over three rounds, each followed by a dip in the pool. Open Gus is for everyone – no membership needed.",
-      cta: "Book Open Gus",
+      cta: "Book a sauna session",
     },
     community: {
       heading: "Community & inclusion",
       body: "Glaecier is a community where people meet across age, background and life situation. We work actively to make the experience accessible to more people through collaborations with NGOs and minority groups. And we are good neighbours: Glaecier is a quiet place, developed in dialogue with the people around us – there are no parties or noisy events.",
       quote: "You meet people in a different way here – the sauna creates a quiet, shared experience that makes it easy just to be.",
       quoteBy: "Sofie, member",
-      cta: "Sign up for membership",
+      cta: "Explore membership",
     },
   },
   // Cookie policy (/cookie-policy/), client request 2026-11-24. Describes what this website actually does (checked in the
@@ -557,7 +588,7 @@ export const da = {
     copy: "Kopiér link",
     copied: "Linket er kopieret",
     copyFailed: "Linket står nu i adresselinjen",
-    actions: { book: "Book Open Gus", lobby: "Tilmeld dig lobbyen", havnegade: "Forhåndstilmeld dig", contact: "Kontakt community" },
+    actions: { book: "Book en saunagus", lobby: "Tilmeld dig lobbyen", havnegade: "Skriv dig på Havnegade-ventelisten", contact: "Kontakt community" },
     help: {
       heading: "Har du stadig spørgsmål? Vi hjælper gerne.",
       body: "Kan du ikke finde det, du leder efter? Vores community-team hjælper gerne.",
@@ -631,7 +662,7 @@ export const da = {
       gus: {
         title: "Open Gus",
         body: "En særskilt booket, guidet saunagus. Din ven booker en plads på vores hjemmeside (399 kr.), og du booker din egen plads i Glaecier-appen (99 kr.). Sørg for, at der er plads til jer begge, før I booker.",
-        cta: "Book Open Gus",
+        cta: "Book a sauna session",
       },
     },
     faq: {
@@ -680,9 +711,9 @@ export const da = {
     closed: "Closed",
     hoursNote: "Tuesday evenings are reserved for Open Gus.",
     explore: "Explore",
-    signup: "Sign up for membership",
-    book: "Book Sauna Gus",
-    hire: "Rent Glaecier",
+    signup: "Membership",
+    book: "Book a sauna session",
+    hire: "Private & Corporate Hire",
     giftCards: "Gift cards",
     about: "About",
     cookies: "Cookie policy",

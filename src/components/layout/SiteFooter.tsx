@@ -77,8 +77,7 @@ export async function SiteFooter({ t, locale, page = "home" }: { t: Dictionary; 
                   </Link>
                 </li>
                 <li>
-                  {/* Opens the booking pop-up (BookingDialog). */}
-                  <Link prefetch={false} href={pages.book(locale)} className={link}>
+                  <Link prefetch={false} href={pages.bookSessions(locale)} className={link}>
                     {f.book}
                   </Link>
                 </li>

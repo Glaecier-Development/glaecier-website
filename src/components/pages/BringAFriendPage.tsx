@@ -16,7 +16,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /**
  * Bring a Friend: how members bring a guest, from glaecier.com/baf. The guest ticket is bought in the Glaecier app on
  * arrival and billed to the member's account, so this page sells nothing: its actions explain the steps, open the
- * shared booking pop-up for Open Gus, or email the community team.
+ * booking page for Open Gus, or email the community team.
  */
 export function BringAFriendPage({ t, locale }: { t: Dictionary; locale: Locale }) {
   const b = t.baf;
@@ -117,8 +117,8 @@ export function BringAFriendPage({ t, locale }: { t: Dictionary; locale: Locale 
                 <div className="py-7 pl-6">
                   <h3 className="font-serif text-2xl font-light">{b.compare.gus.title}</h3>
                   <p className="mt-3 text-[0.9375rem] leading-relaxed text-paper/75">{b.compare.gus.body}</p>
-                  {/* A link to /book/: the shared booking pop-up opens it (BookingDialog). */}
-                  <Link prefetch={false} href={pages.book(locale)} className={buttonClass("outline", "mt-6")}>
+                  {/* To the facts and live calendar on /book/. */}
+                  <Link prefetch={false} href={pages.bookSessions(locale)} className={buttonClass("outline", "mt-6")}>
                     {b.compare.gus.cta}
                   </Link>
                 </div>
@@ -199,7 +199,7 @@ export function BringAFriendPage({ t, locale }: { t: Dictionary; locale: Locale 
         </div>
       </section>
 
-      {/* Bring a Friend or Open Gus on phones and tablets (from 1024 px it is part of the hero), with the shared booking pop-up. */}
+      {/* Bring a Friend or Open Gus on phones and tablets (from 1024 px it is part of the hero), with a link to the booking page. */}
       <section aria-labelledby="baf-compare" className="bg-ink py-24 text-paper md:py-36 lg:hidden">
         <div className="container-page">
           <SectionIntro eyebrow={b.compare.eyebrow} heading={b.compare.heading} headingId="baf-compare" className="max-w-3xl text-fog [&_h2]:text-paper" />
@@ -212,8 +212,8 @@ export function BringAFriendPage({ t, locale }: { t: Dictionary; locale: Locale 
             <div className="reveal bg-ink py-9 md:py-10 md:pl-12">
               <h3 className="font-serif text-4xl font-light">{b.compare.gus.title}</h3>
               <p className="mt-5 max-w-md leading-relaxed text-paper/80">{b.compare.gus.body}</p>
-              {/* A link to /book/: the shared booking pop-up opens it (BookingDialog). */}
-              <Link prefetch={false} href={pages.book(locale)} className={buttonClass("solid", "mt-8 max-sm:w-full")}>
+              {/* To the facts and live calendar on /book/. */}
+              <Link prefetch={false} href={pages.bookSessions(locale)} className={buttonClass("solid", "mt-8 max-sm:w-full")}>
                 {b.compare.gus.cta}
               </Link>
             </div>
@@ -245,7 +245,7 @@ export function BringAFriendPage({ t, locale }: { t: Dictionary; locale: Locale 
                       {b.faq.gus.a.map((x) => (
                         <p key={x}>{x}</p>
                       ))}
-                      <Link prefetch={false} href={pages.book(locale)} className={buttonClass("dark", "mt-4 max-sm:w-full")}>
+                      <Link prefetch={false} href={pages.bookSessions(locale)} className={buttonClass("dark", "mt-4 max-sm:w-full")}>
                         {b.compare.gus.cta}
                       </Link>
                     </>
