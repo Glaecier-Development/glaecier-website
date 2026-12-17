@@ -2,7 +2,7 @@
 // scripts/check-faq-search.mjs can import this file directly with Node.
 
 export type SearchDoc = { id: string; question: string; text: string; category: string; keywords: string[] };
-export type SearchHit = { id: string; score: number; words: Set<string> };
+export type SearchHit = { id: string; score: number; words: Set<string>; share?: number };
 
 /** Lower case, no accents (æ/ø/å stay), split into words. */
 export const words = (s: string) =>
@@ -13,10 +13,10 @@ export const words = (s: string) =>
     .split(/[^a-z0-9æøå]+/)
     .filter(Boolean);
 
-const stop = new Set("a an and are at be can do does for from how i if in is it me my of on or the to what when where which who why with you your".split(" "));
+export const stop = new Set("a an and are at be can do does for from how i if in is it me my of on or the to what when where which who why with you your".split(" "));
 
 /** Damerau-Levenshtein distance (optimal string alignment): one swap of neighbouring letters counts as one edit. */
-function distance(a: string, b: string) {
+export function distance(a: string, b: string) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
   for (let j = 1; j <= b.length; j++) d[0][j] = j;
   for (let i = 1; i <= a.length; i++)
@@ -52,8 +52,11 @@ export function buildIndex(docs: SearchDoc[]) {
   });
 }
 
-/** Every meaningful term must match somewhere in a question (AND); best matches first. */
-export function search(index: ReturnType<typeof buildIndex>, query: string): SearchHit[] {
+/**
+ * Every meaningful term must match somewhere in a question (AND); best matches first. With `partial` (the concierge,
+ * whose questions are conversational) a question needs only that share of the terms, and `share` says how many did.
+ */
+export function search(index: ReturnType<typeof buildIndex>, query: string, partial?: number): SearchHit[] {
   const all = words(query);
   const terms = all.filter((t) => !stop.has(t));
   const use = terms.length ? terms : all;
@@ -62,7 +65,7 @@ export function search(index: ReturnType<typeof buildIndex>, query: string): Sea
   for (const doc of index) {
     let score = 0;
     const found = new Set<string>();
-    let ok = true;
+    let matched = 0;
     for (const term of use) {
       let best = 0;
       for (const [word, weight] of doc.weights) {
@@ -72,13 +75,11 @@ export function search(index: ReturnType<typeof buildIndex>, query: string): Sea
           best = Math.max(best, m * weight);
         }
       }
-      if (!best) {
-        ok = false;
-        break;
-      }
+      if (!best && !partial) break;
+      if (best) matched++;
       score += best;
     }
-    if (ok) hits.push({ id: doc.id, score, words: found });
+    if (matched === use.length || (partial && matched && matched >= partial * use.length)) hits.push({ id: doc.id, score, words: found, share: matched / use.length });
   }
   return hits.sort((a, b) => b.score - a.score);
 }

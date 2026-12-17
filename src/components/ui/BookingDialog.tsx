@@ -6,28 +6,28 @@ import type { Dictionary } from "@/content/dictionaries";
 import { BookingFrame } from "@/components/ui/BookingFrame";
 
 type FrameText = Parameters<typeof BookingFrame>[0]["text"];
-type Text = Dictionary["nav"]["bookingDialog"] & { frame: FrameText; signupTitles: Record<string, string> };
+type Text = Dictionary["nav"]["bookingDialog"] & { frame: FrameText; signupTitles: Record<string, string>; facts: string[] };
 
 const app = new URL(links.bookingApp).origin;
 
 /**
  * What a link opens in the pop-up, or null: a book.glaecier.com/signup/<location> link opens that sign-up form. "Book"
- * links go to the booking page instead, so guests see price, place and length before the calendar (customer journey).
+ * links go to the booking page instead, so guests see price, place and length before the calendar (as on the preview).
  */
-const target = (a: HTMLAnchorElement) => {
+const target = (a: HTMLAnchorElement): { src: string; signup: string | null } | null => {
   const signup = a.origin === app ? /^\/signup\/([a-z]+)\/?$/.exec(a.pathname)?.[1] : undefined;
   return signup ? { src: a.href, signup } : null;
 };
 
 /**
- * Every sign-up button on the site opens Glaecier's live booking app in a pop-up instead of leaving the page.
- * The buttons stay ordinary links into the app, so a new-tab click, a visitor without JavaScript or a
- * failed script still gets there. A frame is only loaded on first open and kept while the same link is reopened, so
+ * Every sign-up button on the site opens Glaecier's live booking app in a pop-up instead of leaving the page. The
+ * buttons stay ordinary links into the app, so a new-tab click, a visitor without JavaScript or a failed script still
+ * gets there. A frame is only loaded on first open and kept while the same link is reopened, so
  * closing and reopening doesn't lose a booking or sign-up in progress; opening a different one loads it fresh.
  */
 export function BookingDialog({ text }: { text: Text }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [opened, setOpened] = useState<{ src: string; signup: string } | null>(null);
+  const [opened, setOpened] = useState<{ src: string; signup: string | null } | null>(null);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -63,9 +63,13 @@ export function BookingDialog({ text }: { text: Text }) {
     >
       <div className="flex size-full flex-col bg-ink px-4 pt-4 pb-5 text-paper sm:px-8 sm:pt-6 sm:pb-7">
         <div className="mb-4 flex items-center justify-between gap-6 sm:mb-6">
-          <h2 id="booking-dialog-title" className="font-serif text-2xl leading-none font-light sm:text-4xl">
-            {title}
-          </h2>
+          <div>
+            <h2 id="booking-dialog-title" className="font-serif text-2xl leading-none font-light sm:text-4xl">
+              {title}
+            </h2>
+            {/* The two facts a guest needs before picking a session (as above the calendar on /book/). */}
+            {!signup && <p className="mt-2 text-sm text-paper/70">{text.facts.join(" · ")}</p>}
+          </div>
           <button
             type="button"
             onClick={close}

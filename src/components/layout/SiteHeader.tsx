@@ -6,7 +6,7 @@ import type { Dictionary } from "@/content/dictionaries";
 import { site } from "@/content/site";
 import { publishedLocales, type Locale } from "@/i18n/config";
 import { links, pages, type Page } from "@/content/links";
-import { InternalAction } from "@/components/ui/buttons";
+import { buttonClass, InternalAction } from "@/components/ui/buttons";
 import { Wordmark } from "@/components/ui/Wordmark";
 
 type NavItem = Dictionary["nav"]["items"][number];
@@ -155,9 +155,13 @@ export function SiteHeader({ t, locale, page = "home" }: { t: HeaderText; locale
           <Wordmark className="h-5 sm:h-6" />
         </Link>
 
-        {/* FAQ as a quiet text link beside the Book pill, so the pill stays the one primary action. Under 360 px it would
-            run into the centred logo, so there it lives only in the menu. py-3 on phones gives the short word a 44 px tap target. */}
+        {/* Log in and FAQ as quiet text links beside the Book pill, so the pill stays the one primary action. On phones there
+            is room for FAQ only (Log in is at the top of the menu); under 360 px FAQ would run into the centred logo, so
+            there it lives only in the menu. py-3 on phones gives the short word a 44 px tap target. */}
         <div className="flex items-center gap-4 sm:gap-6">
+          <a href={links.memberLogin} className={buttonClass("text", "max-sm:hidden")}>
+            {t.nav.login}
+          </a>
           <InternalAction href={pages.faq(locale)} current={page === "faq"} variant="text" className="max-[359px]:hidden max-sm:py-3">
             {t.nav.items.find((i) => i.id === "faq")?.label}
           </InternalAction>
@@ -183,6 +187,10 @@ export function SiteHeader({ t, locale, page = "home" }: { t: HeaderText; locale
                 </span>
               </button>
               <Wordmark className="h-5 sm:h-6" />
+              {/* Member login first in sight on every screen, apart from the membership sign-up further down. */}
+              <a href={links.memberLogin} className={buttonClass("text", "py-3")}>
+                {t.nav.login}
+              </a>
             </div>
 
             <nav aria-label={t.nav.label} className="mt-6 md:mt-10">

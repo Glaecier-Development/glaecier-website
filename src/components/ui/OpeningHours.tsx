@@ -13,6 +13,7 @@ export function OpeningHours({
   closed,
   className = "",
   rowClassName = "border-paper/15",
+  highlight,
 }: {
   initial: DayHours[];
   days: readonly string[];
@@ -20,6 +21,8 @@ export function OpeningHours({
   className?: string;
   /** Divider colour: light on the dark footer by default. */
   rowClassName?: string;
+  /** Monday-first index of a day to emphasise (the concierge, asked about one day). */
+  highlight?: number;
 }) {
   const [hours, setHours] = useState(initial);
 
@@ -32,7 +35,7 @@ export function OpeningHours({
   return (
     <dl className={className}>
       {hours.map((h, i) => (
-        <div key={days[i]} className={`flex justify-between border-b py-1.5 ${rowClassName}`}>
+        <div key={days[i]} className={`flex justify-between border-b py-1.5 ${rowClassName} ${i === highlight ? "font-bold" : ""}`}>
           <dt>{days[i]}</dt>
           <dd className="tabular-nums">{h.closed ? closed : `${h.open}–${h.close}`}</dd>
         </div>

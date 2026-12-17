@@ -24,7 +24,8 @@ export const links = {
 export const pages = {
   home: (l: Locale) => `/${l}/`,
   book: (l: Locale) => `/${l}/book/`,
-  /** The facts and the live calendar on the booking page: where every "Book" action in the header, menu and hero lands. */
+  /** The facts and the live calendar on the booking page. Every "Book" link points here; with JavaScript the booking
+   *  pop-up opens the calendar instead (client, 2026-12-16), except on the booking page itself, where it scrolls there. */
   bookSessions: (l: Locale) => `/${l}/book/#sessions`,
   signup: (l: Locale) => `/${l}/signup/`,
   giftCard: (l: Locale) => `/${l}/gift-card/`,

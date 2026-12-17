@@ -170,6 +170,7 @@ export const faq: FaqCategory[] = [
     title: "For Glaecier members",
     items: [
       {
+        // VERIFIED 249 DKK per visit from the 11th visit in a calendar month: membership terms (glaecier.com/glaeciers-membership-and-subscription-terms/, last updated 2026-06-23) §8, checked 2026-12-17.
         id: "how-membership-works",
         q: "How does it work?",
         a: [
@@ -387,6 +388,7 @@ export const faq: FaqCategory[] = [
         related: ["lost-wristband", "using-your-wristband"],
       },
       {
+        // VERIFIED 300 DKK replacement fee: membership terms (glaecier.com/glaeciers-membership-and-subscription-terms/, last updated 2026-06-23), "Membership card/access", checked 2026-12-17.
         id: "lost-wristband",
         q: "I have lost my wristband, what can I do?",
         a: [
@@ -422,6 +424,7 @@ export const faq: FaqCategory[] = [
         related: ["sauna-rules", "photos"],
       },
       {
+        // VERIFIED 249 DKK per visit from the 11th visit in a calendar month: membership terms (glaecier.com/glaeciers-membership-and-subscription-terms/, last updated 2026-06-23) §8, checked 2026-12-17.
         id: "visits-per-month",
         q: "How often can I use Glaecier?",
         a: [
@@ -521,15 +524,138 @@ export const faqReview: Record<string, string[]> = {
   "open-gus-cancellation": ["24-hour email cancellation and refund rule: unconfirmed now that booking and payment run in book.glaecier.com."],
   "members-gus": ["2-hour cancellation and 199 DKK no-show / late fee: unconfirmed."],
   "waiting-list-cancellation": ["2-hour cancellation deadline: unconfirmed."],
-  "how-membership-works": ["249 DKK per visit beyond 10 a month: unconfirmed."],
-  "visits-per-month": ["249 DKK per visit beyond 10 a month: unconfirmed."],
   "bring-a-friend-member": ["Family Monday (last Monday, 14:00–16:30, age 12+) and Open Gus member price 99 DKK: unconfirmed."],
   "how-bring-a-friend-works": ["No Bring a Friend on Tuesdays after 18:30 and Thursdays after 17:00: unconfirmed."],
-  "bring-a-friend-price": ["249 / 349 DKK and the peak hours: unconfirmed."],
+  "bring-a-friend-price": ["249 / 349 DKK and the peak hours match glaecier.com/baf (re-read 2026-12-17) and this site's approved Bring a Friend page; not yet confirmed by Glaecier for this answer."],
   "bring-a-family-member": ["Last Monday 14:00–16:30, age 12+: unconfirmed."],
   "lost-and-found": ["Reception hours 'Tuesdays 15:00–19:00' conflict with 'Tuesday 3–5 PM' in meet-staff and lost-wristband."],
   "meet-staff": ["Reception hours 'Tuesday 3–5 PM' conflict with 'Tuesdays 15:00–19:00' in lost-and-found."],
-  "lost-wristband": ["Replacement fee 300 DKK: unconfirmed. Reception 'Tuesdays 3–5 PM' conflicts with lost-and-found."],
+  "lost-wristband": ["Reception 'Tuesdays 3–5 PM' conflicts with lost-and-found. (300 DKK fee verified – see faqVerified.)"],
   "member-terms": ["The terms page (§12) refers to a privacy policy that doesn't exist; §9 names DIBS for card payments."],
   havnegade: ["Not on the official FAQ: written from this site's approved copy. Confirm 'early 2027'. The official form calls it a waiting list (2026-12-11)."],
+};
+
+/** Facts in an answer confirmed against an official source. Only these facts: the rest of the answer keeps its faqReview notes. */
+export const faqVerified: Record<string, { fact: string; source: string; checked: string }[]> = {
+  "how-membership-works": [
+    {
+      fact: "249 DKK per visit from and including the 11th visit in a calendar month",
+      source: "membership terms (glaecier.com/glaeciers-membership-and-subscription-terms/, last updated 2026-06-23) §8",
+      checked: "2026-12-17",
+    },
+  ],
+  "visits-per-month": [
+    {
+      fact: "249 DKK per visit from and including the 11th visit in a calendar month",
+      source: "membership terms (glaecier.com/glaeciers-membership-and-subscription-terms/, last updated 2026-06-23) §8",
+      checked: "2026-12-17",
+    },
+  ],
+  "lost-wristband": [
+    {
+      fact: "Replacement wristband 300 DKK",
+      source: "membership terms (glaecier.com/glaeciers-membership-and-subscription-terms/, last updated 2026-06-23), Membership card/access",
+      checked: "2026-12-17",
+    },
+  ],
+};
+
+/**
+ * The concierge's short answers: 1–3 sentences per question, written from the answer above. They contain only facts
+ * without open review notes – an unresolved point is phrased as "I can't confirm …" (`open`), and then the concierge
+ * offers Contact. Change a summary together with its answer; scripts/check-concierge.mjs checks every number in them.
+ */
+export const faqSummary: Record<
+  string,
+  { text: string; open?: true; /** A summary of part of another answer. */ source?: string; /** A text that replaces `text` from a date (Copenhagen). */ from?: { date: string; text: string } }
+> = {
+  "glaecier-opening-hours": { text: "Glaecier is a members’ club, so the opening hours are for members. Not a member? Open Gus is the way to visit." },
+  "lost-and-found": {
+    text: "Members can check the Lost & Found basket in the lobby – it’s cleared on the last Friday of every month, and valuables are locked away. Visited as a guest or for Open Gus? Email community@glaecier.com and the team will check.",
+  },
+  "try-without-membership": {
+    text: "Yes – Open Gus is how you visit without a membership: a guided saunagus you book online. There’s no day pass, and the days around Christmas and New Year are for members only.",
+  },
+  "apply-for-membership": {
+    text: "Sign up for the free, non-binding lobby. Invitations are drawn at random rather than in sign-up order, and invited members attend a mandatory intro session before they start.",
+  },
+  "membership-students": {
+    source: "membership-price",
+    text: "Students currently pay 299 DKK a month: send a valid student ID after your intro session, and the education must be eligible for SU. I can’t confirm how the student price works from 2027 – our Community team can help.",
+    open: true,
+  },
+  // Two texts by date: today's prices until the 2027 prices take effect (faqReview: confirm that date with Glaecier).
+  "membership-price": {
+    text: "Membership is priced by age: today it’s 299–449 DKK a month, and from 1 January 2027 it’s 299–499 DKK. There’s a one-time start-up fee of 399 DKK, a three-month binding period and one month’s notice; the membership page lists every age group.",
+    from: {
+      date: "2027-01-01",
+      text: "Membership is priced by age, from 299 to 499 DKK a month, with a one-time start-up fee of 399 DKK. There’s a three-month binding period and one month’s notice; the membership page lists every age group.",
+    },
+  },
+  havnegade: {
+    text: "Havnegade is our upcoming location on the water in central Copenhagen, opening in 2027 – the address and date will follow. Joining the waitlist is free and non-binding, and prices haven’t been published yet.",
+  },
+  "what-is-open-gus": {
+    text: "Open Gus is a guided saunagus for non-members: three sauna rounds with a gusmaster, cooling dips in the pool and light refreshments, for 399 DKK. The live calendar shows the current dates, session lengths and free seats.",
+  },
+  "open-gus-for-members": {
+    text: "Yes – members book a member spot for Open Gus in the Glaecier app, and a friend without membership books a regular ticket on the website. I can’t confirm the current member price; the app or our Community team can tell you.",
+    open: true,
+  },
+  "open-gus-cancellation": { text: "I can’t confirm the current cancellation and refund conditions for Open Gus. Our Community team can help you with the latest information.", open: true },
+  "how-membership-works": {
+    text: "Members can visit up to 10 times a month – gus sessions, events and simply using the sauna all count. From the 11th visit in a calendar month, each visit costs 249 DKK. Members Gus is booked in the app, and during a gus you haven’t booked the facilities are reserved for those taking part.",
+  },
+  "friend-membership": { text: "There’s no way to speed it up – invitations from the lobby are entirely random, so your friend simply waits for theirs." },
+  "waiting-list-cancellation": {
+    text: "If you’re moved from the waiting list to a confirmed spot, it’s up to you to cancel if you can’t make it. I can’t confirm the exact cancellation deadline – the app or our Community team can tell you.",
+    open: true,
+  },
+  "bring-a-friend-member": {
+    text: "Yes – members can bring up to two friends at a time during member opening hours, with a Bring a Friend ticket bought in the Glaecier app once you’re there. Guests can’t join Members Gus.",
+  },
+  "forgotten-wristband-gate": { text: "No – everyone must scan their own wristband. Letting someone in behind you can lead to a one-month suspension or expulsion." },
+  "members-gus": {
+    text: "Members Gus are free sessions for members, led by fellow members who volunteer as gusmasters. Book your spot in the Glaecier app – joining without a booking can lead to a one-month suspension. I can’t confirm the current cancellation and no-show rules; the app or our Community team can help.",
+    open: true,
+  },
+  "gus-check-in": {
+    text: "You can check in up to one hour before your gus. Arrive earlier if you like, but scan your wristband at the gate before the session starts – that doesn’t count as an extra visit.",
+  },
+  "member-benefits": {
+    text: "Yes – members are invited to regular activities and occasional Thursday events with guest brands and creators, included in the membership, plus discounts at local shops and through brand collaborations.",
+  },
+  "monthly-charge": {
+    text: "The membership is paid in advance on the first of each month, so new members usually pay for the rest of their first month and the next one together. Purchases such as Bring a Friend tickets are added to the monthly charge.",
+  },
+  "pause-membership": { text: "It isn’t possible to pause a Glaecier membership." },
+  "cancel-membership": {
+    text: "Email community@glaecier.com to cancel. The notice period is one month, effective from the first of the month, and a new membership has a three-month binding period.",
+  },
+  "member-terms": { text: "Yes – all members are bound by Glaecier’s membership and subscription terms, which you can read in full on glaecier.com." },
+  "what-is-bring-a-friend": { text: "Bring a Friend lets members share Glaecier with friends – up to two at a time during member opening hours, with a ticket bought in the app." },
+  "how-bring-a-friend-works": {
+    text: "Once you’re at Glaecier together, buy your friend’s ticket in the Glaecier app and scan the QR code to print a temporary wristband. You can stay for up to two hours, with up to two friends at a time. I can’t confirm the current evening restrictions – the app or our Community team can tell you.",
+    open: true,
+  },
+  "bring-a-friend-price": {
+    text: "A Bring a Friend ticket is 249 DKK off-peak and 349 DKK at peak times (Monday–Friday 7–9 AM and 5–8 PM, weekends 9–11 AM and 6–8 PM), billed to your Glaecier account.",
+  },
+  "bring-a-family-member": { text: "Glaecier is for guests aged 18 and over. I can’t confirm any exceptions for younger guests at the moment – our Community team can help.", open: true },
+  "using-your-wristband": {
+    text: "Your wristband is personal and works as your access card: wear it at all times and scan it every time you enter and leave, even if the gate is open. If it doesn’t work or you’ve forgotten it, you can’t enter – email community@glaecier.com or fetch it.",
+  },
+  "without-wristband": { text: "No – you must always wear your Glaecier wristband at the club. If you’ve forgotten it, you can’t enter: go back for it, or email community@glaecier.com." },
+  "lost-wristband": { text: "Email community@glaecier.com to request a replacement. The team arranges how you collect it, and 300 DKK is charged to your account." },
+  "lending-wristband": { text: "No – your wristband is strictly personal. Lending it to anyone leads to a permanent ban and the end of your membership." },
+  swimwear: { text: "In the sauna, wear swimwear bottoms and sit on a towel. In the pool, swimwear is up to you – just cover up when you move around the club." },
+  "visits-per-month": { text: "Up to 10 visits a month – every visit counts, whether it’s a gus, an event or just the sauna. From the 11th visit in a calendar month, each visit costs 249 DKK." },
+  "sauna-rules": { text: "The sauna is open during member hours. Keep conversation calm, leave your phone and headphones outside, and only staff or gusmasters may use essential oils." },
+  parking: { text: "There’s no parking at the pier. The nearest public parking is a few minutes’ walk away, at the entrance to Refshaleøen." },
+  photos: { text: "Yes – and do tag Glaecier. Please be considerate, as people may be in swimwear, and always get consent before sharing photos that include other guests." },
+  "book-an-event": {
+    text: "Now and then, yes – Thursday evenings after 5 PM work best, and larger events can sometimes use other times. Glaecier doesn’t host polterabends. Email community@glaecier.com to talk it through.",
+  },
+  "meet-staff": { text: "Glaecier is member-driven, so staff aren’t always on site. I can’t confirm the current reception hours – email community@glaecier.com and the team will help.", open: true },
+  "email-replies": { text: "The team answers email on selected days rather than every day, so the FAQ is the quickest place for an answer." },
 };

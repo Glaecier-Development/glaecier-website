@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n/config";
 import { pages } from "@/content/links";
 import { InternalAction } from "@/components/ui/buttons";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { ScrollCue } from "@/components/ui/ScrollCue";
 import { HeroFilm } from "./HeroFilm";
 import { HeroSwitcher } from "./HeroSwitcher";
 
@@ -109,7 +110,7 @@ function HeroVideo({ t, locale }: Props) {
   // A soft shadow keeps white type legible on the film's brightest, overcast frames.
   const shadow = "[text-shadow:0_1px_12px_rgb(0_0_0/0.55)]";
   return (
-    <section data-hero aria-labelledby="hero-title" className="hero-film relative isolate flex min-h-[34rem] items-center justify-center overflow-hidden bg-ink text-paper">
+    <section data-hero aria-labelledby="hero-title" className="hero-film relative isolate flex min-h-[34rem] flex-col items-center overflow-hidden bg-ink text-paper">
       <HeroFilm />
       {/* Villa Copenhagen-style: an even, gentle darkening so the centred logo reads on every frame of the film, a
           deeper band behind the copy and actions, and the header band at the top. */}
@@ -117,8 +118,9 @@ function HeroVideo({ t, locale }: Props) {
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_45%_at_50%_58%,rgb(28_27_25/0.5),transparent)]" />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/50 to-transparent" />
 
-      {/* Who we are, the guest's way in (no membership needed) and the member's way in – all in the first screen. */}
-      <div className="flex flex-col items-center px-6 pt-20 text-center">
+      {/* Who we are, the guest's way in (no membership needed) and the member's way in – all in the first screen. Centred
+          by its auto margins in the space above the scroll cue. */}
+      <div className="my-auto flex flex-col items-center px-6 pt-20 text-center">
         <div className="hero-reveal w-[min(56vw,18rem)] drop-shadow-[0_2px_24px_rgb(0_0_0/0.35)] md:w-[min(28vw,22rem)]" style={reveal(0)}>
           <Title />
         </div>
@@ -140,6 +142,7 @@ function HeroVideo({ t, locale }: Props) {
           {v.pool}
         </p>
       </div>
+      <ScrollCue href="#welcome" label={v.scroll} />
     </section>
   );
 }
