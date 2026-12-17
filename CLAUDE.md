@@ -81,6 +81,17 @@ behind the current design, and where the work stands.
   whole, never cropped; a sharper file from 1024 px). From 1024 px the film stays in view while the hero copy (facts,
   steps in brief, Bring a Friend vs Open Gus) scrolls; the `roomy` variant in `globals.css` enlarges type only on
   screens tall enough for it. Open items are in the gitignored `docs/baf-content-audit.md`.
+- **Concierge (client briefs 2026-12-16/17, local only)**: chat button bottom-right on every page (`src/components/ui/Concierge.tsx`),
+  never opens by itself, hides while the /book/ calendar is in view, minimises behind the sign-up pop-up and when it sends you to the booking page.
+  Deterministic answers from `src/lib/concierge.ts`: the short approved answers in `faqSummary` (src/content/faq.ts,
+  1–3 sentences per FAQ answer, linked to the full answer) – an unresolved point is phrased "I can't confirm …" (`open`)
+  and offers Contact; never state a `faqReview` point in a summary. `faqVerified` lists single facts checked against an
+  official source – they don't confirm the rest of an answer. Live hours, the live calendar for availability, personal
+  matters (billing, refunds, cancellation, login, bookings) → Community email. Follow-ups use the previous answer; vague
+  or tied questions get options instead of a guess. Actions are allowlisted links into `links.ts`/the shared pop-up.
+  AI answers (phase 2, `worker/`, not deployed) only when `NEXT_PUBLIC_CONCIERGE_API` is set. `npm test` runs 74
+  customer questions, follow-ups and summary checks (every number traceable to its source) plus the Worker tests.
+  Open content questions for Glaecier: gitignored `docs/content-conflicts-2026-12-17.md`.
 - Havnegade is a future location (opening announced for 2027, details unconfirmed): never show Refshaleøen photos
   as Havnegade. The harbour photo `havnegade-havnebus` is the client's city view, not the facility.
 

@@ -1,0 +1,18 @@
+# Cloudflare Worker for the concierge AI backend. NOT deployed – deploying needs the owner's approval (worker/README.md).
+name = "glaecier-concierge"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+PROVIDER = "anthropic"
+MODEL = "claude-haiku-5-5"
+ALLOWED_ORIGINS = "https://glaecier.com,https://glaecier-development.github.io"
+LOG_LEVEL = "metadata"
+
+# ANTHROPIC_API_KEY is a secret: `npx wrangler secret put ANTHROPIC_API_KEY` – never in this file or the repo.
+
+# Per-IP limit at Cloudflare's edge (Workers Rate Limiting binding): 20 questions per 60 s per visitor.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }

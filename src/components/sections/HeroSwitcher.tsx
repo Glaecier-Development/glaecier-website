@@ -40,7 +40,7 @@ export function HeroSwitcher<K extends string>({
       <div
         role="group"
         aria-label={labels.label}
-        className="fixed right-3 bottom-3 z-50 flex items-center gap-1 rounded-full bg-ink/85 p-1 text-[0.6875rem] text-paper shadow-lg backdrop-blur"
+        className="fixed left-3 bottom-3 z-50 flex items-center gap-1 rounded-full bg-ink/85 p-1 text-[0.6875rem] text-paper shadow-lg backdrop-blur"
       >
         <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="rounded-full px-3 py-1.5 opacity-80">
           DEV · {labels[variant]}

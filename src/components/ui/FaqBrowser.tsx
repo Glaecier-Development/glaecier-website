@@ -85,6 +85,53 @@ function Inline({ text, locale, newTab, marks }: { text: string; locale: Locale;
   return out.map((node, i) => (typeof node === "string" ? <Fragment key={`t${i}`}>{node}</Fragment> : <Fragment key={`n${i}`}>{node}</Fragment>));
 }
 
+/** An answer's blocks (see src/content/faq.ts), shared by the FAQ page and the concierge. */
+export function FaqBlocks({
+  blocks,
+  locale,
+  newTab,
+  marks,
+  hours,
+  days,
+  closed,
+  className,
+}: {
+  blocks: FaqBlock[];
+  locale: Locale;
+  newTab: string;
+  marks?: Set<string>;
+  hours: DayHours[];
+  days: readonly string[];
+  closed: string;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      {blocks.map((b, i) =>
+        typeof b === "string" ? (
+          <p key={i} className="whitespace-pre-line">
+            <Inline text={b} locale={locale} newTab={newTab} marks={marks} />
+          </p>
+        ) : "list" in b ? (
+          <ul key={i} className="list-disc space-y-2 pl-5 marker:text-warm-stone">
+            {b.list.map((li) => (
+              <li key={li}>
+                <Inline text={li} locale={locale} newTab={newTab} marks={marks} />
+              </li>
+            ))}
+          </ul>
+        ) : "heading" in b ? (
+          <h4 key={i} className="eyebrow pt-2 text-wood">
+            {b.heading}
+          </h4>
+        ) : (
+          <OpeningHours key={i} initial={hours} days={days} closed={closed} className="max-w-sm text-ink" rowClassName="border-ink/15" />
+        ),
+      )}
+    </div>
+  );
+}
+
 /** A short excerpt around the first matched word of an answer, shown under search results. */
 function snippet(text: string, marks: Set<string>) {
   const tokens = text.split(/([\p{L}\p{N}]+)/u);
@@ -210,29 +257,7 @@ export function FaqBrowser({ t, locale, hours, days, closed, newTab }: { t: Text
           </span>
         </summary>
         <div className="max-w-2xl pb-10 text-[0.9375rem] leading-[1.8] text-stone md:text-base">
-          <div className="space-y-4">
-            {item.a.map((b, i) =>
-              typeof b === "string" ? (
-                <p key={i} className="whitespace-pre-line">
-                  <Inline text={b} locale={locale} newTab={newTab} marks={marks} />
-                </p>
-              ) : "list" in b ? (
-                <ul key={i} className="list-disc space-y-2 pl-5 marker:text-warm-stone">
-                  {b.list.map((li) => (
-                    <li key={li}>
-                      <Inline text={li} locale={locale} newTab={newTab} marks={marks} />
-                    </li>
-                  ))}
-                </ul>
-              ) : "heading" in b ? (
-                <h4 key={i} className="eyebrow pt-2 text-wood">
-                  {b.heading}
-                </h4>
-              ) : (
-                <OpeningHours key={i} initial={hours} days={days} closed={closed} className="max-w-sm text-ink" rowClassName="border-ink/15" />
-              ),
-            )}
-          </div>
+          <FaqBlocks blocks={item.a} locale={locale} newTab={newTab} marks={marks} hours={hours} days={days} closed={closed} className="space-y-4" />
 
           {item.action && <div className="mt-8">{action(item.action)}</div>}
 

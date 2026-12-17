@@ -127,6 +127,10 @@
   .hero-copy {
     animation: rise 1.4s 0.3s var(--ease-calm) both;
   }
+  /* The hero's scroll cue: the arrow drifts a few pixels down and back. */
+  .scroll-cue {
+    animation: nudge 2.8s ease-in-out infinite;
+  }
   /* Hero entrance: copy rises line by line. No zoom, nothing blocks interaction. */
   .hero-reveal {
     animation: rise 1.1s var(--d, 0.3s) var(--ease-calm) both;
@@ -192,6 +196,11 @@
 @keyframes settle {
   from {
     transform: scale(1.06);
+  }
+}
+@keyframes nudge {
+  50% {
+    transform: translateY(5px);
   }
 }
 @keyframes rise {

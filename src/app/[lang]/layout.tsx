@@ -3,9 +3,12 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { BookingDialog } from "@/components/ui/BookingDialog";
+import { Concierge } from "@/components/ui/Concierge";
 import { getDictionary } from "@/content/dictionaries";
+import { site } from "@/content/site";
 import { isLocale, publishedLocales } from "@/i18n/config";
 import { pageMetadata } from "@/lib/metadata";
+import { fetchOpenHours } from "@/lib/open-hours";
 import "../globals.css";
 
 // Glaecier Brand Book 2026 (typography, p. 10): headlines in Cormorant Garamond, Light or Regular, never bold; spaced
@@ -34,6 +37,8 @@ export default async function RootLayout({ children, params }: Props) {
   // Only published languages render (English only, 2026-11-20); /da/ is a forward to /en/ (public/da/).
   if (!isLocale(lang) || !(publishedLocales as readonly string[]).includes(lang)) notFound();
   const t = getDictionary(lang);
+  // The concierge shows member opening hours: from the API at build time (as the footer), refreshed in the browser.
+  const hours = (await fetchOpenHours()) ?? site.hours.map(([open, close]) => ({ open, close, closed: false }));
   // data-scroll-behavior lets Next switch off smooth scrolling during page changes, so a new page opens at the top.
   return (
     <html lang={lang} data-scroll-behavior="smooth" className={`${sans.variable} ${serif.variable}`}>
@@ -47,8 +52,10 @@ export default async function RootLayout({ children, params }: Props) {
             ...t.nav.bookingDialog,
             frame: { ...t.book.sessions.booking, newTab: t.nav.newTab },
             signupTitles: { refshaleoen: t.signup.refshaleoen.cta, havnegade: t.signup.havnegade.cta },
+            facts: t.book.sessions.keyFacts.slice(0, 2),
           }}
         />
+        <Concierge t={t.concierge} locale={lang} hours={hours} days={t.footer.days} closed={t.footer.closed} newTab={t.nav.newTab} />
       </body>
     </html>
   );

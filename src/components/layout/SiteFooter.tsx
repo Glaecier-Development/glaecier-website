@@ -77,6 +77,11 @@ export async function SiteFooter({ t, locale, page = "home" }: { t: Dictionary; 
                   </Link>
                 </li>
                 <li>
+                  <a href={links.memberLogin} className={link}>
+                    {f.login}
+                  </a>
+                </li>
+                <li>
                   <Link prefetch={false} href={pages.bookSessions(locale)} className={link}>
                     {f.book}
                   </Link>
