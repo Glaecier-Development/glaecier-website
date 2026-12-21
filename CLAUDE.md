@@ -86,11 +86,14 @@ behind the current design, and where the work stands.
   Deterministic answers from `src/lib/concierge.ts`: the short approved answers in `faqSummary` (src/content/faq.ts,
   1–3 sentences per FAQ answer, linked to the full answer) – an unresolved point is phrased "I can't confirm …" (`open`)
   and offers Contact; never state a `faqReview` point in a summary. `faqVerified` lists single facts checked against an
-  official source – they don't confirm the rest of an answer. Live hours, the live calendar for availability, personal
+  official source – they don't confirm the rest of an answer. First-time visitor questions (what Glaecier is, facilities,
+  Open Gus vs membership vs Bring a Friend, first visit, location, gift cards) use `src/content/visitor.ts`, reused from
+  the site's own copy; what the site doesn't say (showers, lockers, accessibility, payment methods, lateness, holiday
+  hours) is "I can't confirm …" + Contact (client brief 2026-12-17). Live hours, the live calendar for availability, personal
   matters (billing, refunds, cancellation, login, bookings) → Community email. Follow-ups use the previous answer; vague
   or tied questions get options instead of a guess. Actions are allowlisted links into `links.ts`/the shared pop-up.
   AI answers (phase 2, `worker/`, not deployed) only when `NEXT_PUBLIC_CONCIERGE_API` is set. `npm test` runs 74
-  customer questions, follow-ups and summary checks (every number traceable to its source) plus the Worker tests.
+  customer questions, 85 first-time visitor questions, 4 conversations, follow-ups and summary checks (every number traceable to its source) plus the Worker tests.
   Open content questions for Glaecier: gitignored `docs/content-conflicts-2026-12-17.md`.
 - Havnegade is a future location (opening announced for 2027, details unconfirmed): never show Refshaleøen photos
   as Havnegade. The harbour photo `havnegade-havnebus` is the client's city view, not the facility.

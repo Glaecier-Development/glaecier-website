@@ -1,9 +1,11 @@
 // The concierge's knowledge layer and answer engine. Deterministic: it only ever shows approved content – the short
-// answers in src/content/faq.ts (faqSummary, written from the FAQ answers, the single knowledge base), the live
+// answers in src/content/faq.ts (faqSummary, written from the FAQ answers, the single knowledge base), the first-time
+// visitor answers in src/content/visitor.ts (from the site's own copy), the live
 // opening-hours API and the live booking calendar – and never writes an answer of its own. The widget renders the
 // reply; scripts/check-concierge.mjs runs the customer questions. No path aliases, so Node can import this file directly.
 
 import { faq, faqReview, faqSummary, faqVerified } from "../content/faq.ts";
+import { visitor } from "../content/visitor.ts";
 import { buildIndex, search, stop, words } from "./faq-search.ts";
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -59,7 +61,7 @@ export const knowledgeById = new Map(knowledge.map((k) => [k.id, k]));
 // Replies
 
 /** Every action the concierge can offer – an allowlist: the widget maps each to an official link (src/content/links.ts). */
-export const actionIds = ["book", "membership", "lobby", "havnegade", "login", "baf", "directions", "contact"] as const;
+export const actionIds = ["book", "membership", "lobby", "havnegade", "login", "baf", "directions", "gift", "contact"] as const;
 export type ActionId = (typeof actionIds)[number];
 export type Topic = "billing" | "fee249" | "refund" | "cancel" | "login" | "booking" | "human";
 export type MenuId = "open-gus" | "membership" | "member" | "visit";
@@ -68,7 +70,7 @@ export type Reply = {
   kind: "faq" | "hours" | "availability" | "login" | "escalate" | "menu" | "greeting" | "thanks" | "clarify" | "fallback";
   /** escalate: what needs a person. menu: which quick action. */
   topic?: Topic | MenuId;
-  /** The short answer shown (a faqSummary key), with a link to the full FAQ answer. */
+  /** The short answer shown (a faqSummary key, or a "site:" key from visitor.ts), with a link to read more. */
   answer?: string;
   /** Follow-up questions offered as buttons: faqSummary keys or "live:open-hours". */
   suggest: string[];
@@ -99,6 +101,7 @@ export const faqIdOf = (key: string) => faqSummary[key]?.source ?? key;
 const copenhagenDate = (now: Date) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Copenhagen" }).format(now);
 /** The approved short answer for a key on a given day (some change on a known date, such as the 2027 prices). */
 export const summaryOf = (key: string, now = new Date()) => {
+  if (visitor[key]) return visitor[key].text;
   const s = faqSummary[key];
   return s?.from && copenhagenDate(now) >= s.from.date ? s.from.text : s?.text;
 };
@@ -134,6 +137,14 @@ function faqReply(key: string, extra: Partial<Reply> = {}): Reply {
   return base("faq", { answer: key, ...extra, suggest, actions, status: worst([id]), open });
 }
 
+/** A first-time visitor answer (visitor.ts); Contact when it can't confirm something. */
+function siteReply(key: string): Reply {
+  const v = visitor[key];
+  return base("faq", { answer: key, suggest: v.suggest, actions: [...v.actions, ...(v.open ? (["contact"] as const) : [])], open: !!v.open });
+}
+/** Where a first-time visitor answer continues on the site, if anywhere. */
+export const moreOf = (key: string) => visitor[key]?.more;
+
 const hoursReply = (extra: Partial<Reply> = {}) => base("hours", { suggest: ["try-without-membership", "visits-per-month"], actions: ["book", "directions"], ...extra }); // hours come live from the API
 const calendarReply = (day?: number) => base("availability", { day, suggest: ["what-is-open-gus", "swimwear"], actions: ["book"] });
 
@@ -143,16 +154,16 @@ export function menu(id: MenuId): Reply {
   if (id === "membership")
     return faqReply("membership-price", { kind: "menu", topic: id, suggest: ["how-membership-works", "membership-students", "havnegade"], actions: ["lobby", "membership", "havnegade"] });
   if (id === "member") return base("menu", { topic: id, suggest: ["live:open-hours", "members-gus", "lost-wristband", "monthly-charge"], actions: ["login", "baf", "contact"] });
-  return hoursReply({ topic: id, suggest: ["swimwear", "parking", "try-without-membership", "sauna-rules"], actions: ["directions", "book"] });
+  return hoursReply({ topic: id, suggest: ["site:first-visit", "site:bring", "site:directions", "try-without-membership"], actions: ["directions", "book"] });
 }
 
 /** Button labels for keys that aren't FAQ questions. */
 const labels: Record<string, string> = { "live:open-hours": "What are the opening hours?", "membership-students": "Is there a student price?" };
 /** The question text for a suggestion button or source link. */
-export const questionOf = (key: string) => labels[key] ?? byId.get(key)?.q ?? key;
+export const questionOf = (key: string) => labels[key] ?? visitor[key]?.q ?? byId.get(key)?.q ?? key;
 
 /** The reply for a tapped suggestion. */
-export const forFaq = (key: string): Reply => (key === "live:open-hours" ? hoursReply() : faqReply(key));
+export const forFaq = (key: string): Reply => (key === "live:open-hours" ? hoursReply() : visitor[key] ? siteReply(key) : faqReply(key));
 
 // Words mapped to the FAQ's vocabulary: Danish (the FAQ is English only), and everyday English the FAQ doesn't use.
 const synonyms: Record<string, string> = {
@@ -243,9 +254,10 @@ const personal: [Topic, RegExp, string[], ActionId[]][] = [
   ],
   ["refund", /\b(refund\w*|money back|dispute|chargeback|refusion|pengene tilbage)\b/, [], ["contact"]],
   ["billing", /\b(charged?|charges|charging|overcharg\w*|invoice\w*|billed|billing|paid twice|double payment|trukket|opkræv\w*|betalt for meget)\b/, ["monthly-charge"], ["contact"]],
+  ["booking", /\b(cancel\w*|afmeld\w*)\b.{0,12}\b(booking|ticket|session|open gus|reservation|billet)/, ["open-gus-cancellation"], ["contact"]],
   [
     "booking",
-    /\b(my (booking|ticket|reservation|order)|booking (problem|issue|error|failed)|no (confirmation|ticket)|did ?n[o']t (get|receive)\b.{0,20}(confirmation|ticket|email)|change (my|the) booking|reschedul\w*|move my (booking|session)|cancel (my )?(booking|ticket|session|open gus)|min booking)\b/,
+    /\b(my (booking|ticket|reservation|order)|booking (problem|issue|error|failed)|no (confirmation|ticket)|did ?n[o']t (get|receive)\b.{0,20}(confirmation|ticket|email)|change (my|the) booking|reschedul\w*|move my (booking|session)|min booking)\b/,
     [],
     ["contact"],
   ],
@@ -272,13 +284,79 @@ const intents: [RegExp, string][] = [
     /\b\d{1,2}[- ]?(years?|yrs?|år)[- ]?old\b|\b(child|children|kids?|son|daughter|teen\w*|minors?|under 18|under-18|how old|age limit|minimum age|aldersgrænse|børn|barn|datter|søn)\b/,
     "bring-a-family-member",
   ],
-  [/\b(without (being |having )?(a )?member\w*|non-?members?|not a member|day ?pass\w*|drop[- ]?in|single (visit|entry)|uden (at være )?medlem\w*)\b/, "try-without-membership"],
+  [
+    /\b(without (being |having |becoming |joining |a )?(a )?member\w*|without joining|non-?members?|not a member|day ?pass\w*|drop[- ]?in|single (visit|entry)|uden (at være )?medlem\w*)\b/,
+    "try-without-membership",
+  ],
   [/\b(students?|studerende|studie)\b/, "membership-students"],
-  [/\b(can|may|kan)\b.{0,12}\b(bring|tage)\b(?!.{0,30}\b(open gus|gus)\b)/, "bring-a-friend-member"],
+  [/\b(bring|take|tage)\b.{0,30}\bmembers?'? ?gus\b/, "site:guest-gus"],
+  // Bringing a person – not a towel, a bottle or a dog (those are visitor questions below).
+  [
+    /\b(can|may|kan)\b.{0,12}\b(bring|tage)\b.{0,15}\b(friends?|guests?|someone|somebody|anyone|a person|people|partner|girlfriend|boyfriend|wife|husband|mate|buddy|colleague|sister|brother|mum|mom|dad|plus one|ven\w*|nogen)\b(?!.{0,30}\b(open gus|surprise)\b)/,
+    "bring-a-friend-member",
+  ],
   [/\b(friends?|partner|girlfriend|boyfriend|wife|husband|ven)\b.{0,25}\b(become a member|get (a )?membership|join|invit\w*|lobby|faster|skip|blive medlem)\b/, "friend-membership"],
   [/\b(how (do|can) i|i want to|i'd like to|can i|hvordan)\b.{0,12}\b(join|become a member|sign ?up|apply|blive medlem|melde mig ind)\b|^(join|sign ?up)\??$/, "apply-for-membership"],
   [/\b(waiting list|waitlist|venteliste)\b(?!.{0,30}havnegade)/, "apply-for-membership"],
 ];
+
+// First-time visitor questions (visitor.ts), checked after the FAQ intents and before the booking, hours and search rules.
+const visitorIntents: [RegExp, string][] = [
+  [/\b(how much|price|cost|costs)\b.{0,25}\b(one|single|a|per|each) (visit|session|entry|ticket|time)\b|\b(one|single|per) (visit|session|entry|ticket)\b.{0,20}\b(cost|price)\b/, "what-is-open-gus"],
+  [/\b(wheelchair|accessib\w*|disab\w*|mobility|step-free|handicap\w*|kørestol)\b/, "site:accessibility"],
+  [/\b(gift|gifts|gift ?cards?|vouchers?|present|gavekort|surprise)\b/, "site:gift"],
+  [
+    /\b(what|wat) (do|should|shall) i (need to )?bring\b|\bwhat to bring\b|\bbring for (my|a|the) first\b|\bbring\b.{0,15}\b(swimwear|swimsuit|swim ?suit|bikini|trunks|badetøj)\b|\btowels?\b|\bhåndklæde\w*/,
+    "site:bring",
+  ],
+  [/\b(beginners?|newbies?|first[- ]timers?|suitable)\b/, "site:beginners"],
+  [
+    /\b(never (been|tried|done)|first (time|visit)|what happens|what('s| is) (a )?(sauna )?gus|how does (a |the )?(gus|session) work|how long (should|do|will|does|is)|plan to stay|what should i do)\b/,
+    "site:first-visit",
+  ],
+  [
+    /\bwhat (is|'s) (glaecier|glacier|this( place)?)\b|\bwhat do you (offer|do)\b|\b(spa|gym|wellness|bath ?house|sauna club)\b|\bwhy (should i )?(visit|come|go)\b|\bwhat can i (experience|do) there\b|\bwho are you\b|\bhvad er (glaecier|det her)\b/,
+    "site:about",
+  ],
+  [
+    /\b(open to|open for|for) (the public|everyone|everybody|anyone)\b|\b(can|could) (anyone|everyone|anybody) (visit|come)\b|\b(need|have) to be (a )?member\b|\bmembers only\b|\b(visit|come) (just )?(once|one time)\b|\b(just|simply) (turn|show) up\b|\bwalk[- ]?in\b|\bdrop by\b/,
+    "site:access",
+  ],
+  [
+    /^(?!.*(swimwear|bikini|naked|nude|swimsuit|trunks)).*\bpool\b.*\b(heated|warm|cold|temperature|seawater|sea water|salt\w*|fresh ?water|swim\w*|degrees)\b|\b(swim|heated|seawater)\b.{0,20}\bpool\b/,
+    "site:pool",
+  ],
+  [/\b(coffee|café|cafe|food|snacks?|eat|kaffe)\b/, "site:coffee"],
+  [/\b(showers?|lockers?|toilets?|restrooms?|bathrooms?|wc|luggage|suitcases?|storage|hair ?dryers?|bruse\w*)\b/, "site:unknown-facility"],
+  [/\b(changing( rooms?)?|lounges?|relax\w*|facilit\w*|omklædning\w*)\b/, "site:facilities"],
+  [/\b(dogs?|pets?|cats?|hund|water bottles?|bottles?)\b/, "site:unknown"],
+  [/\b(mobile ?pay|apple pay|google pay|credit card|debit card|cash|payment methods?)\b|\bpay (on arrival|at the door|there|when i arrive|on site|in person)\b/, "site:payment"],
+  [/\b(create|make|need|open)\b.{0,15}\b(an? )?(account|profile)\b/, "site:account"],
+  [
+    /\b(book|ticket\w*|how much|price|cost)\b.{0,25}\b(two|2|three|3|four|4|several|multiple|group|couple|both of us)\b|\b(two|2|three|3)\s*(people|persons|ppl|of us|guests|tickets)\b|\bticket for (my|a|her|him)\b|\b(take|bring) (my )?(gf|bf|girlfriend|boyfriend|partner|wife|husband|date)\b/,
+    "site:group",
+  ],
+  [/\b(late|delayed|running late|forsinket)\b/, "site:late"],
+  [/\bhow (do|can) i get (there|to)\b|\b(public transport|bus|metro|train|harbour bus|havnebus|bikes?|bicycles?|cycle|cykel|directions|walk from)\b/, "site:directions"],
+  [/\bwhere (exactly )?(are|r|is) (you|u|glaecier|it|the sauna)\b|\b(located|location|address|adresse)\b|\bcentral copenhagen|city cent(re|er)\b|\bwhere (do i|to) (go|find)\b/, "site:location"],
+  [/\b(interested in|tell me about|what do (i|you) get|includ\w*)\b.{0,25}\bmember\w*|\bmember\w*\b.{0,25}\binclud\w*/, "site:membership"],
+  [/\bdifference\b|\bcompare\b|\bversus\b|\bvs\.?\b|\bcheapest\b|\bbest (way|option)\b/, "site:compare"],
+  [/\bcancel\w* (whenever|any ?time|at any time)\b/, "cancel-membership"],
+];
+/** After these answers, "how much is it?" means Open Gus, membership or every option. */
+const priceContext: Record<string, string> = {
+  "try-without-membership": "what-is-open-gus",
+  "site:access": "what-is-open-gus",
+  "site:first-visit": "what-is-open-gus",
+  "site:beginners": "what-is-open-gus",
+  "site:group": "what-is-open-gus",
+  "site:gift": "what-is-open-gus",
+  "site:membership": "membership-price",
+  "site:guest": "bring-a-friend-price",
+  "site:about": "site:prices",
+  "site:compare": "site:prices",
+};
+const holiday = /\b(christmas|xmas|new year'?s?|easter|holidays?|bank holiday|juleaften|jul|nytår\w*|påske|helligdag\w*)\b/;
 
 const priceWords = /\b(how much|price|prices|pricing|cost|costs|fee|fees|pris|priser|koster)\b/;
 const subjectWords = /\b(gus|member\w*|friend|baf|bring|student\w*|wristband|bracelet|visit\w*|start\w*|event|havnegade|medlem\w*|ven)\b/;
@@ -336,9 +414,22 @@ export function reply(question: string, now = new Date(), last?: Reply): Reply {
     if (last.kind === "availability") return calendarReply(day);
   }
 
+  const ask = (key: string) => (visitor[key] ? siteReply(key) : faqReply(key));
+  // Holidays: never the regular weekly hours as if they applied (sessions on a date still go to the calendar below).
+  if (holiday.test(q) && /\b(open|opening|hours|close\w*|visit|come|åben\w*|lukket)\b/.test(q.replace(/open ?gus/g, "")) && !/\b(book\w*|session\w*|gus|seats?|spots?|tickets?|room)\b/.test(q))
+    return siteReply("site:holiday");
+  if (/refshale\w*.{0,40}havnegade|havnegade.{0,40}refshale|\b(both|two|2|all|other) locations?\b|\blocations? open\b/.test(q)) return siteReply("site:locations");
+  // Follow-ups that change meaning with the previous answer.
+  const lastKey = last?.answer ?? "";
+  const lastFaq = faqIdOf(lastKey);
+  if (/bring-a-friend/.test(lastFaq) && /\b(not|aren'?t|isn'?t|non)\b.{0,10}\bmembers?\b/.test(q)) return siteReply("site:guest");
+  if (/bring-a-friend|site:guest/.test(lastKey + lastFaq) && /\bmembers?'? ?gus\b/.test(q)) return siteReply("site:guest-gus");
+  if ((lastKey === "site:membership" || byId.get(lastFaq)?.category === "membership") && /\b(includ\w*|what do (i|you) get)\b/.test(q)) return siteReply("site:membership");
+
   if (/havnegade/.test(q)) return faqReply("havnegade");
   if (/\b(where|how)\b.{0,20}\b(log ?in|sign ?in|logge? ind)\b|^(log ?in|login|member login|sign ?in)\??$/.test(q)) return base("login", { actions: ["login"] });
-  for (const [re, key] of intents) if (re.test(q)) return faqReply(key);
+  for (const [re, key] of intents) if (re.test(q)) return ask(key);
+  for (const [re, key] of visitorIntents) if (re.test(q)) return ask(key);
 
   const bookingWords = /\b(book\w*|session\w*|gus|seats?|spots?|tickets?|room|space|plads\w*|billet\w*|reserv\w*)\b/.test(q);
   const dateWords =
@@ -352,12 +443,13 @@ export function reply(question: string, now = new Date(), last?: Reply): Reply {
 
   // "How much is it?" – the subject comes from the previous answer, or the visitor picks one.
   if (priceWords.test(q) && !subjectWords.test(q)) {
-    const lastId = last?.answer ? faqIdOf(last.answer) : "";
+    if (priceContext[lastKey]) return ask(priceContext[lastKey]);
+    const lastId = lastFaq;
     const cat = /bring-a-friend/.test(lastId) ? "bring-a-friend" : byId.get(lastId)?.category;
     if (cat === "open-gus") return faqReply("what-is-open-gus");
     if (cat === "membership" || last?.topic === "membership") return faqReply("membership-price");
     if (cat === "bring-a-friend") return faqReply("bring-a-friend-price");
-    return base("clarify", { suggest: ["what-is-open-gus", "membership-price", "bring-a-friend-price"], confident: false });
+    return siteReply("site:prices");
   }
   if (cancelOnly.test(q)) return base("clarify", { suggest: ["cancel-membership", "open-gus-cancellation", "members-gus"], confident: false });
 

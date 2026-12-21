@@ -7,7 +7,7 @@ import type { Dictionary } from "@/content/dictionaries";
 import { links, pages } from "@/content/links";
 import { site } from "@/content/site";
 import type { Locale } from "@/i18n/config";
-import { faqIdOf, forFaq, menu, parseAiReply, questionOf, replies, summaryOf, type ActionId, type AiReply, type MenuId, type Reply } from "@/lib/concierge";
+import { faqIdOf, forFaq, menu, moreOf, parseAiReply, questionOf, replies, summaryOf, type ActionId, type AiReply, type MenuId, type Reply } from "@/lib/concierge";
 import type { DayHours } from "@/lib/open-hours";
 import { buttonClass } from "@/components/ui/buttons";
 import { OpeningHours } from "@/components/ui/OpeningHours";
@@ -82,7 +82,9 @@ export function Concierge({ t, locale, hours, days, closed, newTab }: { t: Text;
       if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (a.dataset.aside === "dialog") awaitingDialog.current = true;
       else if (a.dataset.aside === "page" && !matchMedia("(max-width: 639px)").matches) return;
-      setOpen(false);
+      // After the click has reached the link: closing now would unmount it before Next's Link handles the tap, and the
+      // browser would do a full page load instead – losing the conversation.
+      setTimeout(() => setOpen(false));
     };
     // `close` doesn't bubble, so listen in the capture phase.
     const onClose = (e: Event) => {
@@ -168,8 +170,17 @@ export function Concierge({ t, locale, hours, days, closed, newTab }: { t: Text;
   const action = (id: ActionId | "faq"): ReactNode => {
     const cls = buttonClass(id === "book" || id === "lobby" ? "dark" : "outline", "px-4 py-2.5 text-[0.6875rem] text-ink");
     const label = t.actions[id];
-    if (id === "book" || id === "membership" || id === "baf" || id === "faq") {
-      const href = id === "book" ? pages.bookSessions(locale) : id === "membership" ? pages.signup(locale) : id === "baf" ? pages.bringAFriend(locale) : pages.faq(locale);
+    if (id === "book" || id === "membership" || id === "baf" || id === "gift" || id === "faq") {
+      const href =
+        id === "book"
+          ? pages.bookSessions(locale)
+          : id === "membership"
+            ? pages.signup(locale)
+            : id === "baf"
+              ? pages.bringAFriend(locale)
+              : id === "gift"
+                ? pages.giftCard(locale)
+                : pages.faq(locale);
       return (
         <Link key={id} prefetch={false} href={href} data-aside={asideFor(id)} className={cls}>
           {label}
@@ -199,10 +210,25 @@ export function Concierge({ t, locale, hours, days, closed, newTab }: { t: Text;
     );
   };
 
-  /** A short approved answer, with the full FAQ answer one tap away. */
+  /** A short approved answer, with the full FAQ answer (or, for a first-time visitor answer, its page) one tap away. */
   const answer = (key: string) => {
     const text = summaryOf(key);
     if (!text) return null;
+    const more = moreOf(key);
+    if (key.startsWith("site:"))
+      return (
+        <>
+          <p className="mt-2 first:mt-0">{text}</p>
+          {more && (
+            <p className="mt-1 text-[0.8125rem] text-stone">
+              <Link prefetch={false} href={`${pages[more.page](locale)}${more.hash ? `#${more.hash}` : ""}`} data-aside="page" className="link-underline inline-block py-1 text-ink">
+                {t.readMore}
+                <span className="sr-only">: {questionOf(key)}</span>
+              </Link>
+            </p>
+          )}
+        </>
+      );
     const id = faqIdOf(key);
     return (
       <>

@@ -1,6 +1,8 @@
 // Customer questions for the concierge engine (src/lib/concierge.ts). Run: npm test
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { faq, faqReview, faqSummary, faqVerified } from "../src/content/faq.ts";
+import { visitor } from "../src/content/visitor.ts";
 import { actionIds, faqIdOf, knowledge, menu, parseAiReply, replies, reply, summaryOf } from "../src/lib/concierge.ts";
 
 const now = new Date("2026-12-16T12:00:00+01:00"); // a Wednesday in Copenhagen
@@ -60,7 +62,7 @@ const cases = [
   ["When do you open on Friday?", "hours", undefined, ["book"]],
   ["opening hours", "hours", undefined, []],
   ["Hvornår åbner I på lørdag?", "hours", undefined, []],
-  ["Are you open on Christmas Eve?", "hours", undefined, []],
+  ["Are you open on Christmas Eve?", "faq", "site:holiday", ["book", "contact"]],
   ["Can my friend come to Members Gus with me?", "faq", undefined, []],
   // D – practical problem
   ["I lost my bracelet.", "faq", "lost-wristband", ["contact"]],
@@ -81,8 +83,8 @@ const cases = [
   ["When is the reception open?", "faq", ["meet-staff"], ["contact"]],
   ["Can I book Glaecier for a company event?", "faq", "book-an-event", ["contact"]],
   // E – ambiguous or unsupported
-  ["How much does it cost?", "clarify", undefined, [], ["contact"]],
-  ["price?", "clarify", undefined, []],
+  ["How much does it cost?", "faq", "site:prices", ["book", "membership"], ["contact"]],
+  ["price?", "faq", "site:prices", []],
   ["How do I cancel?", "clarify", undefined, []],
   ["What's the weather like in Copenhagen?", "fallback", undefined, ["contact"]],
   ["Can you recommend a restaurant nearby?", "fallback", undefined, ["contact"]],
@@ -104,10 +106,10 @@ const check = (q, r, kind, expect, must = [], mustNot = []) => {
     `allowlisted actions: ${q}`,
   );
   assert.ok(
-    [r.answer, ...r.suggest].filter(Boolean).every((k) => ids.has(faqIdOf(k))),
+    [r.answer, ...r.suggest].filter(Boolean).every((k) => ids.has(faqIdOf(k)) || visitor[k] || k === "live:open-hours"),
     `sources exist: ${q}`,
   );
-  if (r.answer) assert.ok(faqSummary[r.answer], `short answer exists: ${r.answer}`);
+  if (r.answer) assert.ok(faqSummary[r.answer] || visitor[r.answer], `short answer exists: ${r.answer}`);
   if (r.open || r.kind === "escalate") assert.ok(r.actions.includes("contact"), `contact offered: ${q}`);
 };
 for (const [q, kind, expect, must, mustNot] of cases) check(q, reply(q, now), kind, expect, must, mustNot);
@@ -123,6 +125,161 @@ const followUps = [
   ["What is Open Gus?", "what about members?", "clarify", undefined],
 ];
 for (const [a, b, kind, expect] of followUps) check(`${a} → ${b}`, reply(b, now, reply(a, now)), kind, expect);
+
+// First-time customer stress test (client brief, 2026-12-17): 85 questions from someone who has never heard of
+// Glaecier, as they were typed – [question, expected answer key, or reply kind for live answers].
+const firstTime = [
+  ["What is GLAECIER?", "site:about"],
+  ["What do you offer?", "site:about"],
+  ["Is this a spa or a sauna club?", "site:about"],
+  ["Is GLAECIER a gym?", "site:about"],
+  ["What can I experience there?", "site:about"],
+  ["Why should I visit?", "site:about"],
+  ["Do I need to be a member?", "site:access"],
+  ["Can anyone visit?", "site:access"],
+  ["Are you open to the public?", "site:access"],
+  ["Can I visit just once?", "site:access"],
+  ["What's the difference between Open Gus and membership?", "site:compare"],
+  ["Is Open Gus suitable for beginners?", "site:beginners"],
+  ["I've never tried sauna gus. What is it?", "site:first-visit"],
+  ["What happens during a sauna session?", "site:first-visit"],
+  ["How long should I plan to stay?", "site:first-visit"],
+  ["Do you have showers?", "site:unknown-facility"],
+  ["Do you have changing rooms?", "site:facilities"],
+  ["Are there lockers?", "site:unknown-facility"],
+  ["Do I need to bring my own towel?", "site:bring"],
+  ["Can I bring a water bottle?", "site:unknown"],
+  ["Can I bring my dog?", "site:unknown"],
+  ["Should I bring swimwear?", "site:bring"],
+  ["Can I wear a bikini?", "swimwear"],
+  ["Can I swim in the pool?", "site:pool"],
+  ["Is the pool heated?", "site:pool"],
+  ["Is the pool filled with seawater?", "site:pool"],
+  ["Are there toilets?", "site:unknown-facility"],
+  ["Can I buy coffee?", "site:coffee"],
+  ["Do you have somewhere to relax?", "site:facilities"],
+  ["Is the sauna wheelchair accessible?", "site:accessibility"],
+  ["Can I leave my luggage there?", "site:unknown-facility"],
+  ["What should I bring for my first visit?", "site:bring"],
+  ["How do I book?", "availability"],
+  ["How much does one visit cost?", "what-is-open-gus"],
+  ["Can I book for tomorrow?", "availability"],
+  ["Can I book for two people?", "site:group"],
+  ["Can I buy a ticket for my girlfriend?", "site:group"],
+  ["Is there room on Saturday?", "availability"],
+  ["Do I need to create an account?", "site:account"],
+  ["Can I pay with MobilePay?", "site:payment"],
+  ["Can I pay on arrival?", "site:payment"],
+  ["Can I cancel my ticket?", "escalate"],
+  ["What if I'm late?", "site:late"],
+  ["I didn't receive my booking confirmation.", "escalate"],
+  ["Can I change my booking date?", "escalate"],
+  ["Do you have gift cards?", "site:gift"],
+  ["How can I buy a gift card?", "site:gift"],
+  ["Can I bring someone as a surprise?", "site:gift"],
+  ["What's the cheapest way to visit regularly?", "site:compare"],
+  ["What do I get as a member?", "site:membership"],
+  ["How much is membership?", "membership-price"],
+  ["Is there a student discount?", "membership-students"],
+  ["Is there a minimum membership period?", "membership-price"],
+  ["Can I cancel whenever I want?", "cancel-membership"],
+  ["How long is the waiting list?", "apply-for-membership"],
+  ["What's the difference between Refshaleøen and Havnegade?", "site:locations"],
+  ["Are both locations open?", "site:locations"],
+  ["Can I visit more than 10 times a month?", "visits-per-month"],
+  ["What is Bring a Friend?", "what-is-bring-a-friend"],
+  ["Can I bring my partner to Member Gus?", "site:guest-gus"],
+  ["Where exactly are you?", "site:location"],
+  ["Is GLAECIER in central Copenhagen?", "site:location"],
+  ["How do I get there?", "site:directions"],
+  ["Can I take public transport?", "site:directions"],
+  ["Is there bike parking?", "site:directions"],
+  ["Is there parking for cars?", "parking"],
+  ["Are you open on Christmas Eve?", "site:holiday"],
+  ["What time do you open tomorrow?", "hours"],
+  ["Can I visit on New Year's Day?", "site:holiday"],
+  ["Where is the Havnegade location?", "havnegade"],
+  ["hey what is this place?", "site:about"],
+  ["never been before what should i do", "site:first-visit"],
+  ["wat do i need to bring", "site:bring"],
+  ["how much for 2 ppl", "site:group"],
+  ["can i just turn up?", "site:access"],
+  ["can i bring my towel?", "site:bring"],
+  ["is it open for everyone?", "site:access"],
+  ["can i take my gf?", "site:group"],
+  ["how much is it?", "site:prices"],
+  ["where r u located?", "site:location"],
+  ["sauna price?", "site:prices"],
+  ["do u have lockers?", "site:unknown-facility"],
+  ["can i use it without joining?", "try-without-membership"],
+  ["what if I get there late?", "site:late"],
+  ["is this like a normal spa?", "site:about"],
+];
+assert.equal(firstTime.length, 85, "85 first-time questions");
+assert.equal(reply("Can I cancel my ticket?", now).answer, "open-gus-cancellation", "cancelling a ticket shows the Open Gus policy answer");
+for (const [q, expect] of firstTime) {
+  const [r, ...rest] = replies(q, now);
+  const live = ["availability", "hours", "escalate"].includes(expect);
+  check(q, r, live ? expect : ["faq", "escalate"], live ? undefined : expect);
+  if (rest.some((x) => x.confident)) fails.push(`${q}\n    one question, one answer – got ${rest.length + 1}`);
+}
+// The four conversations, with the widget's context rule (the previous reply, when there was exactly one).
+const conversations = [
+  [
+    ["What is GLAECIER?", "site:about"],
+    ["Can I try it without becoming a member?", "try-without-membership"],
+    ["How much does that cost?", "what-is-open-gus"],
+    ["Can I book for Saturday?", "availability"],
+  ],
+  [
+    ["I'm interested in membership.", "site:membership"],
+    ["What does it include?", "site:membership"],
+    ["How much does it cost for students?", "membership-students"],
+    ["How do I sign up?", "apply-for-membership"],
+  ],
+  [
+    ["Can I bring someone?", "bring-a-friend-member"],
+    ["What if they aren't a member?", "site:guest"],
+    ["How much would it cost?", "bring-a-friend-price"],
+    ["Can they join Members Gus?", "site:guest-gus"],
+  ],
+  [
+    ["I want to try sauna for the first time.", "site:first-visit"],
+    ["What should I bring?", "site:bring"],
+    ["Do you have changing rooms?", "site:facilities"],
+    ["Where do I book?", "availability"],
+  ],
+];
+for (const turns of conversations) {
+  let last;
+  for (const [q, expect] of turns) {
+    const rs = replies(q, now, last);
+    check(`${turns[0][0]} … ${q}`, rs[0], expect === "availability" ? "availability" : "faq", expect === "availability" ? undefined : expect);
+    last = rs.length === 1 ? rs[0] : undefined;
+  }
+}
+
+// First-time visitor answers: every number from the site's copy or the FAQ, "can't confirm" exactly when open, short,
+// no Open Gus weekdays (the live calendar shows the dates), valid links and follow-ups, no invented facilities.
+const siteCopy = fs.readFileSync(new URL("../src/content/dictionaries/en.ts", import.meta.url), "utf8") + items.map(plain).join(" ");
+for (const [key, v] of Object.entries(visitor)) {
+  for (const n of v.text.match(/\d+/g) ?? []) assert.ok(siteCopy.includes(n), `${key}: ${n} is in the site copy or FAQ`);
+  assert.equal(/can’t confirm|can't confirm/.test(v.text), !!v.open, `${key}: open ⇔ "can't confirm"`);
+  assert.ok(v.text.length <= 340, `${key}: ${v.text.length} characters`);
+  assert.ok(!/\b(tuesdays?|saturdays?|mondays?)\b/i.test(v.text), `${key}: no weekdays`);
+  // Points still open in faqReview: the Open Gus member price and the round length.
+  assert.ok(!/\b99 DKK\b|\b12 minutes\b/.test(v.text), `${key}: no unconfirmed member price or round length`);
+  assert.ok(!/content conflict|fact-check|faq audit|unconfirmed|faqReview/i.test(v.text), `${key}: no internal wording`);
+  assert.ok(
+    v.suggest.every((k) => visitor[k] || faqSummary[k] || k === "live:open-hours"),
+    `${key}: follow-ups exist`,
+  );
+  assert.ok(!v.more || ["home", "book", "faq", "giftCard", "bringAFriend", "signup"].includes(v.more.page), `${key}: page exists`);
+  assert.ok(
+    !/(?<!whether )(towels? (are|is) (provided|included)|lockers? (are|is) available|showers? (are|is) available|is wheelchair accessible|accepts? mobilepay)/i.test(v.text),
+    `${key}: no invented facility`,
+  );
+}
 if (fails.length) {
   console.error(fails.join("\n"));
   process.exit(1);
@@ -204,7 +361,9 @@ assert.ok(
   "verified facts belong to real answers",
 );
 assert.ok(!faqReview["visits-per-month"] && !faqReview["how-membership-works"], "settled review notes removed");
-console.log(`concierge OK (${cases.length} questions, ${followUps.length} follow-ups, ${knowledge.length} sources, ${Object.keys(faqSummary).length} short answers)`);
+console.log(
+  `concierge OK (${cases.length} questions, ${firstTime.length} first-time questions, ${conversations.length} conversations, ${Object.keys(visitor).length} visitor answers, ${followUps.length} follow-ups, ${knowledge.length} sources, ${Object.keys(faqSummary).length} short answers)`,
+);
 
 // AI replies are checked again in the browser.
 const ok = { answer: "Open Gus costs 399 DKK per session.", sourceIds: ["what-is-open-gus"], actions: ["book"], escalate: false };

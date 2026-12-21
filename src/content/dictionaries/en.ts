@@ -679,6 +679,7 @@ export const en: Dictionary = {
     bot: "Glaecier",
     source: "From the FAQ",
     fullAnswer: "Full answer in the FAQ",
+    readMore: "More on the website",
     faqLanguage: "",
     related: "You might also ask",
     menu: {
@@ -715,6 +716,7 @@ export const en: Dictionary = {
       login: "Member login",
       baf: "Bring a Friend guide",
       directions: "Directions",
+      gift: "Gift cards",
       contact: "Contact Community",
       faq: "Read the FAQ",
     },

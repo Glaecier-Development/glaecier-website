@@ -732,6 +732,7 @@ export const da = {
     bot: "Glaecier",
     source: "Fra FAQ’en",
     fullAnswer: "Hele svaret i FAQ’en",
+    readMore: "Læs mere på hjemmesiden",
     faqLanguage: "Svarene er på engelsk, ligesom vores FAQ.",
     related: "Du kan også spørge om",
     menu: {
@@ -768,6 +769,7 @@ export const da = {
       login: "Medlemslogin",
       baf: "Guide til Bring a Friend",
       directions: "Rutevejledning",
+      gift: "Gavekort",
       contact: "Kontakt community",
       faq: "Læs FAQ’en",
     },
